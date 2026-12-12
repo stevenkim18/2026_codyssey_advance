@@ -1,0 +1,127 @@
+{
+  "n_combos": 204,
+  "best": {
+    "blur": 7,
+    "low": 10,
+    "high": 30,
+    "success": 6
+  },
+  "max_success": 6,
+  "oracle_success": 8,
+  "never_success": [
+    "img01",
+    "img02",
+    "img03",
+    "img04",
+    "img06",
+    "img07",
+    "img09",
+    "img10",
+    "img13",
+    "img16",
+    "img17",
+    "img18"
+  ],
+  "combos_per_image": {
+    "img01": 0,
+    "img02": 0,
+    "img03": 0,
+    "img04": 0,
+    "img05": 161,
+    "img06": 0,
+    "img07": 0,
+    "img08": 11,
+    "img09": 0,
+    "img10": 0,
+    "img11": 145,
+    "img12": 190,
+    "img13": 0,
+    "img14": 1,
+    "img15": 2,
+    "img16": 0,
+    "img17": 0,
+    "img18": 0,
+    "img19": 137,
+    "img20": 27
+  },
+  "best_combo_per_image": {
+    "img01": null,
+    "img02": null,
+    "img03": null,
+    "img04": null,
+    "img05": [
+      5,
+      10,
+      150
+    ],
+    "img06": null,
+    "img07": null,
+    "img08": [
+      1,
+      50,
+      100
+    ],
+    "img09": null,
+    "img10": null,
+    "img11": [
+      1,
+      10,
+      75
+    ],
+    "img12": [
+      1,
+      50,
+      150
+    ],
+    "img13": null,
+    "img14": [
+      13,
+      30,
+      50
+    ],
+    "img15": [
+      3,
+      100,
+      200
+    ],
+    "img16": null,
+    "img17": null,
+    "img18": null,
+    "img19": [
+      1,
+      10,
+      50
+    ],
+    "img20": [
+      7,
+      10,
+      30
+    ]
+  },
+  "disjoint_pairs": [
+    [
+      "img15",
+      "img20"
+    ],
+    [
+      "img08",
+      "img15"
+    ],
+    [
+      "img11",
+      "img14"
+    ],
+    [
+      "img14",
+      "img20"
+    ],
+    [
+      "img08",
+      "img14"
+    ],
+    [
+      "img14",
+      "img15"
+    ]
+  ]
+}

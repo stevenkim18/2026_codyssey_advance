@@ -6,6 +6,9 @@
     uv run python main.py --image img08                    # 테스트셋 id로 지정
     uv run python main.py --image img08 --no-gui           # 창 없이 단계별 이미지를 outputs/scans/에 저장
     uv run python main.py --image img08 --blur 7 --low 30 --high 90
+    uv run python main.py --mode evaluate                  # 20장 평가 + 파라미터 그리드 + 규칙 실험 (약 30초)
+    uv run python main.py --mode evaluate --no-grid        # 그리드 없이 빠르게
+    uv run python main.py --mode eda                       # 히스토그램 EDA 그래프
     uv run python main.py --mode annotate                  # 정답 꼭짓점 표시 (아직 안 한 이미지만)
     uv run python main.py --mode annotate --only img20 --redo
 """
@@ -49,7 +52,8 @@ def build_params(args):
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="문서 스캐너 (A3-1)")
-    ap.add_argument("--mode", choices=["scan", "annotate"], default="scan")
+    ap.add_argument("--mode", choices=["scan", "evaluate", "eda", "annotate"], default="scan")
+    ap.add_argument("--no-grid", action="store_true", help="evaluate: 파라미터 그리드 생략")
     ap.add_argument("--image", help="이미지 경로 또는 테스트셋 id (생략하면 입력받음)")
     ap.add_argument("--no-gui", action="store_true", help="창 없이 단계별 결과를 파일로 저장")
     ap.add_argument("--blur", type=int, help="가우시안 커널 크기 (홀수로 맞춤)")
@@ -61,6 +65,22 @@ def main() -> None:
     ap.add_argument("--redo", action="store_true", help="annotate: 이미 표시한 이미지도 다시")
     args = ap.parse_args()
 
+    if args.mode == "evaluate":
+        from src.evaluate import EVAL_DIR, run
+
+        report = run(with_grid=not args.no_grid)
+        for key in ("default", "tuned"):
+            if key in report:
+                total = report[key]["table"][-1]
+                print(f"{report[key]['params']}: {total['success']}/{total['tests']} 성공 ({total['rate']:.0%})")
+        print(f"결과 → {EVAL_DIR / 'summary.md'}")
+        return
+    if args.mode == "eda":
+        from src.eda import run as run_eda
+
+        for path in run_eda():
+            print(path)
+        return
     if args.mode == "annotate":
         from src.annotate import run
 

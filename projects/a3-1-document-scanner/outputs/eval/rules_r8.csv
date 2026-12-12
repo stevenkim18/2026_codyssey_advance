@@ -1,0 +1,21 @@
+id,group,tags,found,rule,error,iou,aspect_error,success,reason,canny_used,status
+img01,shadow,그림자;프레임잘림;반사,True,polygon,0.2048,0.2419,2.0935,False,볼록 사각형 (면적 18%),10/30,wrong_quad
+img02,complex,구겨짐;주변물체,True,polygon,0.0946,0.6455,0.0969,False,볼록 사각형 (면적 90%),10/30,wrong_quad
+img03,tilted,원근;프레임잘림,False,,nan,nan,nan,False,큰 윤곽선 1개 중 볼록 사각형 없음 (꼭짓점 수 [6]) → 볼록 껍질로도 4점을 만들지 못함,10/30,not_found
+img04,complex,구겨짐;패턴배경;프레임잘림,True,hull,0.2164,0.3491,0.5677,False,"큰 윤곽선 2개 중 볼록 사각형 없음 (꼭짓점 수 [6, 7]) → 볼록 껍질 → 4점 (eps 0.08)",10/30,wrong_quad
+img05,easy,,True,polygon,0.002,0.9915,0.0037,True,볼록 사각형 (면적 82%),10/30,success
+img06,complex,영수증;주변물체,True,polygon,0.0306,0.8953,0.0608,False,볼록 사각형 (면적 42%),10/30,wrong_quad
+img07,shadow,얼룩그림자;영수증;결있는배경,True,hull,0.1939,0.4927,0.5846,False,면적 10% 이상인 닫힌 윤곽선 없음 (전체 456개) → 볼록 껍질 → 4점 (eps 0.08),10/30,wrong_quad
+img08,tilted,영수증;원근,True,polygon,0.0081,0.9579,0.0224,True,볼록 사각형 (면적 34%),10/30,success
+img09,tilted,원근;클립;프레임잘림,True,hull,0.1354,0.4401,0.4437,False,"큰 윤곽선 2개 중 볼록 사각형 없음 (꼭짓점 수 [10, 8]) → 볼록 껍질 → 4점 (eps 0.03)",10/30,wrong_quad
+img10,tilted,손가림;물체가림;프레임잘림,True,hull,0.1386,0.6335,0.2506,False,큰 윤곽선 1개 중 볼록 사각형 없음 (꼭짓점 수 [11]) → 볼록 껍질 → 4점 (eps 0.08),10/30,wrong_quad
+img11,easy,프레임가득,True,polygon,0.0015,0.9912,0.0088,True,볼록 사각형 (면적 88%),10/30,success
+img12,easy,영수증,True,polygon,0.0024,0.9906,0.0013,True,볼록 사각형 (면적 67%),10/30,success
+img13,shadow,그림자;저조도;프레임잘림,True,hull,0.0503,0.798,0.0489,False,면적 10% 이상인 닫힌 윤곽선 없음 (전체 352개) → 볼록 껍질 → 4점 (eps 0.02),10/30,wrong_quad
+img14,tilted,작은문서;원근,True,polygon,0.2504,0.3996,3.7863,False,볼록 사각형 (면적 63%),10/30,wrong_quad
+img15,complex,반사;패턴배경,True,polygon,0.1538,0.4822,0.1238,False,볼록 사각형 (면적 90%),10/30,wrong_quad
+img16,shadow,그림자;회전;프레임잘림,True,hull,0.2903,0.2068,0.1426,False,큰 윤곽선 1개 중 볼록 사각형 없음 (꼭짓점 수 [9]) → 볼록 껍질 → 4점 (eps 0.02),10/30,wrong_quad
+img17,easy,프레임가득,False,,nan,nan,nan,False,면적 10% 이상인 닫힌 윤곽선 없음 (전체 200개) → 볼록 껍질로도 4점을 만들지 못함,10/30,not_found
+img18,shadow,그림자;클립,True,polygon,0.0665,0.7706,0.0636,False,볼록 사각형 (면적 95%),10/30,wrong_quad
+img19,easy,,True,polygon,0.0145,0.9566,0.0485,True,볼록 사각형 (면적 79%),10/30,success
+img20,complex,다중문서,True,polygon,0.0104,0.8886,0.0379,True,볼록 사각형 (면적 12%),10/30,success

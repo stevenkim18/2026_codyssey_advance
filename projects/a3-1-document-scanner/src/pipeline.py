@@ -22,6 +22,12 @@ class Params:
     eps_ratio: float = 0.02
     block_size: int = 31  # 적응형 이진화 블록
     thresh_c: int = 10
+    # 추가 규칙 (기본 꺼짐, contour.py / auto_canny_thresholds 설명 참고)
+    auto_canny: bool = False  # R6: 블러 이미지 밝기 중앙값으로 Canny 임계값을 정한다
+    auto_sigma: float = 0.33
+    border_frame: bool = False  # R7
+    hull_fallback: bool = False  # R8
+    full_image_fallback: bool = False  # R9
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -40,9 +46,20 @@ class ScanResult:
     warped: np.ndarray | None
     scanned: np.ndarray | None
 
+    canny_used: tuple[int, int] = (0, 0)  # 실제로 쓴 Canny 임계값 (auto_canny면 계산값)
+
     @property
     def found(self) -> bool:
         return self.quad is not None
+
+
+def auto_canny_thresholds(blurred: np.ndarray, sigma: float = 0.33) -> tuple[int, int]:
+    """R6: 밝기 중앙값 m에 대해 (1-σ)m, (1+σ)m을 임계값으로 쓴다.
+
+    사진이 어두우면 임계값도 같이 낮아져 EDA의 노출 실험 문제를 겨냥한 규칙이다.
+    """
+    m = float(np.median(blurred))
+    return int(max(0, (1 - sigma) * m)), int(min(255, (1 + sigma) * m))
 
 
 def scan(img: np.ndarray, params: Params | None = None, warp: bool = True) -> ScanResult:
@@ -51,8 +68,17 @@ def scan(img: np.ndarray, params: Params | None = None, warp: bool = True) -> Sc
     small, scale = resize_max_side(img, p.work_max_side)
     gray = to_gray(small)
     blurred = gaussian_blur(gray, p.blur_ksize)
-    edges = canny(blurred, p.canny_low, p.canny_high)
-    det = find_document_quad(edges, p.min_area_ratio, p.eps_ratio, p.close_ksize)
+    low, high = auto_canny_thresholds(blurred, p.auto_sigma) if p.auto_canny else (p.canny_low, p.canny_high)
+    edges = canny(blurred, low, high)
+    det = find_document_quad(
+        edges,
+        p.min_area_ratio,
+        p.eps_ratio,
+        p.close_ksize,
+        border_frame=p.border_frame,
+        hull_fallback=p.hull_fallback,
+        full_image_fallback=p.full_image_fallback,
+    )
 
     quad = warped = scanned = None
     if det.quad is not None:
@@ -60,7 +86,7 @@ def scan(img: np.ndarray, params: Params | None = None, warp: bool = True) -> Sc
         if warp:
             warped = warp_document(img, quad)
             scanned = binarize(warped, p.block_size, p.thresh_c)
-    return ScanResult(p, img, scale, gray, blurred, edges, det, quad, warped, scanned)
+    return ScanResult(p, img, scale, gray, blurred, edges, det, quad, warped, scanned, tuple(sorted((low, high))))
 
 
 def draw_contours(result: ScanResult, thickness: int = 3) -> np.ndarray:

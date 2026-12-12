@@ -1,0 +1,21 @@
+id,group,tags,found,rule,error,iou,aspect_error,success,reason,canny_used,status
+img01,shadow,그림자;프레임잘림;반사,False,,nan,nan,nan,False,면적 10% 이상인 닫힌 윤곽선 없음 (전체 174개),50/150,not_found
+img02,complex,구겨짐;주변물체,False,,nan,nan,nan,False,면적 10% 이상인 닫힌 윤곽선 없음 (전체 193개),50/150,not_found
+img03,tilted,원근;프레임잘림,False,,nan,nan,nan,False,면적 10% 이상인 닫힌 윤곽선 없음 (전체 169개),50/150,not_found
+img04,complex,구겨짐;패턴배경;프레임잘림,True,polygon,0.0506,0.8117,0.0381,False,볼록 사각형 (면적 69%),50/150,wrong_quad
+img05,easy,,True,polygon,0.0011,0.9929,0.0016,True,볼록 사각형 (면적 82%),50/150,success
+img06,complex,영수증;주변물체,True,polygon,0.0306,0.8964,0.0634,False,볼록 사각형 (면적 42%),50/150,wrong_quad
+img07,shadow,얼룩그림자;영수증;결있는배경,False,,nan,nan,nan,False,면적 10% 이상인 닫힌 윤곽선 없음 (전체 123개),50/150,not_found
+img08,tilted,영수증;원근,False,,nan,nan,nan,False,면적 10% 이상인 닫힌 윤곽선 없음 (전체 63개),50/150,not_found
+img09,tilted,원근;클립;프레임잘림,False,,nan,nan,nan,False,면적 10% 이상인 닫힌 윤곽선 없음 (전체 147개),50/150,not_found
+img10,tilted,손가림;물체가림;프레임잘림,False,,nan,nan,nan,False,큰 윤곽선 1개 중 볼록 사각형 없음 (꼭짓점 수 [13]),50/150,not_found
+img11,easy,프레임가득,True,polygon,0.0007,0.998,0.0005,True,볼록 사각형 (면적 88%),50/150,success
+img12,easy,영수증,True,polygon,0.0021,0.9906,0.0006,True,볼록 사각형 (면적 67%),50/150,success
+img13,shadow,그림자;저조도;프레임잘림,False,,nan,nan,nan,False,면적 10% 이상인 닫힌 윤곽선 없음 (전체 217개),50/150,not_found
+img14,tilted,작은문서;원근,False,,nan,nan,nan,False,"큰 윤곽선 2개 중 볼록 사각형 없음 (꼭짓점 수 [9, 5])",50/150,not_found
+img15,complex,반사;패턴배경,True,polygon,0.151,0.5186,0.0786,False,볼록 사각형 (면적 83%),50/150,wrong_quad
+img16,shadow,그림자;회전;프레임잘림,False,,nan,nan,nan,False,면적 10% 이상인 닫힌 윤곽선 없음 (전체 141개),50/150,not_found
+img17,easy,프레임가득,False,,nan,nan,nan,False,면적 10% 이상인 닫힌 윤곽선 없음 (전체 189개),50/150,not_found
+img18,shadow,그림자;클립,False,,nan,nan,nan,False,면적 10% 이상인 닫힌 윤곽선 없음 (전체 127개),50/150,not_found
+img19,easy,,True,polygon,0.0142,0.9626,0.0387,True,볼록 사각형 (면적 79%),50/150,success
+img20,complex,다중문서,False,,nan,nan,nan,False,"큰 윤곽선 2개 중 볼록 사각형 없음 (꼭짓점 수 [6, 6])",50/150,not_found
