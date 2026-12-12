@@ -20,6 +20,7 @@ uv run python main.py --image img08 --blur 7 --low 10 --high 30
 uv run python main.py --mode webcam                # 웹캠: 실시간 검출, s 저장, q 종료 (--camera 1 로 다른 카메라)
 uv run python main.py --mode eda                   # 히스토그램 EDA 그래프 (outputs/eda/)
 uv run python main.py --mode evaluate              # 20장 평가 + 파라미터 그리드 + 규칙 실험 (약 30초, outputs/eval/)
+uv run python main.py --mode evaluate --no-grid    # 그리드 없이 빠르게 (outputs/eval/quick/, 저장소 제외)
 uv run python main.py --mode annotate --only img08 --redo   # 정답 꼭짓점 다시 찍기
 
 uv run pytest -q                                   # 단위 테스트
@@ -65,7 +66,7 @@ uv run pytest -q                                   # 단위 테스트
 | **전체** | **20** | **4 (20%)** | **6 (30%)** |
 
 - 204개 파라미터 조합 중 어느 하나도 6장을 넘지 못했습니다. 이미지마다 최적 조합을 따로 골라도 8장이고, 12장은 어떤 조합으로도 실패했습니다.
-- 그림자 사진도 정답 꼭짓점으로 펴면 적응형 이진화가 그림자를 지웁니다(img07 검은 화소: Otsu 47% → 적응형 7%). 실패는 검출 단계에서 일어납니다.
+- 그림자 사진도 정답 꼭짓점으로 펴면 적응형 이진화가 그림자를 지웁니다(img07 검은 화소: Otsu 47% → 적응형 block 31에서 8%). 실패는 검출 단계에서 일어납니다.
 - 규칙 4개를 더해도 6 → 1~7을 오갔고, 모두 켜면 4장으로 떨어졌습니다.
 
 자세한 분석은 [보고서](reports/report.md), EDA 해석은 [notebooks/eda.ipynb](notebooks/eda.ipynb)에 있습니다.
@@ -73,7 +74,7 @@ uv run pytest -q                                   # 단위 테스트
 ## 폴더 구조
 
 ```
-main.py               CLI (scan / evaluate / eda / annotate)
+main.py               CLI (scan / webcam / evaluate / eda / annotate)
 src/
   preprocess.py       축소, Grayscale, 블러, Canny
   contour.py          윤곽선 → 문서 사각형 (규칙 R1~R9)

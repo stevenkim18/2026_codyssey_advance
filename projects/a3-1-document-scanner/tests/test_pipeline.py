@@ -65,11 +65,10 @@ def test_order_points_any_input_order(perm):
 def test_sum_diff_detects_tie_on_45_degree_diamond():
     diamond = np.array([[100, 0], [200, 100], [100, 200], [0, 100]], float)
     assert order_points_sum_diff(diamond) is None  # x+y 동점 → 판단 불가
-    ordered = order_points(diamond)  # 각도 방법으로 대체
-    assert len({tuple(p) for p in ordered}) == 4
-    # 시계 방향이어야 한다: 연속한 두 변의 외적(z)이 이미지 좌표계에서 양수
-    v1, v2 = ordered[1] - ordered[0], ordered[2] - ordered[1]
-    assert v1[0] * v2[1] - v1[1] * v2[0] > 0
+    for perm in itertools.permutations(range(4)):  # 입력 순서와 관계없이 같은 결과
+        ordered = order_points(diamond[list(perm)])  # 각도 방법으로 대체
+        # 위 → 오른쪽 → 아래 → 왼쪽 꼭짓점이 좌상·우상·우하·좌하 역할 (시계 방향)
+        assert np.allclose(ordered, [[100, 0], [200, 100], [100, 200], [0, 100]])
 
 
 def test_angle_method_matches_sum_diff_on_normal_quad():
@@ -126,3 +125,32 @@ def test_scan_end_to_end_in_original_coordinates():
 def test_scan_without_warp_skips_transform():
     result = scan(synthetic_document(), warp=False)
     assert result.found and result.warped is None and result.scanned is None
+
+
+# ---------- 추가 규칙 (R6~R9) ----------
+
+def test_auto_canny_thresholds_follow_median():
+    from src.pipeline import auto_canny_thresholds
+
+    assert auto_canny_thresholds(np.full((10, 10), 100, np.uint8)) == (67, 133)
+    assert auto_canny_thresholds(np.full((10, 10), 240, np.uint8))[1] == 255  # 상한 255
+
+
+def test_border_frame_closes_document_cut_by_frame():
+    img = np.full((400, 600, 3), 60, np.uint8)
+    cv2.fillPoly(img, [np.array([[100, -50], [500, -50], [500, 300], [100, 300]], np.int32)], (235, 235, 235))
+    edges = canny(gaussian_blur(cv2.cvtColor(img, cv2.COLOR_BGR2GRAY), 5), 50, 150)
+    assert find_document_quad(edges).quad is None  # 위쪽이 열려 있어 닫힌 윤곽선 없음
+    det = find_document_quad(edges, border_frame=True)
+    assert det.quad is not None
+    assert quad_error(order_points(det.quad), [[100, 0], [500, 0], [500, 300], [100, 300]]) < 6
+
+
+def test_hull_and_full_image_fallbacks():
+    edges = np.zeros((300, 400), np.uint8)
+    cv2.polylines(edges, [np.array([[50, 50], [350, 50], [350, 250], [50, 250]])], False, 255, 2)  # 한 변이 빠진 외곽선
+    assert find_document_quad(edges, close_ksize=1).quad is None
+    hull = find_document_quad(edges, close_ksize=1, hull_fallback=True)
+    assert hull.rule == "hull" and quad_error(order_points(hull.quad), [[50, 50], [350, 50], [350, 250], [50, 250]]) < 4
+    full = find_document_quad(np.zeros((300, 400), np.uint8), full_image_fallback=True)
+    assert full.rule == "full_image" and np.allclose(full.quad, [[0, 0], [399, 0], [399, 299], [0, 299]])

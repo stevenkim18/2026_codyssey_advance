@@ -8,7 +8,7 @@
     uv run python main.py --image img08 --blur 7 --low 30 --high 90
     uv run python main.py --mode webcam                    # 웹캠 실시간 검출 (s 저장, q 종료)
     uv run python main.py --mode evaluate                  # 20장 평가 + 파라미터 그리드 + 규칙 실험 (약 30초)
-    uv run python main.py --mode evaluate --no-grid        # 그리드 없이 빠르게
+    uv run python main.py --mode evaluate --no-grid        # 그리드 없이 빠르게 (outputs/eval/quick/)
     uv run python main.py --mode eda                       # 히스토그램 EDA 그래프
     uv run python main.py --mode annotate                  # 정답 꼭짓점 표시 (아직 안 한 이미지만)
     uv run python main.py --mode annotate --only img20 --redo
@@ -77,11 +77,12 @@ def main() -> None:
         from src.evaluate import EVAL_DIR, run
 
         report = run(with_grid=not args.no_grid)
+        out = EVAL_DIR if not args.no_grid else EVAL_DIR / "quick"
         for key in ("default", "tuned"):
             if key in report:
                 total = report[key]["table"][-1]
                 print(f"{report[key]['params']}: {total['success']}/{total['tests']} 성공 ({total['rate']:.0%})")
-        print(f"결과 → {EVAL_DIR / 'summary.md'}")
+        print(f"결과 → {out / 'summary.md'}")
         return
     if args.mode == "eda":
         from src.eda import run as run_eda

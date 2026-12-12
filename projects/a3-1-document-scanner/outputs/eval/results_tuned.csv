@@ -12,7 +12,7 @@ img10,tilted,손가림;물체가림;프레임잘림,False,,nan,nan,nan,False,큰
 img11,easy,프레임가득,True,polygon,0.0015,0.9912,0.0088,True,볼록 사각형 (면적 88%),10/30,success
 img12,easy,영수증,True,polygon,0.0024,0.9906,0.0013,True,볼록 사각형 (면적 67%),10/30,success
 img13,shadow,그림자;저조도;프레임잘림,False,,nan,nan,nan,False,면적 10% 이상인 닫힌 윤곽선 없음 (전체 352개),10/30,not_found
-img14,tilted,작은문서;원근,True,polygon,0.2504,0.3996,3.7863,False,볼록 사각형 (면적 63%),10/30,wrong_quad
+img14,tilted,작은문서;원근,True,polygon,0.2504,0.3996,0.162,False,볼록 사각형 (면적 63%),10/30,wrong_quad
 img15,complex,반사;패턴배경,True,polygon,0.1538,0.4822,0.1238,False,볼록 사각형 (면적 90%),10/30,wrong_quad
 img16,shadow,그림자;회전;프레임잘림,False,,nan,nan,nan,False,큰 윤곽선 1개 중 볼록 사각형 없음 (꼭짓점 수 [9]),10/30,not_found
 img17,easy,프레임가득,False,,nan,nan,nan,False,면적 10% 이상인 닫힌 윤곽선 없음 (전체 200개),10/30,not_found

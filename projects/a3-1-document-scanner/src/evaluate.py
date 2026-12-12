@@ -6,9 +6,11 @@
     img20(콜라주)은 정답 8장 중 하나와 맞으면 성공이다.
 부분 성공
     꼭짓점 기준은 넘었지만, 화면 안에서 검출 영역과 정답 영역의 IoU ≥ 0.9인 경우.
-    꼭짓점이 프레임 밖에 있어 "4개 꼭짓점 검출"이 원리적으로 불가능한 사진에서 보이는 부분은 맞게 잡았는지 본다.
+    꼭짓점이 프레임 밖에 있는 사진에서 보이는 부분은 맞게 잡았는지 본다. (프레임 밖 꼭짓점을 화면 경계로
+    잘라 내도 4장(img03, 04, 09, 13)은 2.5% 안에 들지만, img01, 10, 16은 완벽히 잡아도 기준을 넘는다.)
 
-실행: uv run python main.py --mode evaluate  (약 1분)
+실행: uv run python main.py --mode evaluate  (약 30초, outputs/eval/)
+      uv run python main.py --mode evaluate --no-grid  (빠른 확인용, outputs/eval/quick/ 에 따로 저장)
 """
 
 import csv
@@ -64,23 +66,29 @@ def images() -> dict[str, np.ndarray]:
 
 # ---------- 오차 ----------
 
-def corner_error(pred: np.ndarray, gt_quads: list, diag: float) -> tuple[float, int]:
-    """정답 사각형마다 시작 꼭짓점을 돌려 맞춘 평균 꼭짓점 거리의 최솟값 / 대각선. (오차, 정답 번호)"""
+def corner_error(pred: np.ndarray, gt_quads: list, diag: float) -> tuple[float, int, int]:
+    """정답 사각형마다 시작 꼭짓점을 돌려 맞춘 평균 꼭짓점 거리의 최솟값 / 대각선.
+
+    (오차, 정답 번호, 회전 k)를 돌려준다. pred[j]가 정답의 (j + k) % 4번 꼭짓점과 짝지어졌다는 뜻이다.
+    """
     pred = np.asarray(pred, float)
-    best, best_i = float("inf"), -1
+    best, best_i, best_k = float("inf"), -1, 0
     for i, quad in enumerate(gt_quads):
         q = np.asarray(quad, float)
         for k in range(4):
             err = float(np.linalg.norm(pred - np.roll(q, -k, axis=0), axis=1).mean())
             if err < best:
-                best, best_i = err, i
-    return best / diag, best_i
+                best, best_i, best_k = err, i, k
+    return best / diag, best_i, best_k
 
 
-def aspect_error(pred: np.ndarray, gt: np.ndarray) -> float:
-    """펼친 결과의 가로/세로 비가 정답으로 펼쳤을 때와 얼마나 다른가 (0.07 = 7%)."""
+def aspect_error(pred: np.ndarray, gt: np.ndarray, k: int = 0) -> float:
+    """펼친 결과의 가로/세로 비가 정답으로 펼쳤을 때와 얼마나 다른가 (0.07 = 7%).
+
+    k는 corner_error가 찾은 꼭짓점 대응이다. 홀수면 가로와 세로가 뒤바뀌므로 정답도 같은 순서로 돌려 비교한다.
+    """
     pw, ph = output_size(pred)
-    gw, gh = output_size(np.asarray(gt, float))
+    gw, gh = output_size(np.roll(np.asarray(gt, float), -k, axis=0))
     return abs((pw / ph) / (gw / gh) - 1)
 
 
@@ -125,9 +133,9 @@ def evaluate(params: Params) -> list[dict]:
             "canny_used": f"{res.canny_used[0]}/{res.canny_used[1]}",
         }
         if res.found:
-            err, gi = corner_error(res.quad, gt[m["id"]]["quads"], float(np.hypot(h, w)))
+            err, gi, k = corner_error(res.quad, gt[m["id"]]["quads"], float(np.hypot(h, w)))
             row["error"] = err
-            row["aspect_error"] = aspect_error(res.quad, gt[m["id"]]["quads"][gi])
+            row["aspect_error"] = aspect_error(res.quad, gt[m["id"]]["quads"][gi], k)
             row["success"] = err <= SUCCESS_THRESHOLD
             row["iou"] = region_iou(res.quad, gt[m["id"]]["quads"], img.shape)
         if row["success"]:
@@ -195,7 +203,7 @@ def run_grid(base: Params) -> list[dict]:
             res = scan(img, p, warp=False)
             err = float("nan")
             if res.found:
-                err, _ = corner_error(res.quad, gt[m["id"]]["quads"], float(np.hypot(*img.shape[:2])))
+                err, _, _ = corner_error(res.quad, gt[m["id"]]["quads"], float(np.hypot(*img.shape[:2])))
             out.append({"blur": b, "low": lo, "high": hi, "id": m["id"], "group": m["group"],
                         "error": err, "success": bool(res.found and err <= SUCCESS_THRESHOLD)})
     return out
@@ -428,45 +436,49 @@ def md_table(rows: list[dict], cols: list[str], fmt: dict | None = None) -> str:
 
 
 def run(with_grid: bool = True) -> dict:
+    """with_grid=False(빠른 확인)는 그리드 최적값이 없으므로 결과를 outputs/eval/quick/에 따로 쓴다.
+    보고서가 인용하는 outputs/eval/의 파일을 덮어쓰지 않기 위해서다."""
     apply_style()
-    EVAL_DIR.mkdir(parents=True, exist_ok=True)
+    out = EVAL_DIR if with_grid else EVAL_DIR / "quick"
+    out.mkdir(parents=True, exist_ok=True)
     pct = lambda v: f"{v:.0%}"
+    pct1 = lambda v: f"{v:.1%}"
     err = lambda v: "-" if np.isnan(v) else f"{v:.3f}"
     report = {}
 
     default = Params()
     default_rows = evaluate(default)
-    write_csv(default_rows, EVAL_DIR / "results_default.csv")
+    write_csv(default_rows, out / "results_default.csv")
     report["default"] = {"params": "blur 5, Canny 50/150", "table": group_table(default_rows)}
 
     if with_grid:
         grid = run_grid(default)
-        write_csv(grid, EVAL_DIR / "grid.csv")
+        write_csv(grid, out / "grid.csv")
         gs = grid_summary(grid)
-        (EVAL_DIR / "grid_summary.json").write_text(json.dumps({k: v for k, v in gs.items() if k != "count"},
+        (out / "grid_summary.json").write_text(json.dumps({k: v for k, v in gs.items() if k != "count"},
                                                                ensure_ascii=False, indent=2))
         b = gs["best"]
         tuned = replace(default, blur_ksize=b["blur"], canny_low=b["low"], canny_high=b["high"])
-        plot_grid_heatmap(gs, EVAL_DIR / "grid_heatmap.png")
-        plot_param_matrix(grid, gs, EVAL_DIR / "param_matrix.png")
+        plot_grid_heatmap(gs, out / "grid_heatmap.png")
+        plot_param_matrix(grid, gs, out / "param_matrix.png")
         if gs["disjoint_pairs"]:
             a, bb = gs["disjoint_pairs"][0]
-            plot_dilemma_pair(grid, a, bb, EVAL_DIR / "dilemma_pair.png")
+            plot_dilemma_pair(grid, a, bb, out / "dilemma_pair.png")
         report["grid"] = {k: v for k, v in gs.items() if k != "count"}
     else:
         tuned = default
 
     tuned_rows = evaluate(tuned)
-    write_csv(tuned_rows, EVAL_DIR / "results_tuned.csv")
-    plot_errors(default_rows, EVAL_DIR / "errors_default.png", "Corner error with textbook parameters (blur 5, Canny 50/150)")
-    plot_errors(tuned_rows, EVAL_DIR / "errors_tuned.png",
+    write_csv(tuned_rows, out / "results_tuned.csv")
+    plot_errors(default_rows, out / "errors_default.png", "Corner error with textbook parameters (blur 5, Canny 50/150)")
+    plot_errors(tuned_rows, out / "errors_tuned.png",
                 f"Corner error with best global parameters (blur {tuned.blur_ksize}, "
                 f"Canny {tuned.canny_low}/{tuned.canny_high})")
 
     ablation = {name: evaluate(replace(tuned, **flags)) for name, flags in RULES.items()}
     for name, rows in ablation.items():
-        write_csv(rows, EVAL_DIR / f"rules_{name.split()[0].strip('+').lower().replace(' ', '_')}.csv")
-    plot_rules(ablation, EVAL_DIR / "rules_ablation.png")
+        write_csv(rows, out / f"rules_{name.split()[0].strip('+').lower().replace(' ', '_')}.csv")
+    plot_rules(ablation, out / "rules_ablation.png")
     base_ok = {r["id"] for r in ablation["base"] if r["success"]}
     flips = {}
     for name, rows in ablation.items():
@@ -498,7 +510,8 @@ def run(with_grid: bool = True) -> dict:
         "",
         md_table(report["default"]["table"], ["group", "tests", "success", "fail", "rate", "partial"], {"rate": pct}),
         "",
-        f"## 그리드 최적 단일 파라미터 ({report['tuned']['params']})",
+        (f"## 그리드 최적 단일 파라미터 ({report['tuned']['params']})" if with_grid
+         else f"## 그리드 생략: 기본 파라미터 ({report['tuned']['params']})"),
         "",
         md_table(report["tuned"]["table"], ["group", "tests", "success", "fail", "rate", "partial"], {"rate": pct}),
         "",
@@ -508,14 +521,14 @@ def run(with_grid: bool = True) -> dict:
         "",
         "### 성공 기준을 바꾸면",
         "",
-        md_table(report["tuned"]["thresholds"], ["threshold", "success"], {"threshold": pct}),
+        md_table(report["tuned"]["thresholds"], ["threshold", "success"], {"threshold": pct1}),
         "",
         "### 이미지별",
         "",
         md_table(tuned_rows, ["id", "group", "status", "error", "iou", "aspect_error", "rule", "reason"],
                  {"error": err, "iou": err, "aspect_error": err}),
         "",
-        "## 규칙 추가 실험 (그리드 최적 파라미터 위에)",
+        "## 규칙 추가 실험 (" + ("그리드 최적 파라미터" if with_grid else "기본 파라미터") + " 위에)",
         "",
         md_table([{"config": k, **v} for k, v in flips.items()],
                  ["config", "total", "fixed", "broken", "partial", "not_found", "wrong_quad"],
@@ -538,7 +551,7 @@ def run(with_grid: bool = True) -> dict:
             "",
         ]
     sweeps = case_sweeps()
-    write_csv(sweeps, EVAL_DIR / "case_sweeps.csv")
+    write_csv(sweeps, out / "case_sweeps.csv")
     lines += [
         "## 실패 사례별 파라미터 조정",
         "",
@@ -546,7 +559,7 @@ def run(with_grid: bool = True) -> dict:
                  {"edge_ratio": pct, "error": err}),
         "",
     ]
-    (EVAL_DIR / "summary.md").write_text("\n".join(lines), encoding="utf-8")
+    (out / "summary.md").write_text("\n".join(lines), encoding="utf-8")
     return report
 
 

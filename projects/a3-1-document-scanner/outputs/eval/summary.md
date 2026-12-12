@@ -39,10 +39,10 @@
 
 | threshold | success |
 |---|---|
-| 1% | 4 |
-| 2% | 6 |
-| 5% | 7 |
-| 10% | 9 |
+| 1.0% | 4 |
+| 2.5% | 6 |
+| 5.0% | 7 |
+| 10.0% | 9 |
 
 ### 이미지별
 
@@ -61,7 +61,7 @@
 | img11 | easy | success | 0.002 | 0.991 | 0.009 | polygon | 볼록 사각형 (면적 88%) |
 | img12 | easy | success | 0.002 | 0.991 | 0.001 | polygon | 볼록 사각형 (면적 67%) |
 | img13 | shadow | not_found | - | - | - |  | 면적 10% 이상인 닫힌 윤곽선 없음 (전체 352개) |
-| img14 | tilted | wrong_quad | 0.250 | 0.400 | 3.786 | polygon | 볼록 사각형 (면적 63%) |
+| img14 | tilted | wrong_quad | 0.250 | 0.400 | 0.162 | polygon | 볼록 사각형 (면적 63%) |
 | img15 | complex | wrong_quad | 0.154 | 0.482 | 0.124 | polygon | 볼록 사각형 (면적 90%) |
 | img16 | shadow | not_found | - | - | - |  | 큰 윤곽선 1개 중 볼록 사각형 없음 (꼭짓점 수 [9]) |
 | img17 | easy | not_found | - | - | - |  | 면적 10% 이상인 닫힌 윤곽선 없음 (전체 200개) |

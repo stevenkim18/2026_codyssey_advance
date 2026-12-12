@@ -27,6 +27,7 @@ projects/a4-1-document-search/data/cache/
 
 # A3-1 test images (LMS cv19_test_images.zip, not committed)
 projects/a3-1-document-scanner/data/images/
-# A3-1 per-image scan results (derived from the uncommitted test images)
+# A3-1 per-image scan results (derived from the uncommitted test images) and quick evaluation runs
 projects/a3-1-document-scanner/outputs/scans/
 projects/a3-1-document-scanner/outputs/cases/
+projects/a3-1-document-scanner/outputs/eval/quick/

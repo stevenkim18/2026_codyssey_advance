@@ -288,6 +288,32 @@ def plot_darkening(exp, image_id, path):
     return save_figure(fig, path)
 
 
+BINARIZE_IDS = ["img05", "img12", "img18", "img13", "img07", "img16"]
+BLOCKS = (15, 31, 101)
+
+
+def binarization_comparison(ids=BINARIZE_IDS) -> list[dict]:
+    """정답 꼭짓점으로 편 문서에서 전역 Otsu와 적응형 이진화(블록 15/31/101)의 검은 화소 비율을 비교한다.
+
+    검출 실패와 이진화 실패를 분리해서 보기 위한 실험이다. 글씨만 검게 남으면 대략 5~10%다.
+    """
+    from src.geometry import warp_document
+    from src.postprocess import binarize
+
+    gt = load_ground_truth()
+    meta = {m["id"]: m for m in load_metadata()}
+    rows = []
+    for i in ids:
+        warped = warp_document(imread(image_path(meta[i])), np.asarray(gt[i]["quads"][0], float))
+        gray = to_gray(warped)
+        _, otsu = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+        row = {"id": i, "group": meta[i]["group"], "otsu": float((otsu == 0).mean())}
+        for b in BLOCKS:
+            row[f"adaptive_{b}"] = float((binarize(warped, b, 10) == 0).mean())
+        rows.append(row)
+    return rows
+
+
 def run() -> list[Path]:
     apply_style()
     rows, hists = collect()
@@ -303,6 +329,8 @@ def run() -> list[Path]:
     gt = load_ground_truth()
     exp = darkening_experiment(imread(image_path(meta["img05"])), gt["img05"]["quads"])
     paths.append(plot_darkening(exp, "img05", EDA_DIR / "darkening_experiment.png"))
+    save_stats_csv(binarization_comparison(), EDA_DIR / "binarization_shadow.csv")
+    paths.append(EDA_DIR / "binarization_shadow.csv")
     for e in exp:
         print(f"  노출 x{e['factor']}: 경계 그래디언트 중앙값 {np.median(e['boundary_grad']):.0f}, "
               f"엣지 화소 {e['edge_ratio']:.1%}, 검출 {'성공' if e['found'] else '실패'}")
