@@ -24,3 +24,6 @@ kaggle.json
 # A4-1 datasets and tokenizer cache (re-downloaded automatically)
 projects/a4-1-document-search/data/raw/
 projects/a4-1-document-search/data/cache/
+
+# A3-1 test images (LMS cv19_test_images.zip, not committed)
+projects/a3-1-document-scanner/data/images/
