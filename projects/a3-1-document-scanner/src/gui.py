@@ -84,6 +84,11 @@ def save_steps(result: ScanResult, out_dir: Path, stem: str) -> list[Path]:
     return paths
 
 
+def clamp_trackbar(value: int, minimum: int, maximum: int) -> int:
+    """CLI로 트랙바 범위를 넘는 값이 들어와도 [minimum, maximum] 안으로 맞춘다."""
+    return max(minimum, min(maximum, int(value)))
+
+
 def _read_params(base: Params) -> Params:
     values = {}
     for name, fieldname, _, minimum in TRACKBARS:
@@ -100,8 +105,9 @@ def run_gui(img: np.ndarray, stem: str, params: Params | None = None, max_frames
     cv2.namedWindow(CONTROLS, cv2.WINDOW_NORMAL)
     cv2.resizeWindow(CONTROLS, 500, 260)
     cv2.moveWindow(CONTROLS, 40 + 2 * (PANEL_SIDE + 20), 40 + PANEL_SIDE + 60)
-    for name, fieldname, maximum, _ in TRACKBARS:
-        cv2.createTrackbar(name, CONTROLS, int(getattr(base, fieldname)), maximum, lambda _v: None)
+    for name, fieldname, maximum, minimum in TRACKBARS:
+        init_val = clamp_trackbar(getattr(base, fieldname), minimum, maximum)
+        cv2.createTrackbar(name, CONTROLS, init_val, maximum, lambda _v: None)
 
     out_dir = OUTPUT_DIR / "scans" / stem
     last, result, frame = None, None, 0

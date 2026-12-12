@@ -1,6 +1,6 @@
 import numpy as np
 import pytest
-from src.gui import WINDOWS, clean_path, panel, save_steps, stage_images
+from src.gui import WINDOWS, clamp_trackbar, clean_path, panel, save_steps, stage_images
 from src.pipeline import Params, scan
 from tests.test_pipeline import synthetic_document
 
@@ -35,3 +35,16 @@ def test_save_steps_writes_stage_files(tmp_path):
     names = sorted(p.name for p in saved)
     assert "scanned_doc.png" in names and len(names) == 6
     assert all(p.stat().st_size > 0 for p in saved)
+
+
+@pytest.mark.parametrize(
+    "value, minimum, maximum, expected",
+    [
+        (-5, 1, 31, 1),
+        (7, 1, 31, 7),
+        (41, 1, 31, 31),
+        (121, 3, 101, 101),
+    ],
+)
+def test_clamp_trackbar_keeps_value_within_bounds(value, minimum, maximum, expected):
+    assert clamp_trackbar(value, minimum, maximum) == expected

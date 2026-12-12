@@ -91,6 +91,8 @@ def run_webcam(
                 saved += paths
                 msg = "펴서 저장" if result.found else "문서를 못 찾아 원본 프레임만 저장"
                 print(f"{msg}: {paths[-1]}")
+            if show and cv2.getWindowProperty(WINDOW, cv2.WND_PROP_VISIBLE) < 1:
+                break  # 창을 닫으면 종료
     finally:
         cap.release()
         if show:
