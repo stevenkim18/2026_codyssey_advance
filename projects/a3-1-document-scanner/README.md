@@ -1,7 +1,7 @@
 # A3-1. 문서 스캐너
 
 - 과제 원문: [subjects/subject_a3-1.md](../../subjects/subject_a3-1.md)
-- 진행 상태: 필수 요구사항 구현 완료 (보너스 제외)
+- 진행 상태: 필수 요구사항과 웹캠(선택) 구현 완료, 보너스 제외
 - 분석 보고서: [reports/report.md](reports/report.md)
 
 비스듬히 찍힌 문서 사진에서 문서 영역을 찾아 정면으로 펴고, 적응형 이진화로 스캔본을 만듭니다. OpenCV와 NumPy만 씁니다. 20장 테스트셋에서 성공률을 재고, 규칙 기반 접근이 어디서 왜 무너지는지 분석했습니다.
@@ -17,6 +17,7 @@ uv run python main.py --image ~/Desktop/receipt.jpg
 uv run python main.py --image img08 --no-gui       # 창 없이 단계별 이미지를 outputs/scans/img08/에 저장
 uv run python main.py --image img08 --blur 7 --low 10 --high 30
 
+uv run python main.py --mode webcam                # 웹캠: 실시간 검출, s 저장, q 종료 (--camera 1 로 다른 카메라)
 uv run python main.py --mode eda                   # 히스토그램 EDA 그래프 (outputs/eda/)
 uv run python main.py --mode evaluate              # 20장 평가 + 파라미터 그리드 + 규칙 실험 (약 30초, outputs/eval/)
 uv run python main.py --mode annotate --only img08 --redo   # 정답 꼭짓점 다시 찍기
@@ -34,6 +35,8 @@ uv run pytest -q                                   # 단위 테스트
 | 4 Contours | 후보 윤곽선(초록), 선택된 사각형(빨강)과 꼭짓점 순서. 창 제목에 검출 결과와 실패 이유를 표시 |
 | 5 Result | 투시 변환 + 적응형 이진화 결과 |
 | Controls | 트랙바: Blur Kernel, Canny Low, Canny High, Block Size, Thresh C |
+
+웹캠 모드는 프레임마다 문서 윤곽선을 빨간색으로 겹쳐 그리고, `s`를 누르면 그 프레임을 펴서 `outputs/scans/webcam/`에 저장합니다. macOS에서는 터미널 앱의 카메라 권한이 필요합니다(시스템 설정 → 개인정보 보호 및 보안 → 카메라). 실제 카메라로는 확인하지 못했고, 가짜 카메라로 단위 테스트만 했습니다.
 
 키: `s` 저장(`outputs/scans/<이름>/scanned_<이름>.png`와 단계별 이미지), `q`/`ESC` 종료. 시작 파라미터는 교과서 값(블러 5, Canny 50/150)입니다. 테스트셋 전체에서는 블러 7, Canny 10/30이 가장 많이 맞혔습니다.
 
@@ -78,6 +81,7 @@ src/
   postprocess.py      적응형 이진화
   pipeline.py         전체 파이프라인과 중간 결과, 시각화
   gui.py              창 5개와 트랙바
+  webcam.py           웹캠 실시간 검출과 캡처 저장
   eda.py              히스토그램·경계 그래디언트 분석, 노출 실험
   evaluate.py         성공률, 파라미터 그리드, 규칙 실험, 실패 사례
   annotate.py         정답 꼭짓점 표시 도구
