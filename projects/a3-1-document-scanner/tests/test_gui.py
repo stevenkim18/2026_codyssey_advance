@@ -1,6 +1,6 @@
 import numpy as np
 import pytest
-from src.gui import WINDOWS, clamp_trackbar, clean_path, panel, save_steps, stage_images
+from src.gui import WINDOWS, clamp_trackbar, clean_path, overlay_status, panel, save_steps, stage_images
 from src.pipeline import Params, scan
 from tests.test_pipeline import synthetic_document
 
@@ -48,3 +48,11 @@ def test_save_steps_writes_stage_files(tmp_path):
 )
 def test_clamp_trackbar_keeps_value_within_bounds(value, minimum, maximum, expected):
     assert clamp_trackbar(value, minimum, maximum) == expected
+
+
+def test_overlay_status_draws_banner_without_mutating_input():
+    base = np.zeros((200, 300, 3), dtype=np.uint8)
+    out = overlay_status(base, "Saved 6 files -> img08/")
+    assert out.shape == base.shape
+    assert base.sum() == 0  # 원본 미변경
+    assert out[-10:, :, 1].mean() > 50  # 하단 초록 상태 배너 표시

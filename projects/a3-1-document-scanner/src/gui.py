@@ -55,6 +55,16 @@ def message_panel(text: str, side: int = PANEL_SIDE) -> np.ndarray:
     return img
 
 
+def overlay_status(img: np.ndarray, message: str) -> np.ndarray:
+    """패널 하단에 저장 완료 등 상태 메시지를 덧그린 복사본을 돌려준다."""
+    out = img.copy()
+    h, w = out.shape[:2]
+    bar_h = min(44, max(28, h // 10))
+    cv2.rectangle(out, (0, h - bar_h), (w, h), (30, 110, 30), -1)
+    cv2.putText(out, message, (12, h - bar_h // 3), cv2.FONT_HERSHEY_SIMPLEX, 0.55, (255, 255, 255), 1, cv2.LINE_AA)
+    return out
+
+
 def stage_images(result: ScanResult) -> dict[str, np.ndarray]:
     """창 이름 → 표시할 이미지."""
     if result.found:
@@ -126,7 +136,10 @@ def run_gui(img: np.ndarray, stem: str, params: Params | None = None, max_frames
                 break
             if key == ord("s"):
                 saved = save_steps(result, out_dir, stem)
+                notice = f"Saved {len(saved)} files -> {out_dir.name}/"
                 print(f"저장 {len(saved)}개 → {out_dir}  (파라미터 {p.to_dict()})")
+                cv2.imshow(WINDOWS[4], overlay_status(panel(stage_images(result)[WINDOWS[4]]), notice))
+                cv2.setWindowTitle(WINDOWS[4], f"5 Result - {notice}")
             if cv2.getWindowProperty(WINDOWS[0], cv2.WND_PROP_VISIBLE) < 1:
                 break  # 창을 닫으면 종료
     finally:
