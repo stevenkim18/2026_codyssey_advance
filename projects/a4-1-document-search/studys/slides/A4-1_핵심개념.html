@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>단어를 세어 문서를 찾는다 — A4-1 핵심 개념</title>
+<!-- Fonts: IBM Plex Sans KR (한글 본문·제목) + Archivo (숫자·라틴 강조) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,700;0,800;0,900;1,500&family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ===========================================
+   THEME — Swiss Modern
+   색을 바꾸려면 여기만 고치면 됩니다.
+   =========================================== */
+:root{
+  --stage-bg:#e4e4e0;
+  --slide-bg:#fafaf8;
+  --ink:#0b0b0b;
+  --ink-2:#3a3a38;
+  --mute:#8d8d88;
+  --line:#d6d6d0;
+  --red:#ff3300;
+  --red-soft:#ffe3da;
+  --grid:rgba(0,0,0,.055);
+  --ko:'IBM Plex Sans KR',sans-serif;
+  --lat:'Archivo','IBM Plex Sans KR',sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+
+/* ===========================================
+   FIXED 16:9 STAGE: MANDATORY BASE STYLES (viewport-base.css)
+   =========================================== */
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-viewport{position:fixed;inset:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:var(--slide-bg,#fff)}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;display:block;visibility:hidden;opacity:0;pointer-events:none;background:var(--slide-bg,#fff)}
+.slide.active,.slide.visible{visibility:visible;opacity:1;pointer-events:auto;z-index:1}
+img,video,canvas,svg{max-width:100%;max-height:100%}
+.deck-controls{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:1000}
+@media print{
+  html,body{width:1920px;height:auto;overflow:visible;background:#fff}
+  .deck-viewport{position:static;overflow:visible;background:#fff}
+  .deck-stage{position:static;width:auto;height:auto;transform:none!important;background:none}
+  .slide{position:relative;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;width:1920px;height:1080px;break-after:page;page-break-after:always}
+  .slide:last-child{break-after:auto;page-break-after:auto}
+  .deck-controls{display:none!important}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.2s!important}
+}
+
+/* ===========================================
+   SLIDE BASE — 격자 배경, 공통 타이포
+   =========================================== */
+.slide{font-family:var(--ko);color:var(--ink);word-break:keep-all;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:120px 120px}
+.lat{font-family:var(--lat)}
+.red{color:var(--red)}
+.mute{color:var(--mute)}
+b,strong{font-weight:700}
+
+/* --- 상단 크롬: 과제명 · 섹션 · 쪽번호 --- */
+.top{position:absolute;left:120px;right:120px;top:64px;display:flex;justify-content:space-between;align-items:baseline;
+  font-size:22px;font-weight:500;letter-spacing:.02em;color:var(--ink-2)}
+.top b{font-family:var(--lat);font-weight:800;color:var(--ink);letter-spacing:.06em;margin-right:8px}
+.top .pg{font-family:var(--lat);font-weight:700;letter-spacing:.08em;color:var(--ink)}
+.rule{position:absolute;left:120px;right:120px;top:112px;height:3px;background:var(--ink);transform-origin:left;transform:scaleX(0);transition:transform .9s var(--ease)}
+.visible .rule{transform:scaleX(1)}
+
+/* --- 제목 영역 --- */
+.hd{position:absolute;left:120px;top:176px;width:1680px}
+.kick{font-size:26px;font-weight:600;color:var(--red);letter-spacing:.02em;margin-bottom:20px}
+.kick .lat{font-weight:800}
+h2{font-size:80px;font-weight:700;line-height:1.16;letter-spacing:-.035em}
+h2 em{font-style:normal;color:var(--red)}
+
+/* --- 본문 영역 (제목 아래) --- */
+.bd{position:absolute;left:120px;right:120px;top:470px;bottom:110px}
+.cap{font-size:30px;line-height:1.55;color:var(--ink-2)}
+.cap b{color:var(--ink)}
+.small{font-size:24px;line-height:1.5;color:var(--mute)}
+
+/* ===========================================
+   REVEAL ANIMATION — .visible 슬라이드에서 순서대로 등장
+   =========================================== */
+.r{opacity:0;transform:translateY(36px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.visible .r{opacity:1;transform:none}
+.d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}.d4{transition-delay:.48s}.d5{transition-delay:.6s}.d6{transition-delay:.72s}
+@media print{.r{opacity:1!important;transform:none!important}.rule{transform:none!important}}
+
+/* ===========================================
+   COMPONENTS
+   =========================================== */
+/* 상자 체인 (파이프라인) */
+.chain{display:flex;align-items:stretch}
+.chain .bx{flex:1;border:3px solid var(--ink);margin-right:-3px;padding:28px 30px 30px;background:var(--slide-bg);position:relative}
+.chain .bx .n{font-family:var(--lat);font-weight:800;font-size:22px;letter-spacing:.08em;color:var(--mute)}
+.chain .bx .t{font-size:46px;font-weight:700;margin-top:10px;letter-spacing:-.02em}
+.chain .bx .s{font-size:24px;color:var(--ink-2);margin-top:10px;line-height:1.45}
+.chain .bx.on{background:var(--ink);color:var(--slide-bg)}
+.chain .bx.on .s,.chain .bx.on .n{color:#cfcfca}
+.chain .bx.hot{background:var(--red);border-color:var(--red);color:#fff;z-index:1}
+.chain .bx.hot .s,.chain .bx.hot .n{color:#fff}
+
+/* 칩 (토큰) */
+.chip{display:inline-block;font-size:34px;font-weight:600;padding:10px 22px;border:3px solid var(--ink);margin:0 10px 12px 0;line-height:1.2;background:var(--slide-bg)}
+.chip.fill{background:var(--ink);color:var(--slide-bg)}
+.chip.hot{background:var(--red);border-color:var(--red);color:#fff}
+.chip.ghost{border-color:var(--line);color:var(--mute);text-decoration:line-through;text-decoration-thickness:3px}
+.chip.soft{border-color:var(--line);color:var(--mute)}
+.chip.sm{font-size:26px;padding:6px 16px;border-width:2px}
+
+/* 카드 */
+.card{border:3px solid var(--ink);padding:40px 44px;background:var(--slide-bg)}
+.card.hot{border-color:var(--red);box-shadow:12px 12px 0 var(--red)}
+.card.soft{border-color:var(--line)}
+.card h3{font-size:40px;font-weight:700;letter-spacing:-.02em;margin-bottom:18px}
+.card .lab{font-family:var(--lat);font-weight:800;font-size:20px;letter-spacing:.12em;color:var(--mute);margin-bottom:14px}
+.card.hot .lab{color:var(--red)}
+
+/* 수식 */
+.math{font-family:var(--lat);font-weight:500;letter-spacing:0;white-space:nowrap}
+.math i{font-style:italic}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .12em;line-height:1.15}
+.frac>span:first-child{border-bottom:.055em solid currentColor;padding:0 .18em .06em}
+.frac>span:last-child{padding:.06em .18em 0}
+.sub{font-size:.6em;vertical-align:-.25em}
+.sup{font-size:.6em;vertical-align:.7em}
+.norm{padding:0 .08em}
+
+/* 화살표 */
+.arw{font-family:var(--lat);font-weight:800;color:var(--red);font-size:56px;line-height:1}
+
+/* 막대 */
+.bar{height:44px;background:var(--ink);transform-origin:left;transform:scaleX(0);transition:transform 1s var(--ease)}
+.visible .bar{transform:scaleX(1)}
+.bar.hot{background:var(--red)}
+.bar.soft{background:var(--line)}
+
+/* 큰 숫자 */
+.big{font-family:var(--lat);font-weight:900;letter-spacing:-.05em;line-height:.85}
+
+/* 표 */
+.tbl{border-collapse:collapse;width:100%;font-size:30px}
+.tbl th,.tbl td{border-bottom:2px solid var(--line);padding:18px 16px;text-align:left;vertical-align:top}
+.tbl th{font-size:22px;font-weight:700;letter-spacing:.06em;color:var(--mute);border-bottom:3px solid var(--ink)}
+.tbl td:first-child{font-weight:700}
+
+/* 파이썬 한 줄 */
+.py{font-family:'JetBrains Mono',monospace;font-size:25px;line-height:1.55;background:#0b0b0b;color:#f2f2ee;padding:16px 24px;display:inline-block;white-space:pre;position:relative}
+.py::before{content:"Python";position:absolute;right:10px;top:-24px;font:700 15px var(--lat);letter-spacing:.12em;color:var(--mute)}
+.py .c{color:#8d8d88}.py .k{color:#ff8a66}
+/* 일상 비유 */
+.ana{border-left:6px solid var(--red);padding:4px 0 4px 22px;font-size:27px;line-height:1.5;color:var(--ink-2)}
+.ana::before{content:"비유";display:block;font:800 18px var(--lat);font-family:var(--ko);letter-spacing:.1em;color:var(--red);margin-bottom:2px}
+/* 따라가는 예제 표시 */
+.extag{position:absolute;right:120px;top:176px;background:var(--red);color:#fff;font-size:24px;font-weight:700;padding:10px 20px;letter-spacing:.02em}
+/* 숫자 표 */
+.mtx{border-collapse:collapse;font-family:var(--lat);font-size:24px}
+.mtx th{font-weight:600;color:var(--mute);font-size:19px;padding:0 0 10px}
+.mtx th.v{writing-mode:vertical-rl;transform:rotate(180deg);height:150px;vertical-align:bottom;text-align:left;padding:0 0 10px}
+.mtx td{width:74px;height:58px;text-align:center;border:1px solid #e6e6e1}
+.mtx td.z{color:#cfcfc9}
+.mtx td.o{background:var(--ink);color:#fff;font-weight:800}
+.mtx td.l{border:none;text-align:left;font-weight:800;width:110px;padding-right:12px}
+.mtx .hl{outline:3px solid var(--red);outline-offset:-3px}
+/* 결과 목록 (검색 데모) */
+.res{list-style:none;border-top:3px solid var(--ink)}
+.res li{display:grid;grid-template-columns:96px 1fr auto;gap:18px;align-items:baseline;padding:13px 0;border-bottom:2px solid var(--line);font-size:26px;line-height:1.35}
+.res li .sc{font-family:var(--lat);font-weight:800;color:var(--red)}
+.res li .lb{font-size:20px;font-weight:700;color:var(--mute);white-space:nowrap}
+.res li.bad{background:var(--red-soft)}
+/* 기여도 막대 */
+.contrib{display:grid;grid-template-columns:150px 1fr 90px;gap:12px 16px;align-items:center;font-size:27px;font-weight:600}
+.contrib i{display:block;height:30px;background:var(--red);transform-origin:left;transform:scaleX(0);transition:transform 1s var(--ease) .3s}
+.visible .contrib i{transform:scaleX(1)}
+.contrib.alt i{background:var(--ink)}
+.contrib b{font-family:var(--lat);font-weight:800;font-size:24px;text-align:right}
+/* 터미널 박스 */
+.term{background:#0b0b0b;color:#f2f2ee;font-family:'JetBrains Mono',monospace;font-size:27px;line-height:1.7;padding:30px 36px}
+.term .p{color:#8d8d88}.term .hl2{color:#ff8a66}
+
+/* ===========================================
+   SLIDE TYPE: TITLE
+   =========================================== */
+.s-title .circle{position:absolute;right:120px;top:240px;width:600px;height:600px;border-radius:50%;background:var(--red);transform:scale(.6);opacity:0;transition:all 1.1s var(--ease) .2s}
+.s-title.visible .circle{transform:scale(1);opacity:1}
+.s-title .tfidf{position:absolute;right:150px;bottom:150px;font-size:220px}
+.s-title .ttl{position:absolute;left:120px;top:300px;width:900px}
+.s-title h1{font-weight:700;font-size:132px;line-height:1.08;letter-spacing:-.045em}
+.s-title h1 em{font-style:normal;color:var(--red)}
+.s-title .ttl p{margin-top:48px;font-size:36px;font-weight:500;line-height:1.5;color:var(--ink-2)}
+.s-title .chain{position:absolute;left:120px;bottom:110px}
+.s-title .chain .bx{flex:none;padding:14px 28px}
+.s-title .chain .bx .t{font-size:26px;margin:0;font-weight:500}
+
+/* ===========================================
+   SLIDE TYPE: SECTION DIVIDER — 왼쪽 빨간 패널
+   =========================================== */
+.s-sec .panel{position:absolute;left:0;top:0;bottom:0;width:760px;background:var(--red);transform-origin:left;transform:scaleX(0);transition:transform 1s var(--ease)}
+.s-sec.visible .panel{transform:scaleX(1)}
+.s-sec .no{position:absolute;left:96px;bottom:60px;font-size:420px;color:#fff;opacity:0;transition:opacity .8s ease .35s}
+.s-sec.visible .no{opacity:1}
+.s-sec .goal{position:absolute;left:120px;top:112px;font-size:26px;font-weight:600;color:#fff;letter-spacing:.04em;opacity:0;transition:opacity .8s ease .4s}
+.s-sec.visible .goal{opacity:1}
+.s-sec .txt{position:absolute;left:880px;top:330px;width:920px}
+.s-sec h2{font-size:120px;letter-spacing:-.045em;line-height:1.08}
+.s-sec .txt p{margin-top:40px;font-size:36px;line-height:1.55;color:var(--ink-2)}
+.s-sec .txt ul{list-style:none;margin-top:56px;border-top:3px solid var(--ink)}
+.s-sec .txt li{font-size:30px;font-weight:500;padding:18px 0;border-bottom:2px solid var(--line);display:flex;gap:24px}
+.s-sec .txt li span{font-family:var(--lat);font-weight:800;color:var(--red);min-width:56px}
+
+/* ===========================================
+   SLIDE TYPE: STATEMENT — 문장 하나
+   =========================================== */
+.s-stmt .q{position:absolute;left:120px;top:300px;width:1500px;font-size:104px;font-weight:700;line-height:1.2;letter-spacing:-.045em}
+.s-stmt .q em{font-style:normal;color:var(--red)}
+.s-stmt .a{position:absolute;left:120px;bottom:130px;width:1400px;font-size:34px;line-height:1.55;color:var(--ink-2)}
+.s-stmt .mark{position:absolute;right:120px;top:200px;width:220px;height:220px;border:3px solid var(--ink);border-radius:50%}
+.s-stmt .mark::after{content:"";position:absolute;left:50%;top:50%;width:70px;height:70px;margin:-35px 0 0 -35px;background:var(--red);border-radius:50%}
+
+/* ===========================================
+   NOTES PANEL & EDIT CHROME (스테이지 밖)
+   =========================================== */
+.notes{display:none}
+#notesPanel{position:fixed;left:0;right:0;bottom:0;z-index:2000;max-height:34vh;overflow:auto;background:rgba(11,11,11,.94);color:#f2f2ee;
+  font-family:var(--ko);font-size:17px;line-height:1.7;padding:18px 28px 22px;transform:translateY(100%);transition:transform .35s var(--ease);word-break:keep-all}
+#notesPanel.open{transform:none}
+#notesPanel h4{font-family:var(--lat);font-size:12px;letter-spacing:.18em;color:var(--red);margin-bottom:6px}
+#notesPanel p+p{margin-top:8px}
+#notesPanel b{color:#fff}
+#progress{position:fixed;left:0;bottom:0;height:4px;background:var(--red);z-index:1500;transition:width .4s var(--ease)}
+#hint{position:fixed;right:16px;bottom:12px;z-index:1400;font:12px var(--lat);color:#777;letter-spacing:.06em}
+.edit-hotzone{position:fixed;top:0;left:0;width:80px;height:80px;z-index:10000;cursor:pointer}
+.edit-toggle{position:fixed;top:16px;left:16px;z-index:10001;font:600 14px var(--ko);padding:8px 14px;border:2px solid var(--ink);background:#fff;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s}
+.edit-toggle.show,.edit-toggle.active{opacity:1;pointer-events:auto}
+.edit-toggle.active{background:var(--red);color:#fff;border-color:var(--red)}
+body.editing [contenteditable="true"]{outline:2px dashed rgba(255,51,0,.5);outline-offset:4px}
+</style>
+</head>
+<body>
+<div class="deck-viewport">
+<main class="deck-stage" id="deckStage">
+
+<!-- =========================================================
+     01 · TITLE
+     ========================================================= -->
+<section class="slide s-title">
+  <div class="top r"><span><b>A4-1</b>문서 검색기</span><span>핵심 개념 정리</span></div>
+  <div class="rule"></div>
+  <div class="circle"></div>
+  <div class="tfidf big r d4">TF·IDF</div>
+  <div class="ttl">
+    <h1 class="r d1">단어를 세어<br><em>문서를 찾는다</em></h1>
+    <p class="r d2">순서를 버린 단어 주머니로 검색과 분류는 어디까지 되고, 어디서 무너지는가</p>
+  </div>
+  <div class="chain r d3"><div class="bx"><div class="t">원문</div></div><div class="bx"><div class="t">정제</div></div><div class="bx"><div class="t">토큰</div></div><div class="bx on"><div class="t">벡터</div></div><div class="bx"><div class="t">검색 · 분류</div></div></div>
+  <aside class="notes"><p>이 과제는 문서를 <b>단어 빈도로만</b> 숫자 벡터로 바꿔서 검색하고 분류하는 시스템입니다. 영어 뉴스그룹 글 4,646건(5개 게시판)과 한국어 뉴스 제목 7,000건(7개 주제)을 썼습니다.</p><p>오늘은 코드보다 각 단계가 <b>왜</b> 그렇게 동작하는지에 집중해서 설명하겠습니다.</p></aside>
+</section>
+
+<!-- =========================================================
+     02 · STATEMENT — 과제의 질문
+     ========================================================= -->
+<section class="slide s-stmt">
+  <div class="top r"><span><b>A4-1</b>문서 검색기</span><span class="pg"></span></div>
+  <div class="rule"></div>
+  <div class="mark r d3"></div>
+  <p class="q r d1">단어의 <em>출현 빈도만으로</em><br>문서의 의미를<br>파악할 수 있을까?</p>
+  <p class="a r d2">이 과제의 처음 질문입니다. 답은 <b>“주제는 꽤 잘 가르지만, 의미는 보지 못한다”</b>입니다. 이 자료는 그 답에 이르는 길을 따라갑니다.</p>
+  <aside class="notes"><p>결론부터 말하면, 단어 빈도만으로도 주제 분류는 영어 정확도 0.900, 한국어 0.770까지 나옵니다.</p><p>하지만 어순, 동의어, 부정, 문맥은 전혀 반영하지 못합니다. 앞부분은 "어디까지 되는가", 마지막 섹션은 "어디서 무너지는가"입니다.</p></aside>
+</section>
+
+<!-- =========================================================
+     03 · PIPELINE — 전체 지도
+     ========================================================= -->
+<section class="slide">
+  <div class="top r"><span><b>A4-1</b>전체 흐름</span><span class="pg"></span></div>
+  <div class="rule"></div>
+  <div class="hd"><div class="kick r">전체 지도</div><h2 class="r d1">문장을 <em>숫자 배열</em>로 바꾸면<br>검색도 분류도 벡터 계산이 된다</h2></div>
+  <div class="bd" style="top:560px">
+    <div class="chain r d2">
+      <div class="bx"><div class="n">01</div><div class="t">원문</div><div class="s">날것의 문장<br>표기 · 잡음이 섞여 있음</div></div>
+      <div class="bx"><div class="n">02</div><div class="t">정제</div><div class="s">같은 말은 같은 표기로<br>잡음은 지운다</div></div>
+      <div class="bx"><div class="n">03</div><div class="t">토큰</div><div class="s">셀 수 있는 단위로<br>자르고 거른다</div></div>
+      <div class="bx hot"><div class="n">04</div><div class="t">벡터</div><div class="s">BoW → TF-IDF<br>문서 하나 = 숫자 배열</div></div>
+      <div class="bx on"><div class="n">05</div><div class="t">검색 · 분류</div><div class="s">코사인 유사도<br>선형 분류기</div></div>
+    </div>
+    <p class="cap r d3" style="margin-top:48px">앞 단계의 선택이 뒤 단계의 결과를 정합니다. <b>토큰을 잘못 자르면 TF-IDF도, 검색도, 분류도 복구할 방법이 없습니다.</b></p>
+  </div>
+  <aside class="notes"><p>파이프라인은 다섯 단계입니다. 원문을 정제하고, 토큰으로 자르고, TF-IDF 벡터로 바꾼 뒤, 그 벡터로 검색(코사인 유사도)과 분류(로지스틱 회귀)를 합니다.</p><p>핵심은 <b>문서와 검색어가 똑같은 파이프라인을 지나야 한다</b>는 점입니다. 그래야 같은 단어가 같은 열에 놓입니다.</p></aside>
+</section>
+
+<!-- =========================================================
+     NEW · 먼저 낱말부터
+     ========================================================= -->
+<section class="slide">
+  <div class="top r"><span><b>A4-1</b>용어 정리</span><span class="pg"></span></div>
+  <div class="rule"></div>
+  
+  <div class="hd"><div class="kick r">먼저 낱말부터</div><h2 class="r d1">이 자료에 계속 나오는 <em>여덟 개</em>의 낱말</h2></div>
+  <div class="bd r d2" style="top:400px;display:grid;grid-template-columns:repeat(4,1fr);gap:48px 56px"><div style="border-top:3px solid var(--ink);padding-top:18px"><div style="font-size:40px;font-weight:700">코퍼스</div><div class="lat mute" style="font-size:20px;font-weight:700;letter-spacing:.06em;margin:4px 0 12px">corpus</div><p class="cap" style="font-size:27px">분석할 문서 전체의 묶음</p></div><div style="border-top:3px solid var(--ink);padding-top:18px"><div style="font-size:40px;font-weight:700">문서</div><div class="lat mute" style="font-size:20px;font-weight:700;letter-spacing:.06em;margin:4px 0 12px">document</div><p class="cap" style="font-size:27px">글 하나. 검색과 분류의 단위</p></div><div style="border-top:3px solid var(--ink);padding-top:18px"><div style="font-size:40px;font-weight:700">토큰</div><div class="lat mute" style="font-size:20px;font-weight:700;letter-spacing:.06em;margin:4px 0 12px">token</div><p class="cap" style="font-size:27px">문서를 잘라 얻은, 셀 수 있는 조각</p></div><div style="border-top:3px solid var(--ink);padding-top:18px"><div style="font-size:40px;font-weight:700">어휘</div><div class="lat mute" style="font-size:20px;font-weight:700;letter-spacing:.06em;margin:4px 0 12px">vocabulary</div><p class="cap" style="font-size:27px">서로 다른 토큰의 목록 = 벡터의 칸 수</p></div><div style="border-top:3px solid var(--ink);padding-top:18px"><div style="font-size:40px;font-weight:700">레이블</div><div class="lat mute" style="font-size:20px;font-weight:700;letter-spacing:.06em;margin:4px 0 12px">label</div><p class="cap" style="font-size:27px">문서에 붙은 정답 카테고리</p></div><div style="border-top:3px solid var(--ink);padding-top:18px"><div style="font-size:40px;font-weight:700">DF</div><div class="lat mute" style="font-size:20px;font-weight:700;letter-spacing:.06em;margin:4px 0 12px">document frequency</div><p class="cap" style="font-size:27px">그 단어가 나온 문서의 수</p></div><div style="border-top:3px solid var(--ink);padding-top:18px"><div style="font-size:40px;font-weight:700">OOV</div><div class="lat mute" style="font-size:20px;font-weight:700;letter-spacing:.06em;margin:4px 0 12px">out of vocabulary</div><p class="cap" style="font-size:27px">어휘에 없는, 처음 보는 단어 → 버려진다</p></div><div style="border-top:3px solid var(--ink);padding-top:18px"><div style="font-size:40px;font-weight:700">희소 행렬</div><div class="lat mute" style="font-size:20px;font-weight:700;letter-spacing:.06em;margin:4px 0 12px">sparse matrix</div><p class="cap" style="font-size:27px">칸 대부분이 0인 행렬</p></div></div>
+  <aside class="notes"><p>본론에 앞서 계속 쓰이는 낱말을 맞춰 둡니다. 특히 <b>어휘</b>는 "벡터의 칸 수"이고, <b>OOV</b>는 어휘에 없어서 벡터에 들어가지 못하는 단어라는 점을 기억해 주세요.</p><p>예를 들어 영어 데이터는 문서 4,646개, 어휘 13,387개라서 문서 하나가 숫자 13,387개짜리 리스트가 됩니다.</p></aside>
+</section>
+
+<!-- =========================================================
+     NEW · 실험 데이터
+     ========================================================= -->
+<section class="slide">
+  <div class="top r"><span><b>A4-1</b>실험 데이터</span><span class="pg"></span></div>
+  <div class="rule"></div>
+  
+  <div class="hd"><div class="kick r">실험 데이터</div><h2 class="r d1">영어 게시판 글과 <em>한국어 뉴스 제목</em></h2></div>
+  <div class="bd" style="top:400px;display:grid;grid-template-columns:1fr 1fr;gap:72px">
+    <div class="card r d2"><div class="lab">영어 · 20 Newsgroups</div>
+      <div style="display:flex;align-items:baseline;gap:18px"><span class="big" style="font-size:96px">4,646</span><span class="cap">건 · 게시판 글 · 5개 게시판</span></div>
+      <div style="margin:20px 0 6px"><span class="chip sm lat">comp.graphics</span><span class="chip sm lat">comp.windows.x</span><span class="chip sm lat">rec.sport.baseball</span><span class="chip sm lat">rec.sport.hockey</span><span class="chip sm lat hot">sci.space</span></div>
+      <p class="cap" style="font-size:27px">비슷한 쌍 둘(컴퓨터 · 스포츠)과 다른 주제 하나. 헤더 · 서명 · 인용문은 <b>지웠다</b> — 작성자 정보가 정답 힌트가 되고 개인정보도 들어 있다.</p></div>
+    <div class="card r d3"><div class="lab">한국어 · KLUE-YNAT</div>
+      <div style="display:flex;align-items:baseline;gap:18px"><span class="big" style="font-size:96px">7,000</span><span class="cap">건 · 뉴스 제목 · 7개 주제</span></div>
+      <div style="margin:20px 0 6px"><span class="chip sm">IT과학</span><span class="chip sm">경제</span><span class="chip sm">사회</span><span class="chip sm">생활문화</span><span class="chip sm">세계</span><span class="chip sm">스포츠</span><span class="chip sm">정치</span></div>
+      <p class="cap" style="font-size:27px">주제마다 1,000건씩. 제목이라 <b>아주 짧다</b> — 단어 몇 개에 결과가 좌우된다. 라이선스 CC BY-SA 4.0.</p></div>
+  </div>
+  <aside class="notes"><p>영어는 sklearn에 내장된 20 Newsgroups에서 5개 게시판을 골랐습니다. 비슷한 쌍(graphics/windows.x, baseball/hockey)을 넣어 BoW가 어디서 헷갈리는지 보려는 의도입니다. 헤더만으로 학습한 분류기가 0.853으로 본문만 쓴 경우(0.838)보다 높아서, 헤더를 남기면 정답 힌트가 샙니다.</p><p>한국어는 KLUE-YNAT 뉴스 제목입니다. 주석자 3명의 1순위가 일치한 제목이 61.9%뿐이라 정확도에 현실적인 상한이 있습니다. 정리 과정에서 개인정보(이메일·URL)를 가리고 빈 문서와 중복을 지웠습니다.</p></aside>
+</section>
+
+<!-- =========================================================
+     NEW · 따라가는 예제 · 미니 코퍼스
+     ========================================================= -->
+<section class="slide">
+  <div class="top r"><span><b>A4-1</b>따라가는 예제</span><span class="pg"></span></div>
+  <div class="rule"></div>
+  
+  <div class="hd"><div class="kick r">따라가는 예제 · 미니 코퍼스</div><h2 class="r d1">문장 다섯 개로 <em>처음부터 끝까지</em><br>손으로 계산해 본다</h2></div>
+  <div class="bd" style="top:470px;display:grid;grid-template-columns:1.6fr 1fr;gap:80px">
+    <ul class="res r d2"><li style="grid-template-columns:110px 1fr 180px;font-size:34px"><span class="sc" style="color:var(--ink)">doc 0</span><span class="lat" style="font-weight:600">The rocket launched into space!</span><span class="lb" style="font-size:22px;color:var(--red)">space</span></li><li style="grid-template-columns:110px 1fr 180px;font-size:34px"><span class="sc" style="color:var(--ink)">doc 1</span><span class="lat" style="font-weight:600">NASA launched a new space telescope.</span><span class="lb" style="font-size:22px;color:var(--red)">space</span></li><li style="grid-template-columns:110px 1fr 180px;font-size:34px"><span class="sc" style="color:var(--ink)">doc 2</span><span class="lat" style="font-weight:600">The pitcher threw a fast ball.</span><span class="lb" style="font-size:22px;">baseball</span></li><li style="grid-template-columns:110px 1fr 180px;font-size:34px"><span class="sc" style="color:var(--ink)">doc 3</span><span class="lat" style="font-weight:600">Our team won the baseball game.</span><span class="lb" style="font-size:22px;">baseball</span></li><li style="grid-template-columns:110px 1fr 180px;font-size:34px;background:var(--red-soft)"><span class="sc" style="color:var(--ink)">doc 4</span><span class="lat" style="font-weight:600">Astronauts watched the baseball game in space.</span><span class="lb" style="font-size:22px;color:var(--red)">space</span></li></ul>
+    <div class="r d3"><p class="cap"><b>우주(space)</b>와 <b>야구(baseball)</b> 두 주제.</p>
+      <p class="cap" style="margin-top:18px"><b class="red">doc 4</b>는 일부러 애매하다 — 우주비행사가 야구를 본다.</p>
+      <p class="cap" style="margin-top:30px;border-top:3px solid var(--ink);padding-top:22px">각 섹션 끝의 <span class="extag" style="position:static;font-size:20px;padding:4px 10px">예제</span> 슬라이드에서 이 문장들이 토큰 → 행렬 → TF-IDF → 검색 → 분류로 이어진다.</p></div>
+  </div>
+  <aside class="notes"><p>실제 데이터는 수천 건이라 계산을 눈으로 따라갈 수 없습니다. 그래서 문장 5개짜리 미니 코퍼스로 모든 단계를 손으로 계산해 보입니다. 학습 자료(studys) 노트북에서도 같은 다섯 문장을 쓰므로, 나중에 같은 숫자로 복습할 수 있습니다.</p><p>doc 4는 레이블이 space지만 baseball, game이 섞여 있어서 분류 예제에서 다시 봅니다.</p></aside>
+</section>
+
+<!-- =========================================================
+     04 · SECTION 01 — 전처리
+     ========================================================= -->
+<section class="slide s-sec">
+  <div class="panel"></div><div class="goal">학습 목표 ① 토큰화 · ⑤ 전처리 기준</div><div class="no big">01</div>
+  <div class="txt">
+    <h2 class="r d1">전처리</h2>
+    <p class="r d2">무엇을 한 단어로 셀지 정하는 단계. 정답은 없고, <b>근거</b>가 있어야 한다.</p>
+    <ul class="r d3"><li><span>1.1</span>정제 — 합칠 것과 지울 것</li><li><span>1.2</span>토큰화 — 영어와 한국어가 다른 이유</li><li><span>1.3</span>불용어 — 흔한 단어를 숫자로 고르기</li></ul>
+  </div>
+  <aside class="notes"><p>과제는 전처리 기준을 직접 설계하고 근거를 쓰라고 요구합니다. 그래서 이 섹션은 "규칙"보다 "판단한 이유"와 "알고도 감수한 손실"을 말하는 데 집중합니다.</p></aside>
+</section>
+
+<!-- =========================================================
+     05 · 정제의 목적
+     ========================================================= -->
+<section class="slide">
+  <div class="top r"><span><b>A4-1</b>01 전처리 · 정제</span><span class="pg"></span></div>
+  <div class="rule"></div>
+  <div class="hd"><div class="kick r">정제 Cleaning</div><h2 class="r d1">컴퓨터에게 <em>Space</em>와 <em>space.</em>는<br>다른 단어다</h2></div>
+  <div class="bd" style="display:grid;grid-template-columns:1fr 1fr;gap:72px">
+    <div class="card r d2">
+      <div class="lab">목적 · 합친다</div>
+      <div style="display:flex;align-items:center;gap:28px">
+        <div><span class="chip soft">Space</span><br><span class="chip soft">space.</span><br><span class="chip soft">SPACE:</span></div>
+        <div class="arw">→</div>
+        <div><span class="chip hot" style="font-size:48px">space</span></div>
+      </div>
+      <p class="cap" style="margin-top:10px">한 단어가 여러 열로 쪼개지면 검색어가 문서를 <b>찾지 못하고</b>, 문서 빈도가 나뉘어 IDF가 틀어진다.</p>
+    </div>
+    <div class="card r d3">
+      <div class="lab">대가 · 지나치면 잃는다</div>
+      <div style="font-size:38px;font-weight:600;line-height:1.9">
+        <span class="lat">C++</span> <span class="arw" style="font-size:36px">→</span> <span class="lat">c</span><br>
+        北 미사일 발사 <span class="arw" style="font-size:36px">→</span> <span class="mute">미사일 발사</span>
+      </div>
+      <p class="cap" style="margin-top:14px">정제는 <b>합치는 이득과 잃는 정보 사이의 균형</b>을 정하는 일이다.</p>
+    </div>
+  </div>
+  <aside class="notes"><p>BoW는 글자가 정확히 같아야 같은 단어로 봅니다. 공백으로만 자르면 영어 <b>space</b>가 43가지 모양으로 나뉘고, 정제 후 영어 어휘가 105,324개에서 36,444개로 줄었습니다.</p><p>반대로 한국어에서 한자를 지우면 北(북한), 美(미국) 같은 가장 강한 주제 단서를 잃습니다. 그래서 한자는 남겼고, 실제로 정치 주제 가중치 1위가 北, 세계 1위가 美였습니다.</p></aside>
+</section>
+
+<!-- =========================================================
+     06 · 화이트리스트
+     ========================================================= -->
+<section class="slide">
+  <div class="top r"><span><b>A4-1</b>01 전처리 · 정제 기준</span><span class="pg"></span></div>
+  <div class="rule"></div>
+  <div class="hd"><div class="kick r">학습 목표 ⑤ · 특수문자 범위</div><h2 class="r d1">지울 것을 나열하지 말고<br><em>남길 것</em>을 정한다</h2></div>
+  <div class="bd" style="display:grid;grid-template-columns:1fr 1fr;gap:72px">
+    <div class="card soft r d2">
+      <div class="lab">블랙리스트 · 지울 문자 나열</div>
+      <div><span class="chip sm">!</span><span class="chip sm">?</span><span class="chip sm">.</span><span class="chip sm">,</span><span class="chip sm">(</span><span class="chip sm">)</span></div>
+      <p class="cap" style="margin-top:12px">목록에 없는 문자는 그대로 남는다</p>
+      <div style="margin-top:14px"><span class="chip sm soft" style="text-decoration:none">…</span><span class="chip sm soft" style="text-decoration:none">·</span><span class="chip sm soft" style="text-decoration:none">↑</span><span class="chip sm soft" style="text-decoration:none">이모지</span><span class="chip sm soft" style="text-decoration:none">제어 문자</span></div>
+    </div>
+    <div class="card hot r d3">
+      <div class="lab">화이트리스트 · 남길 범위 지정 ✓</div>
+      <div><span class="chip sm fill">한글</span><span class="chip sm fill">한자</span><span class="chip sm fill">영문</span><span class="chip sm fill">숫자</span><span class="chip sm fill">공백</span></div>
+      <p class="cap" style="margin-top:12px">그 밖의 모든 문자는 <b>예상하지 못한 것까지</b> 자동으로 지워진다</p>
+      <p class="cap" style="margin-top:14px">리포트에도 <b>“무엇을 남겼는가”</b>로 한 줄에 쓸 수 있다</p>
+    </div>
+  </div>
+  <aside class="notes"><p>실제 데이터에는 …, ·, ↑ 같은 예상하지 못한 문자가 반드시 섞여 있어서, 지울 목록을 완전하게 만들 수 없습니다. 남길 범위를 정하면 그 밖은 자동으로 지워집니다.</p><p>영어는 알파벳과 단어 안 아포스트로피만, 한국어는 한글·한자·영문·숫자·공백만 남겼습니다. 영어 숫자를 지운 대가로 3D → d, C++ → c가 되지만, 이 데이터에서 주제를 가르는 핵심어가 아니라서 <b>알고 감수했다</b>고 리포트에 썼습니다.</p></aside>
+</section>
+
+<!-- =========================================================
+     07 · 토큰화의 목적
+     ========================================================= -->
+<section class="slide">
+  <div class="top r"><span><b>A4-1</b>01 전처리 · 토큰화</span><span class="pg"></span></div>
+  <div class="rule"></div>
+  <div class="hd"><div class="kick r">학습 목표 ① · 토큰화 Tokenization</div><h2 class="r d1">토큰화는 문장을<br><em>셀 수 있는 단위</em>로 자르는 일</h2></div>
+  <div class="bd" style="display:grid;grid-template-columns:1fr 1fr;gap:72px">
+    <div class="r d2">
+      <div class="big red" style="font-size:120px">①</div>
+      <p style="font-size:44px;font-weight:700;margin:18px 0 26px">같은 의미는 같은 토큰</p>
+      <div style="display:flex;align-items:center;gap:22px"><div><span class="chip sm soft">학교에</span><span class="chip sm soft">학교를</span><span class="chip sm soft">학교가</span></div><span class="arw" style="font-size:40px">→</span><span class="chip hot">학교</span></div>
+    </div>
+    <div class="r d3">
+      <div class="big" style="font-size:120px">②</div>
+      <p style="font-size:44px;font-weight:700;margin:18px 0 26px">다른 의미는 다른 토큰</p>
+      <p class="cap">너무 잘게(글자 단위로) 자르면 <b>의미가 사라진다.</b> BoW와 TF-IDF는 토큰을 세는 방법이므로, 단위가 모든 결과를 좌우한다.</p>
+      <p class="ana" style="margin-top:28px">레고 블록 — 너무 크면 조립할 수 없고, 가루로 부수면 모양이 사라진다.</p>
+    </div>
+  </div>
+  <aside class="notes"><p>BoW와 TF-IDF는 "단어를 세는" 방법이라, 먼저 셀 단위를 정해야 합니다. 무엇을 한 단위로 보느냐가 모든 결과를 좌우합니다.</p><p>좋은 토큰의 두 조건: 같은 의미는 같은 토큰(학교에/학교를 → 학교), 다른 의미는 다른 토큰. 언어마다 단어가 만들어지는 방식이 달라서 좋은 토큰화 방법도 다릅니다.</p></aside>
+</section>
+
+<!-- =========================================================
+     08 · 영어 vs 한국어
+     ========================================================= -->
+<section class="slide">
+  <div class="top r"><span><b>A4-1</b>01 전처리 · 토큰화</span><span class="pg"></span></div>
+  <div class="rule"></div>
+  <div class="hd"><div class="kick r">언어별 처리 방식</div><h2 class="r d1">영어는 공백이 경계, 한국어는<br><em>조사와 어미</em>가 붙어 있다</h2></div>
+  <div class="bd" style="display:grid;grid-template-columns:1fr 1.25fr;gap:72px">
+    <div class="r d2">
+      <div class="small" style="font-weight:700;letter-spacing:.06em">영어 · 굴절어</div>
+      <div style="margin:24px 0"><span class="chip lat">the</span><span class="chip lat">shuttle</span><span class="chip lat">launched</span></div>
+      <p class="cap">단어가 공백으로 이미 나뉘어 있고 형태 변화가 적다.<br><b>정제 + 공백 토큰화로 충분.</b></p>
+    </div>
+    <div class="r d3">
+      <div class="small" style="font-weight:700;letter-spacing:.06em">한국어 · 교착어</div>
+      <div style="display:flex;gap:28px;margin:24px 0 8px">
+        <div><span class="chip fill">삼성전자</span><span class="chip ghost">가</span></div>
+        <div><span class="chip fill">실적</span><span class="chip ghost">을</span></div>
+        <div><span class="chip fill">발표하다</span><span class="chip ghost">었다</span></div>
+      </div>
+      <p class="cap">의미를 가진 말 뒤에 조사·어미가 붙어 <b>어절</b>이 된다.<br><b>형태소 분석(Okt)으로 떼어 내고 품사로 거른다.</b></p>
+    </div>
+  </div>
+  <aside class="notes"><p>영어는 굴절어라 단어가 공백으로 이미 분리되어 있어서, 정제 후 공백으로 자르면 됩니다. 어간 추출은 하지 않았습니다. comput, univers처럼 사람이 읽기 어려운 단어가 생기기 때문입니다.</p><p>한국어는 교착어라 "삼성전자가 / 실적을 / 발표했다"처럼 의미 단위에 조사·어미가 붙습니다. Okt로 형태소를 나누고 명사·동사·형용사·영문·한자만 남겼습니다. stem=True로 "발표했다"는 원형 "발표하다"가 됩니다.</p></aside>
+</section>
+
+<!-- =========================================================
+     09 · 공백 vs 형태소
+     ========================================================= -->
+<section class="slide">
+  <div class="top r"><span><b>A4-1</b>01 전처리 · 토큰화</span><span class="pg"></span></div>
+  <div class="rule"></div>
+  <div class="hd"><div class="kick r">한국어를 공백으로 자르면</div><h2 class="r d1">같은 명사가 조사마다 <em>다른 열</em>로<br>흩어진다</h2></div>
+  <div class="bd" style="display:grid;grid-template-columns:1fr 1fr;gap:72px">
+    <div class="card soft r d2">
+      <div class="lab">공백 토큰화</div>
+      <div><span class="chip">정부가</span><span class="chip">정부는</span><span class="chip">정부의</span><span class="chip">정부에</span></div>
+      <p class="cap" style="margin-top:14px">열 4개로 쪼개짐 → 어휘 폭증.<br>Train에서 <b>정부가</b>만 봤다면 Test의 <b>정부에</b>는 <span class="red" style="font-weight:700">처음 보는 단어(OOV) = 0</span></p>
+    </div>
+    <div class="card hot r d3">
+      <div class="lab">형태소 분석 + 품사 필터</div>
+      <div style="display:flex;align-items:center;gap:22px"><div style="opacity:.55"><span class="chip sm">정부가</span><span class="chip sm">정부는</span><br><span class="chip sm">정부의</span><span class="chip sm">정부에</span></div><span class="arw">→</span><span class="chip hot" style="font-size:48px">정부</span></div>
+      <p class="cap" style="margin-top:14px">문서 빈도가 <b>한 열에 모인다.</b><br>검색어 “정부”가 “정부는”만 쓴 문서도 찾는다.</p>
+    </div>
+  </div>
+  <aside class="notes"><p>같은 7,000건, 같은 분할로 비교했습니다. 공백 토큰화는 어휘 22,725개에 한 번만 나온 토큰이 71.6%, <b>Test OOV가 34.8%</b>였고, Okt는 어휘 11,403개, <b>OOV 10.5%</b>였습니다.</p><p>OOV 토큰은 벡터에서 0이 되므로, 짧은 제목에서 주제어 하나가 OOV가 되면 단서를 거의 잃습니다. 그래서 분류 정확도가 0.706 → 0.770으로 차이가 났습니다. 다만 형태소 분석기도 틀립니다. "삼성전자가"가 "삼/성/전자"로 잘리기도 합니다.</p></aside>
+</section>
+
+<!-- =========================================================
+     10 · 불용어
+     ========================================================= -->
+<section class="slide">
+  <div class="top r"><span><b>A4-1</b>01 전처리 · 불용어</span><span class="pg"></span></div>
+  <div class="rule"></div>
+  <div class="hd"><div class="kick r">학습 목표 ⑤ · 불용어 Stopword</div><h2 class="r d1">흔한 단어가 불용어가 아니라,<br><em>흔하면서 고르게 퍼진</em> 단어가 불용어</h2></div>
+  <div class="bd" style="display:grid;grid-template-columns:1.1fr 1fr;gap:80px">
+    <!-- DF × 균등도 사분면 -->
+    <div class="r d2" style="position:relative;height:100%">
+      <svg viewBox="0 0 860 500" style="width:100%;height:100%;overflow:visible">
+        <rect x="430" y="0" width="430" height="230" fill="#ffe3da"/>
+        <line x1="60" y1="470" x2="860" y2="470" stroke="#0b0b0b" stroke-width="3"/>
+        <line x1="60" y1="470" x2="60" y2="0" stroke="#0b0b0b" stroke-width="3"/>
+        <line x1="430" y1="0" x2="430" y2="470" stroke="#0b0b0b" stroke-width="1.5" stroke-dasharray="8 8"/>
+        <line x1="60" y1="230" x2="860" y2="230" stroke="#0b0b0b" stroke-width="1.5" stroke-dasharray="8 8"/>
+        <text x="860" y="500" text-anchor="end" font-size="24" font-family="IBM Plex Sans KR" fill="#3a3a38">문서 빈도 → 흔하다</text>
+        <text x="40" y="0" text-anchor="end" font-size="24" font-family="IBM Plex Sans KR" fill="#3a3a38" transform="rotate(-90 40 0)" dx="-10">카테고리 균등도 → 고르다</text>
+        <text x="845" y="40" text-anchor="end" font-size="26" font-weight="700" font-family="IBM Plex Sans KR" fill="#ff3300">불용어 후보</text>
+        <circle cx="720" cy="80" r="11" fill="#ff3300"/><text x="700" y="88" text-anchor="end" font-size="30" font-family="Archivo" font-weight="700">would</text>
+        <circle cx="640" cy="130" r="11" fill="#ff3300"/><text x="620" y="138" text-anchor="end" font-size="30" font-family="Archivo" font-weight="700">like</text>
+        <circle cx="520" cy="185" r="11" fill="#ff3300"/><text x="540" y="193" font-size="30" font-family="IBM Plex Sans KR" font-weight="700">하다</text>
+        <circle cx="290" cy="175" r="11" fill="#0b0b0b"/><text x="310" y="183" font-size="30" font-family="IBM Plex Sans KR" font-weight="700">한국</text>
+        <circle cx="610" cy="340" r="11" fill="#0b0b0b"/><text x="630" y="348" font-size="30" font-family="Archivo" font-weight="700">game</text>
+        <circle cx="520" cy="400" r="11" fill="#0b0b0b"/><text x="540" y="408" font-size="30" font-family="Archivo" font-weight="700">space</text>
+        <text x="845" y="455" text-anchor="end" font-size="24" font-family="IBM Plex Sans KR" fill="#3a3a38">흔하지만 한 주제에 몰림 = 주제 신호</text>
+      </svg>
+    </div>
+    <div class="r d3" style="padding-top:10px">
+      <p class="cap"><b>문서 빈도</b> — 몇 %의 문서에 나오나</p>
+      <p class="cap" style="margin-top:16px"><b>카테고리 균등도</b> — 모든 주제에 똑같이 나오면 1, 한 주제에 몰리면 0</p>
+      <p class="cap" style="margin-top:36px;border-top:3px solid var(--ink);padding-top:28px">후보는 <span class="red" style="font-weight:700">숫자로</span> 찾고, 결정은 <span class="red" style="font-weight:700">사람이</span> 한다. 균등해도 검색어로 쓰일 내용어(“한국”)는 남긴다.</p>
+    </div>
+  </div>
+  <aside class="notes"><p>단어마다 두 숫자를 계산했습니다. would는 문서 빈도 0.270, 균등도 0.994라 불용어로, game은 0.117이지만 균등도 0.537로 야구·하키에 몰려 있어서 <b>주제 신호라 남겼습니다.</b></p><p>불용어를 지워도 분류 F1은 거의 같았습니다(영어 0.880 → 0.880). 로지스틱 회귀가 흔한 단어에 작은 가중치를 스스로 배우기 때문입니다. 대신 검색에서는 the 하나 때문에 우주·야구 문서 유사도가 0.183이던 것이 0이 되고, 분류 근거 해석이 쉬워졌습니다. NLTK 목록에 not이 들어 있다는 점은 한계로 기록했습니다.</p></aside>
+</section>
+
+<!-- =========================================================
+     NEW · 예제 ① · 문장 → 토큰
+     ========================================================= -->
+<section class="slide">
+  <div class="top r"><span><b>A4-1</b>01 전처리 · 예제</span><span class="pg"></span></div>
+  <div class="rule"></div>
+  <div class="extag r">예제</div>
+  <div class="hd"><div class="kick r">예제 ① · 문장 → 토큰</div><h2 class="r d1">소문자로 바꾸고, 문장부호를 떼고,<br><em>불용어</em>를 지운다</h2></div>
+  <div class="bd" style="top:490px;display:grid;grid-template-columns:1.9fr 1fr;gap:60px">
+    <div class="r d2"><div style="display:flex;align-items:center;gap:18px;margin-bottom:6px"><span class="lat" style="font-weight:800;font-size:24px;min-width:90px;white-space:nowrap">doc 0</span><div><span class="chip sm ghost" style="font-family:var(--lat);font-size:23px;padding:5px 12px;margin-right:7px">the</span><span class="chip sm fill" style="font-family:var(--lat);font-size:23px;padding:5px 12px;margin-right:7px">rocket</span><span class="chip sm fill" style="font-family:var(--lat);font-size:23px;padding:5px 12px;margin-right:7px">launched</span><span class="chip sm ghost" style="font-family:var(--lat);font-size:23px;padding:5px 12px;margin-right:7px">into</span><span class="chip sm fill" style="font-family:var(--lat);font-size:23px;padding:5px 12px;margin-right:7px">space</span></div></div><div style="display:flex;align-items:center;gap:18px;margin-bottom:6px"><span class="lat" style="font-weight:800;font-size:24px;min-width:90px;white-space:nowrap">doc 1</span><div><span class="chip sm fill" style="font-family:var(--lat);font-size:23px;padding:5px 12px;margin-right:7px">nasa</span><span class="chip sm fill" style="font-family:var(--lat);font-size:23px;padding:5px 12px;margin-right:7px">launched</span><span class="chip sm ghost" style="font-family:var(--lat);font-size:23px;padding:5px 12px;margin-right:7px">a</span><span class="chip sm ghost" style="font-family:var(--lat);font-size:23px;padding:5px 12px;margin-right:7px">new</span><span class="chip sm fill" style="font-family:var(--lat);font-size:23px;padding:5px 12px;margin-right:7px">space</span><span class="chip sm fill" style="font-family:var(--lat);font-size:23px;padding:5px 12px;margin-right:7px">telescope</span></div></div><div style="display:flex;align-items:center;gap:18px;margin-bottom:6px"><span class="lat" style="font-weight:800;font-size:24px;min-width:90px;white-space:nowrap">doc 2</span><div><span class="chip sm ghost" style="font-family:var(--lat);font-size:23px;padding:5px 12px;margin-right:7px">the</span><span class="chip sm fill" style="font-family:var(--lat);font-size:23px;padding:5px 12px;margin-right:7px">pitcher</span><span class="chip sm fill" style="font-family:var(--lat);font-size:23px;padding:5px 12px;margin-right:7px">threw</span><span class="chip sm ghost" style="font-family:var(--lat);font-size:23px;padding:5px 12px;margin-right:7px">a</span><span class="chip sm fill" style="font-family:var(--lat);font-size:23px;padding:5px 12px;margin-right:7px">fast</span><span class="chip sm fill" style="font-family:var(--lat);font-size:23px;padding:5px 12px;margin-right:7px">ball</span></div></div><div style="display:flex;align-items:center;gap:18px;margin-bottom:6px"><span class="lat" style="font-weight:800;font-size:24px;min-width:90px;white-space:nowrap">doc 3</span><div><span class="chip sm ghost" style="font-family:var(--lat);font-size:23px;padding:5px 12px;margin-right:7px">our</span><span class="chip sm fill" style="font-family:var(--lat);font-size:23px;padding:5px 12px;margin-right:7px">team</span><span class="chip sm fill" style="font-family:var(--lat);font-size:23px;padding:5px 12px;margin-right:7px">won</span><span class="chip sm ghost" style="font-family:var(--lat);font-size:23px;padding:5px 12px;margin-right:7px">the</span><span class="chip sm fill" style="font-family:var(--lat);font-size:23px;padding:5px 12px;margin-right:7px">baseball</span><span class="chip sm fill" style="font-family:var(--lat);font-size:23px;padding:5px 12px;margin-right:7px">game</span></div></div><div style="display:flex;align-items:center;gap:18px;margin-bottom:6px"><span class="lat" style="font-weight:800;font-size:24px;min-width:90px;white-space:nowrap">doc 4</span><div><span class="chip sm fill" style="font-family:var(--lat);font-size:23px;padding:5px 12px;margin-right:7px">astronauts</span><span class="chip sm fill" style="font-family:var(--lat);font-size:23px;padding:5px 12px;margin-right:7px">watched</span><span class="chip sm ghost" style="font-family:var(--lat);font-size:23px;padding:5px 12px;margin-right:7px">the</span><span class="chip sm fill" style="font-family:var(--lat);font-size:23px;padding:5px 12px;margin-right:7px">baseball</span><span class="chip sm fill" style="font-family:var(--lat);font-size:23px;padding:5px 12px;margin-right:7px">game</span><span class="chip sm ghost" style="font-family:var(--lat);font-size:23px;padding:5px 12px;margin-right:7px">in</span><span class="chip sm fill" style="font-family:var(--lat);font-size:23px;padding:5px 12px;margin-right:7px">space</span></div></div></div>
+    <div class="r d3"><p class="cap"><span class="chip sm fill" style="margin:0 6px 0 0">검정</span>남는 토큰 &nbsp; <span class="chip sm ghost" style="margin:0 6px 0 0">회색</span>불용어</p>
+      <p class="cap" style="margin-top:22px">문장 5개가 토큰 리스트 5개가 된다. 남은 서로 다른 토큰은 <b class="red">15개</b> — 이것이 어휘.</p>
+      <div class="py" style="margin-top:36px;font-size:22px">tokens = [t <span class="k">for</span> t <span class="k">in</span> text.lower().strip(<span class="k">".!"</span>).split()
+          <span class="k">if</span> t <span class="k">not in</span> STOP]</div></div>
+  </div>
+  <aside class="notes"><p>정제(소문자, 문장부호 제거) → 공백 토큰화 → 불용어 제거를 순서대로 적용한 결과입니다. 불용어는 the, a, into, our, in, 그리고 예제를 단순하게 만들려고 new까지 지웠습니다.</p><p>남은 서로 다른 토큰 15개가 어휘이고, 다음 예제에서 행렬의 열 15개가 됩니다.</p></aside>
+</section>
+
+<!-- =========================================================
+     11 · SECTION 02 — Bag of Words
+     ========================================================= -->
+<section class="slide s-sec">
+  <div class="panel"></div><div class="goal">토큰 리스트 → 숫자 행렬</div><div class="no big">02</div>
+  <div class="txt">
+    <h2 class="r d1">Bag of Words</h2>
+    <p class="r d2">단어를 가방에 쏟아 넣으면, <b>순서는 사라지고 개수만 남는다.</b></p>
+    <ul class="r d3"><li><span>2.1</span>BoW가 남기는 것과 버리는 것</li><li><span>2.2</span>문서-단어 행렬과 희소성</li></ul>
+  </div>
+  <aside class="notes"><p>전처리로 토큰 리스트를 얻었으니, 이제 이것을 숫자 행렬로 바꿉니다. 그 가장 단순한 방법이 Bag of Words입니다.</p></aside>
+</section>
+
+<!-- =========================================================
+     12 · BoW
+     ========================================================= -->
+<section class="slide">
+  <div class="top r"><span><b>A4-1</b>02 Bag of Words</span><span class="pg"></span></div>
+  <div class="rule"></div>
+  <div class="hd"><div class="kick r">BoW</div><h2 class="r d1">순서를 버리고, <em>개수만</em> 남긴다</h2></div>
+  <p class="ana r d4" style="position:absolute;left:120px;bottom:110px;width:900px">장바구니 영수증 — 무엇을 몇 개 샀는지는 남지만, 담은 순서는 남지 않는다.</p>
+  <div class="bd" style="top:360px;bottom:230px;display:grid;grid-template-columns:1.15fr 1fr;gap:90px">
+    <div class="r d2" style="display:flex;align-items:center;gap:36px">
+      <div><span class="chip lat">dog</span><br><span class="chip lat">bites</span><br><span class="chip lat">man</span></div>
+      <span class="arw">→</span>
+      <div style="border:3px solid var(--ink);border-top:none;border-radius:0 0 90px 90px;padding:40px 46px 50px;min-width:360px;position:relative">
+        <div style="position:absolute;left:-14px;right:-14px;top:0;height:3px;background:var(--ink)"></div>
+        <div class="math" style="font-size:40px;line-height:1.7"><div>bites <span class="red">1</span></div><div>dog <span class="red">1</span></div><div>man <span class="red">1</span></div></div>
+      </div>
+    </div>
+    <table class="tbl r d3">
+      <tr><th>남기는 것</th><th>버리는 것</th></tr>
+      <tr><td>어떤 단어가 있는가</td><td style="font-weight:400">단어의 순서 (어순)</td></tr>
+      <tr><td>몇 번 나왔는가</td><td style="font-weight:400">문맥 (같은 단어의 다른 뜻)</td></tr>
+      <tr><td></td><td style="font-weight:400">단어끼리의 관계 (동의어)</td></tr>
+    </table>
+  </div>
+  <aside class="notes"><p>BoW는 문서를 "어떤 단어가 몇 번 들어 있는가"로만 표현합니다. 그래서 "dog bites man"과 "man bites dog"는 완전히 같은 벡터가 됩니다.</p><p>대가로 얻는 것은 <b>단순함</b>입니다. 문서가 아무리 길어도 어휘 크기만큼의 숫자 배열 하나가 되므로, 내적·노름 같은 벡터 계산을 그대로 쓸 수 있습니다. 오른쪽 "버리는 것" 세 가지는 마지막 섹션의 한계로 그대로 돌아옵니다.</p></aside>
+</section>
+
+<!-- =========================================================
+     13 · 문서-단어 행렬
+     ========================================================= -->
+<section class="slide">
+  <div class="top r"><span><b>A4-1</b>02 Bag of Words</span><span class="pg"></span></div>
+  <div class="rule"></div>
+  <div class="hd"><div class="kick r">문서-단어 행렬</div><h2 class="r d1">행은 문서, 열은 단어,<br>칸은 대부분 <em>0</em></h2></div>
+  <div class="bd" style="display:grid;grid-template-columns:1.35fr 1fr;gap:80px">
+    <div class="r d2" id="sparse" style="font-family:var(--lat);font-size:24px"></div>
+    <div class="r d3">
+      <div class="big red" style="font-size:220px">99<span style="font-size:120px">%</span></div>
+      <p class="cap" style="margin-top:24px">문서 하나에는 어휘 중 <b>아주 일부</b>만 나온다 — <b>희소 행렬</b></p>
+      <p class="cap" style="margin-top:20px;border-top:3px solid var(--ink);padding-top:22px">한 문서에만 나온 단어는 다른 문서와 공유되지 않아 쓸모가 없다 → <b>min_df</b>로 거른다</p>
+    </div>
+  </div>
+  <aside class="notes"><p>문서 i에 단어 j가 나온 횟수를 (i, j) 칸에 넣은 것이 카운트 행렬, 곧 raw TF입니다. 어휘는 알파벳(유니코드) 순으로 정렬합니다. 같은 어휘에서 항상 같은 열 번호가 나오고, sklearn도 정렬하므로 검증 때 열을 바로 비교할 수 있습니다.</p><p>영어 행렬의 <b>99.58%가 0</b>입니다. min_df 1 → 2 → 3에서 어휘가 35,004 → 18,628 → 13,387개, 밀집 행렬 메모리가 1,241 → 660 → 475MB로 줄어 영어는 min_df=3, 제목이 짧은 한국어는 2로 정했습니다.</p></aside>
+</section>
+
+<!-- =========================================================
+     NEW · 예제 ② · 카운트 행렬
+     ========================================================= -->
+<section class="slide">
+  <div class="top r"><span><b>A4-1</b>02 Bag of Words · 예제</span><span class="pg"></span></div>
+  <div class="rule"></div>
+  <div class="extag r">예제</div>
+  <div class="hd"><div class="kick r">예제 ② · 카운트 행렬</div><h2 class="r d1">5 문서 × <em>15 단어</em>, 칸 대부분이 0</h2></div>
+  <div class="bd" style="top:400px;display:grid;grid-template-columns:auto 1fr;gap:80px">
+    <table class="mtx r d2"><tr><th></th><th class="v">astronauts</th><th class="v">ball</th><th class="v">baseball</th><th class="v">fast</th><th class="v">game</th><th class="v">launched</th><th class="v">nasa</th><th class="v">pitcher</th><th class="v">rocket</th><th class="v red">space</th><th class="v">team</th><th class="v">telescope</th><th class="v">threw</th><th class="v">watched</th><th class="v">won</th></tr><tr><td class="l">doc 0</td><td class="z">0</td><td class="z">0</td><td class="z">0</td><td class="z">0</td><td class="z">0</td><td class="o">1</td><td class="z">0</td><td class="z">0</td><td class="o">1</td><td class="o hl">1</td><td class="z">0</td><td class="z">0</td><td class="z">0</td><td class="z">0</td><td class="z">0</td></tr><tr><td class="l">doc 1</td><td class="z">0</td><td class="z">0</td><td class="z">0</td><td class="z">0</td><td class="z">0</td><td class="o">1</td><td class="o">1</td><td class="z">0</td><td class="z">0</td><td class="o hl">1</td><td class="z">0</td><td class="o">1</td><td class="z">0</td><td class="z">0</td><td class="z">0</td></tr><tr><td class="l">doc 2</td><td class="z">0</td><td class="o">1</td><td class="z">0</td><td class="o">1</td><td class="z">0</td><td class="z">0</td><td class="z">0</td><td class="o">1</td><td class="z">0</td><td class="z hl">0</td><td class="z">0</td><td class="z">0</td><td class="o">1</td><td class="z">0</td><td class="z">0</td></tr><tr><td class="l">doc 3</td><td class="z">0</td><td class="z">0</td><td class="o">1</td><td class="z">0</td><td class="o">1</td><td class="z">0</td><td class="z">0</td><td class="z">0</td><td class="z">0</td><td class="z hl">0</td><td class="o">1</td><td class="z">0</td><td class="z">0</td><td class="z">0</td><td class="o">1</td></tr><tr><td class="l">doc 4</td><td class="o">1</td><td class="z">0</td><td class="o">1</td><td class="z">0</td><td class="o">1</td><td class="z">0</td><td class="z">0</td><td class="z">0</td><td class="z">0</td><td class="o hl">1</td><td class="z">0</td><td class="z">0</td><td class="z">0</td><td class="o">1</td><td class="z">0</td></tr></table>
+    <div class="r d3" style="align-self:center"><div class="big red" style="font-size:150px">55<span style="font-size:80px">/75</span></div>
+      <p class="cap" style="margin-top:16px">칸 75개 중 55개가 0. 실제 데이터는 <b>99.6%</b>가 0이다.</p>
+      <p class="cap" style="margin-top:18px">빨간 테두리 <b class="lat">space</b> 열에는 1이 세 개 → <b>DF = 3</b>. 다음 예제의 IDF로 이어진다.</p></div>
+  </div>
+  <aside class="notes"><p>열은 알파벳 순으로 정렬한 어휘 15개, 행은 문서 5개입니다. 이 예제는 모든 단어가 문서마다 한 번씩만 나와서 칸이 0 아니면 1이지만, 실제로는 나온 횟수가 들어갑니다. 이것이 raw TF입니다.</p><p>열마다 1의 개수를 세면 DF입니다. space는 doc 0, 1, 4에 나와서 DF가 3이고, baseball·game·launched는 2, 나머지는 1입니다.</p></aside>
+</section>
+
+<!-- =========================================================
+     NEW · SECTION 03 — 수학 준비
+     ========================================================= -->
+<section class="slide s-sec">
+  <div class="panel"></div><div class="goal">파이썬만 알아도 충분합니다</div><div class="no big">03</div>
+  <div class="txt">
+    <h2 class="r d1">수학 준비</h2>
+    <p class="r d2">TF-IDF와 코사인을 읽는 데 필요한 것은 <b>네 가지</b>뿐이다. 모두 파이썬 한두 줄이다.</p>
+    <ul class="r d3"><li><span>3.1</span>벡터 = 숫자 리스트</li><li><span>3.2</span>Σ = for 루프</li><li><span>3.3</span>내적과 길이</li><li><span>3.4</span>로그</li></ul>
+  </div>
+  <aside class="notes"><p>수식이 낯선 분들을 위한 짧은 준비입니다. 수식은 새로운 개념이 아니라 이미 아는 파이썬 코드를 짧게 쓴 표기라고 생각하시면 됩니다. 벡터는 리스트, Σ는 for 루프, 내적은 곱해서 더하기, 로그는 큰 숫자를 줄이는 함수입니다.</p></aside>
+</section>
+
+<!-- =========================================================
+     NEW · 3.1 벡터
+     ========================================================= -->
+<section class="slide">
+  <div class="top r"><span><b>A4-1</b>03 수학 준비 · 벡터</span><span class="pg"></span></div>
+  <div class="rule"></div>
+  
+  <div class="hd"><div class="kick r">3.1 벡터</div><h2 class="r d1">벡터는 그냥 <em>숫자 리스트</em>다</h2></div>
+  <div class="bd" style="top:400px;display:grid;grid-template-columns:0.8fr 1.3fr;gap:90px">
+    <div class="r d2"><svg viewBox="0 0 420 420" style="width:100%;height:100%;max-height:440px">
+      <g stroke="#e0e0da" stroke-width="2"><line x1="40" y1="20" x2="40" y2="380"/><line x1="40" y1="380" x2="400" y2="380"/><line x1="110" y1="20" x2="110" y2="380"/><line x1="40" y1="310" x2="400" y2="310"/><line x1="180" y1="20" x2="180" y2="380"/><line x1="40" y1="240" x2="400" y2="240"/><line x1="250" y1="20" x2="250" y2="380"/><line x1="40" y1="170" x2="400" y2="170"/><line x1="320" y1="20" x2="320" y2="380"/><line x1="40" y1="100" x2="400" y2="100"/><line x1="390" y1="20" x2="390" y2="380"/><line x1="40" y1="30" x2="400" y2="30"/></g>
+      <line x1="40" y1="380" x2="250" y2="100" stroke="#ff3300" stroke-width="9"/><circle cx="250" cy="100" r="12" fill="#ff3300"/>
+      <text x="268" y="96" font-family="Archivo" font-weight="800" font-size="36">[3, 4]</text>
+      <text x="40" y="415" font-family="IBM Plex Sans KR" font-size="22" fill="#3a3a38">칸 2개 = 평면 위의 화살표</text></svg></div>
+    <div class="r d3"><p class="cap">문서 벡터는 <b>어휘의 단어마다 칸이 하나</b>인 리스트. 예제의 doc 0:</p>
+      <div style="display:flex;gap:6px;margin:22px 0 8px"><div style="flex:1;text-align:center"><div style="height:58px;line-height:58px;font:800 26px var(--lat);border:1px solid #e6e6e1;color:#cfcfc9">0</div><div style="font:600 14px var(--lat);color:#8d8d88;writing-mode:vertical-rl;transform:rotate(180deg);height:104px;margin:6px auto 0">astronauts</div></div><div style="flex:1;text-align:center"><div style="height:58px;line-height:58px;font:800 26px var(--lat);border:1px solid #e6e6e1;color:#cfcfc9">0</div><div style="font:600 14px var(--lat);color:#8d8d88;writing-mode:vertical-rl;transform:rotate(180deg);height:104px;margin:6px auto 0">ball</div></div><div style="flex:1;text-align:center"><div style="height:58px;line-height:58px;font:800 26px var(--lat);border:1px solid #e6e6e1;color:#cfcfc9">0</div><div style="font:600 14px var(--lat);color:#8d8d88;writing-mode:vertical-rl;transform:rotate(180deg);height:104px;margin:6px auto 0">baseball</div></div><div style="flex:1;text-align:center"><div style="height:58px;line-height:58px;font:800 26px var(--lat);border:1px solid #e6e6e1;color:#cfcfc9">0</div><div style="font:600 14px var(--lat);color:#8d8d88;writing-mode:vertical-rl;transform:rotate(180deg);height:104px;margin:6px auto 0">fast</div></div><div style="flex:1;text-align:center"><div style="height:58px;line-height:58px;font:800 26px var(--lat);border:1px solid #e6e6e1;color:#cfcfc9">0</div><div style="font:600 14px var(--lat);color:#8d8d88;writing-mode:vertical-rl;transform:rotate(180deg);height:104px;margin:6px auto 0">game</div></div><div style="flex:1;text-align:center"><div style="height:58px;line-height:58px;font:800 26px var(--lat);background:#0b0b0b;color:#fff">1</div><div style="font:600 14px var(--lat);color:#8d8d88;writing-mode:vertical-rl;transform:rotate(180deg);height:104px;margin:6px auto 0">launched</div></div><div style="flex:1;text-align:center"><div style="height:58px;line-height:58px;font:800 26px var(--lat);border:1px solid #e6e6e1;color:#cfcfc9">0</div><div style="font:600 14px var(--lat);color:#8d8d88;writing-mode:vertical-rl;transform:rotate(180deg);height:104px;margin:6px auto 0">nasa</div></div><div style="flex:1;text-align:center"><div style="height:58px;line-height:58px;font:800 26px var(--lat);border:1px solid #e6e6e1;color:#cfcfc9">0</div><div style="font:600 14px var(--lat);color:#8d8d88;writing-mode:vertical-rl;transform:rotate(180deg);height:104px;margin:6px auto 0">pitcher</div></div><div style="flex:1;text-align:center"><div style="height:58px;line-height:58px;font:800 26px var(--lat);background:#0b0b0b;color:#fff">1</div><div style="font:600 14px var(--lat);color:#8d8d88;writing-mode:vertical-rl;transform:rotate(180deg);height:104px;margin:6px auto 0">rocket</div></div><div style="flex:1;text-align:center"><div style="height:58px;line-height:58px;font:800 26px var(--lat);background:#0b0b0b;color:#fff">1</div><div style="font:600 14px var(--lat);color:#8d8d88;writing-mode:vertical-rl;transform:rotate(180deg);height:104px;margin:6px auto 0">space</div></div><div style="flex:1;text-align:center"><div style="height:58px;line-height:58px;font:800 26px var(--lat);border:1px solid #e6e6e1;color:#cfcfc9">0</div><div style="font:600 14px var(--lat);color:#8d8d88;writing-mode:vertical-rl;transform:rotate(180deg);height:104px;margin:6px auto 0">team</div></div><div style="flex:1;text-align:center"><div style="height:58px;line-height:58px;font:800 26px var(--lat);border:1px solid #e6e6e1;color:#cfcfc9">0</div><div style="font:600 14px var(--lat);color:#8d8d88;writing-mode:vertical-rl;transform:rotate(180deg);height:104px;margin:6px auto 0">telescope</div></div><div style="flex:1;text-align:center"><div style="height:58px;line-height:58px;font:800 26px var(--lat);border:1px solid #e6e6e1;color:#cfcfc9">0</div><div style="font:600 14px var(--lat);color:#8d8d88;writing-mode:vertical-rl;transform:rotate(180deg);height:104px;margin:6px auto 0">threw</div></div><div style="flex:1;text-align:center"><div style="height:58px;line-height:58px;font:800 26px var(--lat);border:1px solid #e6e6e1;color:#cfcfc9">0</div><div style="font:600 14px var(--lat);color:#8d8d88;writing-mode:vertical-rl;transform:rotate(180deg);height:104px;margin:6px auto 0">watched</div></div><div style="flex:1;text-align:center"><div style="height:58px;line-height:58px;font:800 26px var(--lat);border:1px solid #e6e6e1;color:#cfcfc9">0</div><div style="font:600 14px var(--lat);color:#8d8d88;writing-mode:vertical-rl;transform:rotate(180deg);height:104px;margin:6px auto 0">won</div></div></div>
+      <div class="py" style="font-size:22px">doc0 = [0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0]</div>
+      <p class="ana" style="margin-top:26px">칸이 15개면 15차원. 그림으로 그릴 수 없을 뿐, 계산 규칙은 2차원과 똑같다.</p></div>
+  </div>
+  <aside class="notes"><p>벡터라는 말에 겁먹을 필요는 없습니다. 파이썬 리스트 [3, 4]가 곧 2차원 벡터이고, 평면 위의 화살표로 그릴 수 있습니다.</p><p>문서 벡터는 칸이 어휘 수만큼 있는 리스트입니다. 예제의 doc 0은 launched, rocket, space 칸만 1인 15칸 리스트입니다. 실제 영어 데이터는 13,387칸입니다. 칸이 많아도 길이·내적 같은 계산은 2차원과 똑같이 합니다.</p></aside>
+</section>
+
+<!-- =========================================================
+     NEW · 3.2 Σ 표기
+     ========================================================= -->
+<section class="slide">
+  <div class="top r"><span><b>A4-1</b>03 수학 준비 · 시그마</span><span class="pg"></span></div>
+  <div class="rule"></div>
+  
+  <div class="hd"><div class="kick r">3.2 Σ 표기</div><h2 class="r d1">Σ(시그마)는 <em>for 루프</em>로 읽는다</h2></div>
+  <div class="bd" style="top:420px;display:grid;grid-template-columns:1fr 1.1fr;gap:100px;align-items:center">
+    <div class="r d2" style="text-align:center"><div class="math" style="font-size:150px;font-weight:500;line-height:1"><span style="position:relative">Σ<span style="position:absolute;left:50%;transform:translateX(-50%);top:100%;font-size:40px;color:var(--red)"><i>t</i></span></span> <i>q</i><span class="sub"><i>t</i></span> × <i>d</i><span class="sub"><i>t</i></span></div>
+      <div style="display:flex;justify-content:center;gap:40px;margin-top:80px;font-size:24px;color:var(--ink-2)"><span><b class="red">아래 t</b> = 반복 변수</span><span><b>오른쪽</b> = 매번 더할 값</span></div></div>
+    <div class="r d3"><div class="py" style="font-size:30px">total = <span class="k">0</span>
+<span class="k">for</span> t <span class="k">in</span> range(V):       <span class="c"># 모든 단어에 대해</span>
+    total += q[t] * d[t]</div>
+      <p class="cap" style="margin:30px 0 16px">한 줄로 쓰면</p>
+      <div class="py" style="font-size:30px">sum(q[t] * d[t] <span class="k">for</span> t <span class="k">in</span> range(V))</div></div>
+  </div>
+  <aside class="notes"><p>Σ는 "다 더한다"는 뜻입니다. 아래 적힌 t가 반복 변수이고, 오른쪽이 매번 더할 값입니다. 범위가 안 적혀 있으면 "모든 단어에 대해"라고 읽으면 됩니다.</p><p>그래서 Σ q_t × d_t는 파이썬의 sum(q[t] * d[t] for t in range(V))와 똑같습니다. 이것이 바로 다음 장의 내적입니다.</p></aside>
+</section>
+
+<!-- =========================================================
+     NEW · 3.3 내적과 길이
+     ========================================================= -->
+<section class="slide">
+  <div class="top r"><span><b>A4-1</b>03 수학 준비 · 내적과 길이</span><span class="pg"></span></div>
+  <div class="rule"></div>
+  
+  <div class="hd"><div class="kick r">3.3 내적과 길이</div><h2 class="r d1">내적은 <em>칸끼리 곱해 더하기</em>,<br>길이는 피타고라스</h2></div>
+  <div class="bd" style="display:grid;grid-template-columns:1.1fr 1fr;gap:100px">
+    <div class="r d2"><div class="small" style="font-weight:700;margin-bottom:14px">내적 dot product</div>
+      <div style="display:grid;grid-template-columns:60px repeat(4,90px);gap:6px;font:800 30px var(--lat);text-align:center;align-items:center">
+        <span style="text-align:left">q</span><div style="border:1px solid #e6e6e1;padding:12px 0;color:#cfcfc9">0</div><div style="background:var(--red);color:#fff;padding:12px 0">1</div><div style="border:1px solid #e6e6e1;padding:12px 0">1</div><div style="border:1px solid #e6e6e1;padding:12px 0;color:#cfcfc9">0</div>
+        <span style="text-align:left">d</span><div style="border:1px solid #e6e6e1;padding:12px 0">2</div><div style="background:var(--red);color:#fff;padding:12px 0">1</div><div style="border:1px solid #e6e6e1;padding:12px 0;color:#cfcfc9">0</div><div style="border:1px solid #e6e6e1;padding:12px 0;color:#cfcfc9">0</div>
+      </div>
+      <p class="math" style="font-size:32px;margin-top:20px">0·2 + <span class="red">1·1</span> + 1·0 + 0·0 = <b class="red">1</b></p>
+      <p class="cap" style="margin-top:12px;font-size:27px">한쪽이 0인 칸은 기여하지 못한다 → <b>둘 다 가진 단어만</b> 점수가 된다.</p>
+      <div class="py" style="margin-top:20px;font-size:22px">dot = sum(a * b <span class="k">for</span> a, b <span class="k">in</span> zip(q, d))</div></div>
+    <div class="r d3"><div class="small" style="font-weight:700;margin-bottom:14px">길이 norm</div>
+      <svg viewBox="0 0 360 230" style="width:340px;height:220px"><polygon points="20,210 260,210 260,30" fill="#ffe3da" stroke="#0b0b0b" stroke-width="3"/><line x1="20" y1="210" x2="260" y2="30" stroke="#ff3300" stroke-width="8"/>
+        <text x="130" y="200" font-family="Archivo" font-weight="800" font-size="30">3</text><text x="272" y="130" font-family="Archivo" font-weight="800" font-size="30">4</text><text x="96" y="100" font-family="Archivo" font-weight="800" font-size="34" fill="#ff3300">5</text></svg>
+      <p class="math" style="font-size:32px;margin-top:6px">‖[3, 4]‖ = √(3² + 4²) = <b class="red">5</b></p>
+      <div class="py" style="margin-top:20px;font-size:22px">length = math.sqrt(sum(x * x <span class="k">for</span> x <span class="k">in</span> v))</div></div>
+  </div>
+  <aside class="notes"><p>내적은 같은 위치의 칸끼리 곱해서 모두 더한 값입니다. 문서 벡터에서는 한쪽이라도 0인 칸은 0이 되므로, 결국 <b>두 문서가 함께 가진 단어</b>만 점수에 기여합니다.</p><p>길이(L2 노름)는 피타고라스 정리입니다. [3, 4]의 길이는 √(9 + 16) = 5. 칸이 많아도 "모든 칸을 제곱해서 더하고 제곱근"이면 됩니다. TF-IDF의 정규화와 코사인이 이 두 계산으로 만들어집니다.</p></aside>
+</section>
+
+<!-- =========================================================
+     NEW · 3.4 로그
+     ========================================================= -->
+<section class="slide">
+  <div class="top r"><span><b>A4-1</b>03 수학 준비 · 로그</span><span class="pg"></span></div>
+  <div class="rule"></div>
+  
+  <div class="hd"><div class="kick r">3.4 로그</div><h2 class="r d1">로그는 <em>큰 차이를 줄이는</em> 자</h2></div>
+  <div class="bd" style="display:grid;grid-template-columns:1.2fr 1fr;gap:100px">
+    <div class="r d2"><div style="display:grid;grid-template-columns:120px 1fr 70px;gap:14px 20px;align-items:center;font:700 26px var(--lat)">
+        <span>10</span><div class="bar" style="width:0.8%"></div><span class="red">1</span>
+        <span>100</span><div class="bar" style="width:8%"></div><span class="red">2</span>
+        <span>1,000</span><div class="bar" style="width:80%"></div><span class="red">3</span>
+        <span>10,000</span><div style="display:flex;align-items:center;gap:8px"><div class="bar" style="width:100%"></div><span class="mute" style="font-size:22px">…×10</span></div><span class="red">4</span>
+      </div>
+      <p class="small" style="margin-top:14px">■ 원래 값 &nbsp; <span class="red">숫자</span> = log₁₀</p>
+      <p class="cap" style="margin-top:22px"><b>곱하기 10이 더하기 1이 된다.</b> 크기 순서는 그대로 두고 차이만 줄인다.</p></div>
+    <div class="r d3"><p class="cap"><b class="lat">ln</b> = 밑이 e(≈ 2.718)인 자연로그. TF-IDF는 ln을 쓴다.</p>
+      <p class="cap" style="margin-top:20px"><b class="lat">ln 1 = 0</b> — 이것 때문에 IDF 끝에 +1이 붙는다.</p>
+      <div class="py" style="margin-top:30px;font-size:24px">math.log(<span class="k">1000</span>)  <span class="c"># 6.91 (자연로그)</span>
+math.log(<span class="k">1</span>)     <span class="c"># 0.0</span></div>
+      <p class="ana" style="margin-top:30px">log₁₀은 대략 “0이 몇 개인가”를 센다. 1,000원과 10,000원의 차이를 “자릿수 하나”로 본다.</p></div>
+  </div>
+  <aside class="notes"><p>로그는 곱셈의 차이를 덧셈의 차이로 바꿉니다. 10, 100, 1,000이 1, 2, 3이 됩니다. 순서는 그대로 지키면서 차이만 완만하게 만듭니다.</p><p>TF-IDF에서 로그는 두 곳에 쓰입니다. IDF에서 희귀 단어가 지나치게 커지는 것을 막고, sublinear TF에서 반복 효과를 줄입니다. ln 1 = 0이라는 성질은 "모든 문서에 나오는 단어"의 IDF와 연결되니 기억해 두세요.</p></aside>
+</section>
+
+<!-- =========================================================
+     14 · SECTION 03 — TF-IDF
+     ========================================================= -->
+<section class="slide s-sec">
+  <div class="panel"></div><div class="goal">학습 목표 ② TF · IDF · TF-IDF</div><div class="no big">04</div>
+  <div class="txt">
+    <h2 class="r d1">TF-IDF</h2>
+    <p class="r d2">세기만 한 숫자에 <b>“얼마나 중요한가”</b>라는 가중치를 매긴다.</p>
+    <ul class="r d3"><li><span>4.1</span>직관 — 자주 × 드물게</li><li><span>4.2</span>TF와 sublinear TF</li><li><span>4.3</span>IDF와 로그, 두 개의 +1</li><li><span>4.4</span>L2 정규화</li></ul>
+  </div>
+  <aside class="notes"><p>카운트 행렬만으로는 the 같은 흔한 단어가 큰 값을 가집니다. TF-IDF는 여기에 "다른 문서에는 얼마나 드문가"를 곱해서 문서를 구별해 주는 단어를 드러냅니다. 이 섹션의 수식은 sklearn 기본값과 같습니다.</p></aside>
+</section>
+
+<!-- =========================================================
+     15 · TF-IDF 직관
+     ========================================================= -->
+<section class="slide">
+  <div class="top r"><span><b>A4-1</b>04 TF-IDF · 직관</span><span class="pg"></span></div>
+  <div class="rule"></div>
+  <div class="hd"><div class="kick r">무엇이 중요한 단어인가</div><h2 class="r d1">이 문서엔 <em>자주</em>, 다른 문서엔 <em>드물게</em></h2></div>
+  <div class="bd" style="top:400px;display:grid;grid-template-columns:1.2fr 1fr;gap:80px">
+    <div class="r d2" style="display:grid;grid-template-columns:150px 1fr 1fr;grid-template-rows:60px 1fr 1fr;gap:0">
+      <div></div>
+      <div class="small" style="align-self:end;padding:0 0 12px 22px;font-weight:700">다른 문서엔 드물다</div>
+      <div class="small" style="align-self:end;padding:0 0 12px 22px;font-weight:700">어디에나 나온다</div>
+      <div class="small" style="align-self:center;font-weight:700">이 문서에<br>자주</div>
+      <div style="background:var(--red);color:#fff;padding:30px 26px;border:3px solid var(--red)"><div style="font-size:36px;font-weight:700">핵심어 ★</div><div class="lat" style="font-size:30px;margin-top:8px">telescope</div></div>
+      <div style="border:3px solid var(--ink);border-left:none;padding:30px 26px"><div style="font-size:36px;font-weight:700">흔한 말</div><div class="lat" style="font-size:30px;margin-top:8px;color:var(--mute)">the</div></div>
+      <div class="small" style="align-self:center;font-weight:700">이 문서에<br>드물게</div>
+      <div style="border:3px solid var(--ink);border-top:none;padding:30px 26px"><div style="font-size:36px;font-weight:600;color:var(--ink-2)">우연히 한 번</div></div>
+      <div style="border:3px solid var(--ink);border-top:none;border-left:none;padding:30px 26px"><div style="font-size:36px;font-weight:600;color:var(--mute)">의미 없음</div></div>
+    </div>
+    <div class="r d3" style="align-self:center">
+      <div class="math" style="font-size:64px;font-weight:700">TF-IDF = <span class="red">TF</span> × <span class="red">IDF</span></div>
+      <p class="cap" style="margin-top:32px"><b>TF</b> — 이 문서 안에서 얼마나 자주<br><b>IDF</b> — 전체 문서 중 얼마나 드물게</p>
+      <p class="cap" style="margin-top:24px">둘을 <b>곱하면</b> 두 조건을 모두 만족하는 단어만 크게 남는다.</p>
+      <p class="ana" style="margin-top:30px">“범인은 사람이다”는 단서가 못 된다. “범인은 왼손잡이다”가 단서다.</p>
+    </div>
+  </div>
+  <aside class="notes"><p>문서를 잘 설명하는 단어는 두 조건을 만족합니다. 이 문서에 자주 나오고(TF가 높고), 다른 문서에는 드물게 나옵니다(IDF가 높음).</p><p>the는 첫 조건만 만족합니다. 모든 문서에 나오기 때문입니다. 곱셈은 "둘 다"를 표현합니다. 어느 하나가 작으면 결과도 작아집니다.</p></aside>
+</section>
+
+<!-- =========================================================
+     16 · TF
+     ========================================================= -->
+<section class="slide">
+  <div class="top r"><span><b>A4-1</b>04 TF-IDF · TF</span><span class="pg"></span></div>
+  <div class="rule"></div>
+  <div class="hd"><div class="kick r">TF · Term Frequency</div><h2 class="r d1">TF는 그냥 <em>횟수</em>다</h2></div>
+  <div class="bd" style="top:400px;display:grid;grid-template-columns:1fr 1fr;gap:100px">
+    <div class="r d2">
+      <div class="math" style="font-size:72px;font-weight:600">TF(<i>t</i>, <i>d</i>) = <i>f</i><span class="sub"><i>t</i>,<i>d</i></span></div>
+      <p class="cap" style="margin-top:24px">문서 <i class="lat">d</i>에서 단어 <i class="lat">t</i>가 나온 횟수. 앞의 카운트 행렬이 곧 raw TF.</p>
+      <p class="cap" style="margin-top:28px;border-top:3px solid var(--ink);padding-top:24px">문서 길이로 나눈 <b>비율</b>을 쓰지 않아도 된다 — 마지막 <b>L2 정규화</b>가 길이를 지우기 때문.</p>
+      <div class="py" style="margin-top:44px">tf = Counter(tokens)[<span class="k">"space"</span>]</div>
+    </div>
+    <div class="r d3">
+      <div class="small" style="font-weight:700;margin-bottom:6px">변형 · sublinear TF</div>
+      <div class="math" style="font-size:44px;margin-bottom:30px">1 + ln <i>f</i><span class="sub"><i>t</i>,<i>d</i></span></div>
+      <div style="display:grid;grid-template-columns:110px 1fr;gap:14px 20px;align-items:center;font-family:var(--lat);font-size:24px">
+        <span>횟수 1</span><div><div class="bar" style="width:2%"></div><div class="bar hot" style="width:2%;margin-top:6px;height:22px"></div></div>
+        <span>횟수 10</span><div><div class="bar" style="width:20%"></div><div class="bar hot" style="width:6.6%;margin-top:6px;height:22px"></div></div>
+        <span>횟수 50</span><div><div class="bar" style="width:100%"></div><div class="bar hot" style="width:9.8%;margin-top:6px;height:22px"></div></div>
+      </div>
+      <p class="small" style="margin-top:20px">■ raw TF &nbsp; <span class="red">■</span> sublinear — 50번 나와도 약 4.9배. 반복 효과를 줄인다.</p>
+    </div>
+  </div>
+  <aside class="notes"><p>이 과제와 sklearn 기본값은 TF로 <b>횟수 그대로</b> 씁니다. 교과서에 따라 문서 길이로 나눈 비율을 쓰기도 하지만, 행 전체에 같은 수를 곱해도 L2 정규화 뒤에는 방향만 남으므로 결과가 같습니다.</p><p>sublinear TF는 "50번 나왔다고 50배 중요하지는 않다"를 반영합니다. 횟수 50이 raw로는 50, sublinear로는 4.912입니다. 기본 설정은 raw TF이고, sublinear는 sklearn 검증 조합에 포함했습니다.</p></aside>
+</section>
+
+<!-- =========================================================
+     17 · IDF와 로그
+     ========================================================= -->
+<section class="slide">
+  <div class="top r"><span><b>A4-1</b>04 TF-IDF · IDF</span><span class="pg"></span></div>
+  <div class="rule"></div>
+  <div class="hd"><div class="kick r">IDF · Inverse Document Frequency</div><h2 class="r d1">드문 단어일수록 크게,<br><em>로그</em>로 완만하게</h2></div>
+  <div class="bd" style="display:grid;grid-template-columns:1fr 1fr;gap:100px">
+    <div class="r d2">
+      <div class="math" style="font-size:64px;font-weight:600">IDF(<i>t</i>) = ln <span class="frac"><span>1 + <i>n</i></span><span>1 + df(<i>t</i>)</span></span> + 1</div>
+      <p class="cap" style="margin-top:30px"><b class="lat">n</b> 전체 문서 수 &nbsp;·&nbsp; <b class="lat">df(t)</b> 단어 <i class="lat">t</i>가 한 번 이상 나온 문서 수</p>
+      <p class="cap" style="margin-top:14px">많은 문서에 나올수록 IDF가 작아진다.</p>
+      <div class="py" style="margin-top:44px">idf = math.log((<span class="k">1</span> + n) / (<span class="k">1</span> + df)) + <span class="k">1</span></div>
+    </div>
+    <div class="r d3">
+      <div class="small" style="font-weight:700;margin-bottom:18px">왜 로그? &nbsp;— 문서 1,000개, df = 1 vs df = 100</div>
+      <div style="display:grid;grid-template-columns:150px 1fr 120px;gap:12px 18px;align-items:center;font-family:var(--lat);font-size:26px">
+        <span>n / df</span><div class="bar" style="width:100%"></div><span>1000</span>
+        <span></span><div class="bar" style="width:1%"></div><span>10</span>
+        <span class="red">ln(n / df)</span><div class="bar hot" style="width:69%"></div><span class="red">6.91</span>
+        <span></span><div class="bar hot" style="width:23%"></div><span class="red">2.30</span>
+      </div>
+      <p class="cap" style="margin-top:26px">100배 차이가 <b>약 3배</b>로. 순서는 지키면서 희귀 단어 하나가 벡터를 지배하지 못하게 한다.</p>
+    </div>
+  </div>
+  <aside class="notes"><p>IDF의 기본 아이디어는 n/df, 즉 "전체 문서 중 몇 분의 1에만 나오나"입니다. 드물수록 큽니다.</p><p>로그 없이 쓰면 df=1과 df=100의 차이가 100배라, 희귀한 단어 하나가 다른 모든 단어를 압도합니다. 로그는 곱셈의 차이를 덧셈의 차이로 줄여 순서는 그대로 두고 차이만 완만하게 만듭니다. 미니 코퍼스에서 3개 문서에 나온 space의 IDF는 1.4055, 1개 문서에만 나온 단어는 2.0986입니다.</p></aside>
+</section>
+
+<!-- =========================================================
+     18 · 두 개의 +1
+     ========================================================= -->
+<section class="slide">
+  <div class="top r"><span><b>A4-1</b>04 TF-IDF · smooth IDF</span><span class="pg"></span></div>
+  <div class="rule"></div>
+  <div class="hd"><div class="kick r">자주 받는 질문</div><h2 class="r d1">smooth IDF의 <em>+1</em>은 각각 무슨 역할인가</h2></div>
+  <div class="bd" style="top:420px">
+    <div class="r d2" style="text-align:center">
+      <div class="math" style="font-size:110px;font-weight:600;display:inline-block">ln <span class="frac"><span><span class="red">1 +</span> <i>n</i></span><span><span class="red">1 +</span> df(<i>t</i>)</span></span> <span style="color:var(--red)">+ 1</span></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:72px;margin-top:56px">
+      <div class="card r d3"><div class="lab">분수 안의 +1 (분자 · 분모)</div><h3>가상의 문서 하나를 더한다</h3><p class="cap">모든 단어를 한 번씩 담은 문서가 하나 더 있다고 본다. <b>df = 0이어도 0으로 나누지 않는다.</b></p></div>
+      <div class="card hot r d4"><div class="lab">맨 끝의 +1</div><h3>0이 되지 않게 한다</h3><p class="cap">모든 문서에 나오면 ln 1 = 0. +1이 없으면 그 단어는 <b>벡터에서 완전히 사라진다.</b></p></div>
+    </div>
+  </div>
+  <aside class="notes"><p>분수 안의 +1은 "모든 단어를 한 번씩 포함하는 가상의 문서가 하나 더 있다"고 보는 것이라 smoothing이라 부릅니다. 어휘를 외부에서 정해 df가 0인 단어가 있어도 0으로 나누지 않습니다.</p><p>끝의 +1이 없으면 df = n인 단어는 ln(6/6) = 0이 되어 사라집니다. +1이 있으면 1.0입니다. 검증할 때 이 +1을 빠뜨리면 IDF 오차가 정확히 1.0으로 나와서 원인을 바로 찾을 수 있었습니다.</p></aside>
+</section>
+
+<!-- =========================================================
+     19 · L2 정규화
+     ========================================================= -->
+<section class="slide">
+  <div class="top r"><span><b>A4-1</b>04 TF-IDF · 정규화</span><span class="pg"></span></div>
+  <div class="rule"></div>
+  <div class="hd"><div class="kick r">L2 정규화</div><h2 class="r d1">길이를 1로 맞추면<br><em>단어 구성(방향)</em>만 남는다</h2></div>
+  <div class="bd" style="display:grid;grid-template-columns:1fr 1fr;gap:100px">
+    <div class="r d2">
+      <svg viewBox="0 0 700 460" style="width:100%;height:100%">
+        <circle cx="120" cy="400" r="210" fill="none" stroke="#0b0b0b" stroke-width="2" stroke-dasharray="8 8"/>
+        <line x1="120" y1="400" x2="620" y2="60" stroke="#d6d6d0" stroke-width="10"/>
+        <text x="610" y="40" font-size="26" font-family="IBM Plex Sans KR" fill="#8d8d88" text-anchor="end">긴 문서</text>
+        <line x1="120" y1="400" x2="290" y2="280" stroke="#d6d6d0" stroke-width="10"/>
+        <line x1="120" y1="400" x2="294" y2="282" stroke="#ff3300" stroke-width="10"/>
+        <circle cx="294" cy="282" r="12" fill="#ff3300"/>
+        <text x="320" y="300" font-size="28" font-weight="700" font-family="IBM Plex Sans KR" fill="#ff3300">길이 1</text>
+        <line x1="120" y1="400" x2="320" y2="400" stroke="#0b0b0b" stroke-width="3"/>
+        <text x="130" y="445" font-size="24" font-family="IBM Plex Sans KR" fill="#3a3a38">짧은 문서도 긴 문서도 같은 점으로</text>
+      </svg>
+    </div>
+    <div class="r d3" style="align-self:center">
+      <div class="math" style="font-size:72px;font-weight:600"><b>x</b> = <span class="frac"><span><b>v</b></span><span>‖<b>v</b>‖<span class="sub">2</span></span></span></div>
+      <p class="cap" style="margin-top:30px">긴 문서는 횟수가 커서 벡터가 길고, 그대로 내적하면 <b>긴 문서가 무조건 유리</b>하다.</p>
+      <p class="cap" style="margin-top:20px">각 행을 자기 길이로 나누면 길이와 상관없이 <b>주제가 비슷한지</b>만 비교한다. 그리고 내적이 곧 코사인이 된다.</p>
+      <div class="py" style="margin-top:40px">length = math.sqrt(sum(x * x <span class="k">for</span> x <span class="k">in</span> v))
+unit = [x / length <span class="k">for</span> x <span class="k">in</span> v]</div>
+    </div>
+  </div>
+  <aside class="notes"><p>영어 데이터에서 문서의 토큰 수와 TF×IDF 벡터 길이의 상관계수가 0.914였습니다. 정규화하지 않으면 긴 문서일수록 점수가 커지는 구조입니다.</p><p>각 행을 L2 노름(제곱합의 제곱근)으로 나누면 모든 문서 벡터의 길이가 1이 되고, 단어 비율(방향)만 남습니다. 다음 섹션에서 이것이 코사인 유사도로 바로 이어집니다.</p></aside>
+</section>
+
+<!-- =========================================================
+     NEW · 예제 ③ · TF-IDF
+     ========================================================= -->
+<section class="slide">
+  <div class="top r"><span><b>A4-1</b>04 TF-IDF · 예제</span><span class="pg"></span></div>
+  <div class="rule"></div>
+  <div class="extag r">예제</div>
+  <div class="hd"><div class="kick r">예제 ③ · TF-IDF</div><h2 class="r d1">드문 단어가 <em>더 큰 가중치</em>를 받는다</h2></div>
+  <div class="bd" style="top:400px;display:grid;grid-template-columns:1fr 1.15fr;gap:90px">
+    <div class="r d2"><table class="tbl" style="font-size:28px"><tr><th>DF</th><th>단어</th><th>IDF</th></tr>
+      <tr><td class="lat">1</td><td style="font-weight:400">rocket, nasa, pitcher …</td><td class="lat red">2.099</td></tr>
+      <tr><td class="lat">2</td><td style="font-weight:400">launched, baseball, game</td><td class="lat">1.693</td></tr>
+      <tr><td class="lat">3</td><td style="font-weight:400">space</td><td class="lat mute">1.406</td></tr></table>
+      <p class="math" style="font-size:30px;margin-top:22px">rocket: ln(6 / 2) + 1 = <b class="red">2.099</b></p>
+      <div class="py" style="margin-top:22px;font-size:22px">idf = math.log((<span class="k">1</span> + <span class="k">5</span>) / (<span class="k">1</span> + df)) + <span class="k">1</span></div></div>
+    <div class="r d3"><div class="small" style="font-weight:700">doc 0 · TF × IDF → 길이 1로 정규화</div>
+      <div style="display:grid;grid-template-columns:150px 1fr 90px;gap:10px 16px;align-items:center;font-size:26px;margin:14px 0 30px"><span class="lat" style="font-weight:700">rocket</span><div class="bar hot" style="width:99%;height:30px"></div><span class="lat" style="font-weight:800;text-align:right;color:var(--red)">0.690</span><span class="lat" style="font-weight:700">launched</span><div class="bar" style="width:80%;height:30px"></div><span class="lat" style="font-weight:800;text-align:right">0.557</span><span class="lat" style="font-weight:700">space</span><div class="bar" style="width:66%;height:30px"></div><span class="lat" style="font-weight:800;text-align:right">0.462</span></div>
+      <div class="small" style="font-weight:700">doc 4</div>
+      <div style="display:grid;grid-template-columns:150px 1fr 90px;gap:10px 16px;align-items:center;font-size:26px;margin-top:14px"><span class="lat" style="font-weight:700">astronauts</span><div class="bar hot" style="width:74%;height:30px"></div><span class="lat" style="font-weight:800;text-align:right;color:var(--red)">0.516</span><span class="lat" style="font-weight:700">watched</span><div class="bar hot" style="width:74%;height:30px"></div><span class="lat" style="font-weight:800;text-align:right;color:var(--red)">0.516</span><span class="lat" style="font-weight:700">baseball</span><div class="bar" style="width:60%;height:30px"></div><span class="lat" style="font-weight:800;text-align:right">0.417</span><span class="lat" style="font-weight:700">game</span><div class="bar" style="width:60%;height:30px"></div><span class="lat" style="font-weight:800;text-align:right">0.417</span><span class="lat" style="font-weight:700">space</span><div class="bar" style="width:49%;height:30px"></div><span class="lat" style="font-weight:800;text-align:right">0.346</span></div></div>
+  </div>
+  <aside class="notes"><p>문서 수 n = 5. DF가 1인 단어의 IDF는 ln(6/2) + 1 = 2.0986, DF 2는 1.6931, DF 3인 space는 1.4055로 가장 작습니다.</p><p>doc 0의 세 단어는 모두 TF가 1이지만, 정규화한 뒤 rocket 0.690 &gt; launched 0.557 &gt; space 0.462 순입니다. doc 4에서는 그 문서에만 나온 astronauts, watched가 가장 큽니다. 이 문서를 다른 문서와 구별해 주는 단어가 가장 큰 가중치를 받은 것입니다.</p></aside>
+</section>
+
+<!-- =========================================================
+     NEW · 직접 구현
+     ========================================================= -->
+<section class="slide">
+  <div class="top r"><span><b>A4-1</b>04 TF-IDF · 직접 구현</span><span class="pg"></span></div>
+  <div class="rule"></div>
+  
+  <div class="hd"><div class="kick r">직접 구현</div><h2 class="r d1">TF-IDF를 <em>NumPy로 직접</em> 만들었다</h2></div>
+  <div class="bd" style="top:400px">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:56px">
+      <div class="card r d2"><div class="lab">fit · 학습 문서로 한 번</div><div class="chain" style="margin-top:6px">
+        <div class="bx" style="padding:18px 20px"><div class="t" style="font-size:30px">어휘</div><div class="s">정렬해서 열 번호</div></div>
+        <div class="bx" style="padding:18px 20px"><div class="t" style="font-size:30px">DF</div><div class="s">단어별 문서 수</div></div>
+        <div class="bx on" style="padding:18px 20px"><div class="t" style="font-size:30px">IDF</div><div class="s">저장해 둔다</div></div></div></div>
+      <div class="card hot r d3"><div class="lab">transform · 문서 · 검색어마다</div><div class="chain" style="margin-top:6px">
+        <div class="bx" style="padding:18px 20px"><div class="t" style="font-size:30px">카운트</div><div class="s">TF 행렬</div></div>
+        <div class="bx" style="padding:18px 20px"><div class="t" style="font-size:30px">× IDF</div><div class="s">열마다 곱하기</div></div>
+        <div class="bx hot" style="padding:18px 20px"><div class="t" style="font-size:30px">정규화</div><div class="s">행마다 길이 1</div></div></div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:44px">
+      <p class="ana r d4">fit은 사전 만들기, transform은 그 사전으로 번역하기. 새 문서(검색어, Test)는 <b>번역만</b> 한다.</p>
+      <p class="cap r d4">경계 상황: 단어가 하나도 없는 문서는 길이 0 → <b>0 벡터</b>로 둔다. 사전에 없는 단어(OOV)는 <b>조용히 버린다.</b></p>
+    </div>
+  </div>
+  <aside class="notes"><p>과제는 TF-IDF를 직접 구현하라고 요구합니다. NumpyTfidf 클래스는 sklearn처럼 fit과 transform 두 단계로 나눴습니다. fit은 학습 문서로 어휘·DF·IDF를 한 번 계산해 저장하고, transform은 어떤 문서든 그 값으로 벡터를 만듭니다.</p><p>이렇게 나눠야 분류에서 Train으로만 fit하고 Test는 transform만 하는 규칙(데이터 누수 방지)을 지킬 수 있고, 검색어도 문서와 같은 사전으로 변환됩니다. 열마다 IDF를 곱하는 부분은 NumPy 브로드캐스팅으로 루프 없이 계산합니다.</p></aside>
+</section>
+
+<!-- =========================================================
+     NEW · 검증
+     ========================================================= -->
+<section class="slide">
+  <div class="top r"><span><b>A4-1</b>04 TF-IDF · 검증</span><span class="pg"></span></div>
+  <div class="rule"></div>
+  
+  <div class="hd"><div class="kick r">검증</div><h2 class="r d1">sklearn과 <em>소수점 15자리</em>까지 같았다</h2></div>
+  <div class="bd" style="top:400px;display:grid;grid-template-columns:1fr 1fr;gap:100px">
+    <div class="r d2"><div class="big red" style="font-size:200px">12<span style="font-size:110px;color:var(--ink)"> / 12</span></div>
+      <p class="cap" style="margin-top:20px"><b>PASS</b> — 설정 4가지 × 데이터 3개</p>
+      <p class="cap" style="margin-top:10px;font-size:26px">기본 · sublinear TF · smooth 끄기 · 정규화 끄기<br>× 영어 · 한국어(Okt) · 한국어(공백)</p>
+      <p class="cap" style="margin-top:22px">최대 오차 <b class="lat">1.17e-15</b> &nbsp;<span class="mute">(기준 1e-6)</span></p></div>
+    <div class="r d3"><div class="small" style="font-weight:700;margin-bottom:14px">틀리면 이 순서로 좁힌다</div>
+      <div style="border-left:3px solid var(--ink);padding-left:30px">
+        <p class="cap" style="padding:10px 0"><b class="red lat">1</b> &nbsp;<b>어휘</b> — 정렬을 안 하면 열이 어긋난다</p>
+        <p class="cap" style="padding:10px 0"><b class="red lat">2</b> &nbsp;<b>DF</b> — 같은 토큰을 넣었나</p>
+        <p class="cap" style="padding:10px 0"><b class="red lat">3</b> &nbsp;<b>IDF</b> — 끝의 +1을 빠뜨리면 오차가 정확히 1.0</p>
+        <p class="cap" style="padding:10px 0"><b class="red lat">4</b> &nbsp;<b>정규화</b> — 행마다 길이 1인가</p></div></div>
+  </div>
+  <aside class="notes"><p>sklearn TfidfVectorizer에 analyzer로 "전처리된 토큰을 그대로 돌려주는 함수"를 넣어서, 두 구현이 정확히 같은 토큰을 보게 했습니다. 그다음 어휘 일치, 0이 아닌 위치 일치, 값의 최대·평균 오차를 비교했습니다.</p><p>영어 기본 설정의 최대 오차는 1.17e-15로 부동소수점 반올림 수준입니다(outputs/en/verify_log.txt). 일부러 IDF 끝의 +1을 빼 보면 IDF 오차가 정확히 1.0이 나오고, 어휘를 정렬하지 않으면 오차가 0.901이 됩니다. 이런 "지문"으로 어느 단계가 틀렸는지 찾습니다.</p></aside>
+</section>
+
+<!-- =========================================================
+     20 · SECTION 04 — 코사인 유사도
+     ========================================================= -->
+<section class="slide s-sec">
+  <div class="panel"></div><div class="goal">학습 목표 ③ 코사인 유사도</div><div class="no big">05</div>
+  <div class="txt">
+    <h2 class="r d1">코사인<br>유사도</h2>
+    <p class="r d2">검색은 “쿼리 벡터와 <b>같은 방향</b>을 가리키는 문서”를 찾는 일이다.</p>
+    <ul class="r d3"><li><span>5.1</span>거리 대신 각도</li><li><span>5.2</span>내적 ÷ 노름</li><li><span>5.3</span>정규화하면 내적 = 코사인</li><li><span>5.4</span>검색기의 흐름</li></ul>
+  </div>
+  <aside class="notes"><p>TF-IDF로 모든 문서가 같은 공간의 벡터가 됐습니다. 검색어도 같은 방식으로 벡터로 만들면, 검색은 "가장 비슷한 벡터 찾기"가 됩니다. 문제는 "비슷하다"를 무엇으로 재느냐입니다.</p></aside>
+</section>
+
+<!-- =========================================================
+     21 · 거리 대신 각도
+     ========================================================= -->
+<section class="slide">
+  <div class="top r"><span><b>A4-1</b>05 코사인 유사도</span><span class="pg"></span></div>
+  <div class="rule"></div>
+  <div class="hd"><div class="kick r">왜 거리가 아니라 각도인가</div><h2 class="r d1">거리는 길이에 속고,<br>각도는 <em>방향</em>만 본다</h2></div>
+  <div class="bd" style="display:grid;grid-template-columns:1.1fr 1fr;gap:90px">
+    <div class="r d2">
+      <svg viewBox="0 0 760 470" style="width:100%;height:100%;overflow:visible">
+        <line x1="60" y1="440" x2="740" y2="440" stroke="#0b0b0b" stroke-width="3"/>
+        <line x1="60" y1="440" x2="60" y2="0" stroke="#0b0b0b" stroke-width="3"/>
+        <!-- doc A: long, same direction as q -->
+        <line x1="60" y1="440" x2="700" y2="40" stroke="#ff3300" stroke-width="8"/>
+        <circle cx="700" cy="40" r="12" fill="#ff3300"/>
+        <text x="640" y="28" font-size="28" font-weight="700" font-family="IBM Plex Sans KR" fill="#ff3300" text-anchor="end">문서 A · 긴 우주 글</text>
+        <!-- query -->
+        <line x1="60" y1="440" x2="220" y2="340" stroke="#0b0b0b" stroke-width="10"/>
+        <circle cx="220" cy="340" r="12" fill="#0b0b0b"/>
+        <text x="236" y="332" font-size="30" font-weight="700" font-family="Archivo">q</text>
+        <!-- doc B: short, different direction -->
+        <line x1="60" y1="440" x2="250" y2="415" stroke="#8d8d88" stroke-width="8"/>
+        <circle cx="250" cy="415" r="12" fill="#8d8d88"/>
+        <text x="270" y="420" font-size="26" font-family="IBM Plex Sans KR" fill="#8d8d88">문서 B · 짧고 무관한 글</text>
+        <line x1="220" y1="340" x2="250" y2="415" stroke="#8d8d88" stroke-width="2" stroke-dasharray="6 6"/>
+      </svg>
+    </div>
+    <div class="r d3" style="align-self:center">
+      <div class="card soft" style="padding:30px 36px"><div class="lab">유클리드 거리</div><p class="cap">q와 끝점이 가까운 <b>문서 B</b>를 고른다. 비슷해서가 아니라 <b>둘 다 짧아서</b>.</p></div>
+      <div class="card hot" style="padding:30px 36px;margin-top:30px"><div class="lab">코사인 유사도</div><p class="cap">q와 같은 방향인 <b>문서 A</b>를 고른다. 쿼리 단어가 문서에서 차지하는 <b>비중</b>으로 순위를 정한다.</p></div>
+      <p class="ana" style="margin-top:24px">손전등 — 밝기(길이)가 아니라 비추는 방향을 본다.</p>
+    </div>
+  </div>
+  <aside class="notes"><p>"space shuttle launch"로 비교했더니, 거리 기준 상위 5개는 모두 5~6토큰짜리 짧은 글이고 쿼리 단어가 하나도 없었습니다(코사인 0.000). 짧은 문서와 짧은 쿼리 모두 원점 근처에 있어서 "가깝다"고 나온 것입니다.</p><p>상위 50개의 평균 토큰 수가 거리 기준은 5.7, 코사인 기준은 338.7이었습니다. 코사인은 방향만 비교하므로 실제로 쿼리 단어를 가진 문서를 찾습니다.</p></aside>
+</section>
+
+<!-- =========================================================
+     22 · 코사인 공식
+     ========================================================= -->
+<section class="slide">
+  <div class="top r"><span><b>A4-1</b>05 코사인 유사도</span><span class="pg"></span></div>
+  <div class="rule"></div>
+  <div class="hd"><div class="kick r">계산 원리</div><h2 class="r d1">내적을 <em>두 길이의 곱</em>으로 나눈다</h2></div>
+  <div class="bd" style="top:390px">
+    <div class="r d2" style="display:flex;align-items:center;justify-content:center;gap:90px"><div class="math" style="font-size:96px;font-weight:600;display:inline-block">cos(<b>q</b>, <b>d</b>) = <span class="frac"><span><b>q</b> · <b>d</b></span><span>‖<b>q</b>‖ ‖<b>d</b>‖</span></span></div>
+      <div class="py">cos = dot(q, d) / (length(q) * length(d))</div></div>
+    <div class="chain r d3" style="margin-top:56px">
+      <div class="bx"><div class="n">① 내적</div><div class="s" style="font-size:28px;color:var(--ink)">겹치는 단어의 가중치 곱을 더한다. <b>둘 다 가진 단어만</b> 기여한다.</div></div>
+      <div class="bx"><div class="n">② 노름</div><div class="s" style="font-size:28px;color:var(--ink)">각 벡터의 길이. 문서 쪽에는 쿼리와 무관한 단어까지 다 들어간다.</div></div>
+      <div class="bx hot"><div class="n">③ 나눗셈</div><div class="s" style="font-size:28px">길이 영향을 지우고 방향만 남긴다. TF-IDF는 음수가 없어서 <b>0 ~ 1</b>.</div></div>
+    </div>
+  </div>
+  <aside class="notes"><p>미니 코퍼스에서 쿼리 "space rocket"과 doc 0: 6.380 / (2.526 × 3.041) = 0.831. 실제 데이터 "space shuttle launch"와 1위 문서: 86.424 / (7.410 × 27.550) = 0.423입니다.</p><p>코사인이 정확히 0이면 공유하는 단어가 하나도 없다는 뜻입니다. TF-IDF 값은 음수가 없으니 내적이 0이려면 모든 위치에서 한쪽이 0이어야 하기 때문입니다. 그래서 뜻이 같아도 다른 단어를 쓰면 0이 됩니다(동의어 한계).</p></aside>
+</section>
+
+<!-- =========================================================
+     23 · X @ q
+     ========================================================= -->
+<section class="slide">
+  <div class="top r"><span><b>A4-1</b>05 코사인 유사도</span><span class="pg"></span></div>
+  <div class="rule"></div>
+  <div class="hd"><div class="kick r">정규화의 보너스</div><h2 class="r d1">미리 정규화하면 <em>내적 = 코사인</em>,<br>모든 문서를 행렬곱 한 번에</h2></div>
+  <div class="bd" style="display:grid;grid-template-columns:1.3fr 1fr;gap:90px">
+    <div class="r d2" style="display:flex;align-items:center;gap:34px">
+      <div style="text-align:center"><div style="width:380px;height:330px;border:3px solid var(--ink);background:repeating-linear-gradient(0deg,transparent 0 52px,var(--line) 52px 55px)"></div><div class="small" style="margin-top:12px"><b class="lat" style="color:var(--ink)">X</b> 문서 × 단어 (정규화됨)</div></div>
+      <div class="arw" style="color:var(--ink)">×</div>
+      <div style="text-align:center"><div style="width:56px;height:330px;border:3px solid var(--red);background:var(--red-soft)"></div><div class="small" style="margin-top:12px"><b class="lat red">q̂</b></div></div>
+      <div class="arw" style="color:var(--ink)">=</div>
+      <div style="text-align:center"><div style="width:56px;height:330px;border:3px solid var(--ink);background:var(--ink)"></div><div class="small" style="margin-top:12px">문서별 점수</div></div>
+    </div>
+    <div class="r d3" style="align-self:center">
+      <div class="math" style="font-size:52px;font-weight:600">‖<b>q̂</b>‖ = ‖<b>d̂</b>‖ = 1</div>
+      <div class="math" style="font-size:52px;font-weight:600;margin-top:14px">⇒ cos = <b>q̂</b> · <b>d̂</b></div>
+      <p class="cap" style="margin-top:30px">분모가 1 × 1이 되어 사라진다. 문서 행렬은 <b>한 번만</b> 정규화해서 저장하고, 쿼리가 오면 쿼리 벡터 하나만 정규화한다.</p>
+      <div class="py" style="margin-top:40px">scores = X @ q_hat  <span class="c"># 문서 수만큼의 점수</span></div>
+    </div>
+  </div>
+  <aside class="notes"><p>정규화는 길이만 1로 바꾸고 방향은 그대로 두므로 각도(코사인)도 그대로입니다. 그래서 (n, V) 행렬과 (V,) 벡터의 곱 X @ q 한 번으로 모든 문서와의 코사인이 동시에 나옵니다.</p><p>공식대로 계산한 값과 정규화된 벡터의 내적은 모든 문서에서 1e-12 이내로 같았고, sklearn cosine_similarity와의 최대 오차는 2.22e-16이었습니다. sklearn은 검증에만 썼습니다.</p></aside>
+</section>
+
+<!-- =========================================================
+     24 · 검색기 흐름
+     ========================================================= -->
+<section class="slide">
+  <div class="top r"><span><b>A4-1</b>05 코사인 유사도 · 검색기</span><span class="pg"></span></div>
+  <div class="rule"></div>
+  <div class="hd"><div class="kick r">검색기의 흐름</div><h2 class="r d1">쿼리도 문서와 <em>똑같은 길</em>을 지나야 한다</h2></div>
+  <div class="bd" style="top:420px">
+    <div class="chain r d2">
+      <div class="bx"><div class="n">01</div><div class="t" style="font-size:38px">쿼리</div><div class="s">“space shuttle launch”</div></div>
+      <div class="bx"><div class="n">02</div><div class="t" style="font-size:38px">같은 전처리</div><div class="s">정제 · 토큰 · 불용어</div></div>
+      <div class="bx"><div class="n">03</div><div class="t" style="font-size:38px">같은 어휘 · IDF</div><div class="s">학습한 값으로 변환만</div></div>
+      <div class="bx on"><div class="n">04</div><div class="t" style="font-size:38px">X @ q̂</div><div class="s">모든 문서 점수</div></div>
+      <div class="bx hot"><div class="n">05</div><div class="t" style="font-size:38px">상위 k개</div><div class="s">점수 · 문서 ID · 스니펫</div></div>
+    </div>
+    <div class="card soft r d3" style="margin-top:50px;display:flex;gap:50px;align-items:center;padding:30px 40px">
+      <div class="lab" style="margin:0;min-width:230px;color:var(--red)">경계 상황</div>
+      <p class="cap">쿼리가 <b>불용어나 처음 보는 단어뿐</b>이면 0 벡터 → 공식대로면 0 ÷ 0 = nan. 노름이 0이면 점수를 0으로 두고 <b>“일치하는 문서 없음”</b>을 돌려준다.</p>
+    </div>
+  </div>
+  <aside class="notes"><p>쿼리에 다른 전처리를 쓰면 같은 단어가 다른 열에 놓여 아무것도 찾지 못합니다. 그래서 문서와 쿼리가 같은 전처리 객체를 씁니다. 어휘와 IDF는 문서로 학습한 값을 그대로 쓰고, 쿼리는 transform만 합니다.</p><p>"the and of"를 공식 그대로 계산하면 4,646개 문서 점수가 모두 nan이 됩니다. 이런 경우와, 어휘에 없어 버려진 단어를 사용자에게 함께 알려 주도록 처리했습니다.</p></aside>
+</section>
+
+<!-- =========================================================
+     NEW · 예제 ④ · 검색
+     ========================================================= -->
+<section class="slide">
+  <div class="top r"><span><b>A4-1</b>05 코사인 유사도 · 예제</span><span class="pg"></span></div>
+  <div class="rule"></div>
+  <div class="extag r">예제</div>
+  <div class="hd"><div class="kick r">예제 ④ · 검색</div><h2 class="r d1">쿼리 “space rocket” — <em>doc 0</em>이 1등</h2></div>
+  <div class="bd" style="top:400px;display:grid;grid-template-columns:1.3fr 1fr;gap:80px">
+    <div class="r d2" style="display:grid;grid-template-columns:100px 1fr 90px 190px;gap:18px 16px;align-items:center;font-size:28px;align-self:start"><span class="lat" style="font-weight:800">doc 0</span><div style="display:flex;align-items:center;gap:14px"><div class="bar hot" style="width:100%;height:40px"></div></div><span class="lat" style="font-weight:800;text-align:right;color:var(--red)">0.831</span><span class="small">rocket · space 겹침</span><span class="lat" style="font-weight:800">doc 1</span><div style="display:flex;align-items:center;gap:14px"><div class="bar" style="width:26%;height:40px"></div></div><span class="lat" style="font-weight:800;text-align:right">0.212</span><span class="small">space만</span><span class="lat" style="font-weight:800">doc 4</span><div style="display:flex;align-items:center;gap:14px"><div class="bar" style="width:23%;height:40px"></div></div><span class="lat" style="font-weight:800;text-align:right">0.192</span><span class="small">space만</span><span class="lat" style="font-weight:800">doc 2</span><div style="display:flex;align-items:center;gap:14px"><div class="bar" style="width:0%;height:40px"></div></div><span class="lat" style="font-weight:800;text-align:right">0.000</span><span class="small">겹침 없음</span><span class="lat" style="font-weight:800">doc 3</span><div style="display:flex;align-items:center;gap:14px"><div class="bar" style="width:0%;height:40px"></div></div><span class="lat" style="font-weight:800;text-align:right">0.000</span><span class="small">겹침 없음</span></div>
+    <div class="r d3"><div class="small" style="font-weight:700">doc 0 계산 (정규화 전 값)</div>
+      <div class="math" style="font-size:48px;margin-top:16px"><span class="frac"><span>6.380</span><span>2.526 × 3.041</span></span> = <b class="red">0.831</b></div>
+      <p class="cap" style="margin-top:24px">야구 문서(doc 2, 3)는 쿼리와 <b>겹치는 단어가 없어</b> 0.</p>
+      <p class="cap" style="margin-top:14px">doc 1과 doc 4는 흔한 단어 space 하나만 겹쳐서 낮다.</p></div>
+  </div>
+  <aside class="notes"><p>쿼리 "space rocket"도 문서와 똑같이 토큰화하고, 같은 IDF로 TF-IDF 벡터를 만든 뒤 정규화합니다. 그다음 X @ q 한 번으로 다섯 문서의 점수가 나옵니다.</p><p>doc 0은 쿼리 단어 둘 다 가져서 0.831, 특히 IDF가 큰 rocket이 겹친 덕이 큽니다. 정규화 전 값으로 계산하면 내적 6.380 ÷ (쿼리 길이 2.526 × 문서 길이 3.041) = 0.831로 같습니다.</p></aside>
+</section>
+
+<!-- =========================================================
+     NEW · 검색 데모 · 한국어
+     ========================================================= -->
+<section class="slide">
+  <div class="top r"><span><b>A4-1</b>05 코사인 유사도 · 검색 데모</span><span class="pg"></span></div>
+  <div class="rule"></div>
+  
+  <div class="hd"><div class="kick r">검색 데모 · 한국어</div><h2 class="r d1">“삼성전자 반도체 실적” — Top 5가 모두 <em>경제</em> 기사</h2></div>
+  <div class="bd" style="top:400px;display:grid;grid-template-columns:1.35fr 1fr;gap:70px">
+    <ul class="res r d2"><li><span class="sc">0.437</span><span>키움증권 삼성전자 3분기 사상최대 실적…영업익 17조8천억</span><span class="lb">경제</span></li><li><span class="sc">0.417</span><span>유진투자 삼성전자 3분기 실적 개선 전망…목표주가↑</span><span class="lb">경제</span></li><li><span class="sc">0.389</span><span>삼성전자 60조 흑자 시대 개막 미뤘다…4분기는 실적 충격</span><span class="lb">경제</span></li><li><span class="sc">0.384</span><span>삼성증권 삼성전자 2분기 영업익 6조9천억원 추정</span><span class="lb">경제</span></li><li><span class="sc">0.376</span><span>대신증권 삼성전자 2분기 실적 예상치 웃돌아…목표가↑</span><span class="lb">경제</span></li></ul>
+    <div class="r d3"><div class="small" style="font-weight:700">1위 문서와의 계산</div>
+      <table class="tbl" style="font-size:26px;margin-top:10px"><tr><th>토큰</th><th>IDF</th><th>q × d</th></tr>
+        <tr><td>반도체</td><td class="lat">6.909</td><td class="lat red">0</td></tr>
+        <tr><td>실적</td><td class="lat">6.243</td><td class="lat">0.188</td></tr>
+        <tr><td>전자</td><td class="lat">5.435</td><td class="lat">0.143</td></tr>
+        <tr><td>삼성</td><td class="lat">4.678</td><td class="lat">0.106</td></tr></table>
+      <p class="cap" style="margin-top:18px;font-size:27px">1위 문서에 <b class="red">‘반도체’가 없다.</b> 나머지 세 단어의 비중으로 1등. ‘삼성전자’는 Okt가 <b>삼성 + 전자</b>로 잘랐다.</p></div>
+  </div>
+  <aside class="notes"><p>실제 프로젝트 출력(outputs/ko-okt/search_log.txt)입니다. 문서 7,000건, 어휘 6,332개에서 Top 5가 모두 경제 기사입니다.</p><p>흥미로운 점은 1위 문서에 가장 드문(IDF 6.909) 쿼리 단어인 반도체가 없다는 것입니다. 짧은 제목에서 실적·전자·삼성이 차지하는 비중이 커서 0.4367이 됐습니다. 코사인은 "쿼리 단어를 모두 가졌나"가 아니라 "겹친 단어가 문서에서 차지하는 비중"을 봅니다.</p></aside>
+</section>
+
+<!-- =========================================================
+     NEW · 검색 데모 · 영어
+     ========================================================= -->
+<section class="slide">
+  <div class="top r"><span><b>A4-1</b>05 코사인 유사도 · 검색 데모</span><span class="pg"></span></div>
+  <div class="rule"></div>
+  
+  <div class="hd"><div class="kick r">검색 데모 · 영어</div><h2 class="r d1">“space shuttle launch” — 1위 문서엔<br><em>space가 없다</em></h2></div>
+  <div class="bd" style="top:470px;display:grid;grid-template-columns:1.35fr 1fr;gap:70px">
+    <ul class="res r d2"><li><span class="sc">0.423</span><span class="lat" style="font-size:24px">Well, you better not get the shuttle as your launch vehicle …</span><span class="lb lat">sci.space</span></li><li><span class="sc">0.418</span><span class="lat" style="font-size:24px">COMMERCIAL SPACE NEWS / SPACE TECHNOLOGY INVESTOR …</span><span class="lb lat">sci.space</span></li><li><span class="sc">0.406</span><span class="lat" style="font-size:24px">… a shuttle landing/launch in terms of stresses …</span><span class="lb lat">sci.space</span></li><li><span class="sc">0.406</span><span class="lat" style="font-size:24px">… the technical aspects of space, but I couldn't find …</span><span class="lb lat">sci.space</span></li><li><span class="sc">0.399</span><span class="lat" style="font-size:24px">… writing about the space shuttle and a need for …</span><span class="lb lat">sci.space</span></li></ul>
+    <div class="r d3"><table class="tbl" style="font-size:26px"><tr><th>토큰</th><th>IDF</th><th>q × d</th></tr>
+        <tr><td class="lat">launch</td><td class="lat">4.656</td><td class="lat">0.212</td></tr>
+        <tr><td class="lat">shuttle</td><td class="lat">4.640</td><td class="lat">0.211</td></tr>
+        <tr><td class="lat">space</td><td class="lat mute">3.421</td><td class="lat red">0</td></tr></table>
+      <p class="cap" style="margin-top:18px;font-size:27px">흔한 <b class="lat">space</b>(IDF 가장 낮음)보다 드문 <b class="lat">shuttle · launch</b>가 순위를 정한다. Top 5 모두 우주 게시판.</p></div>
+  </div>
+  <aside class="notes"><p>영어 데이터(4,646건, 어휘 13,387개)의 실제 결과입니다. Top 5 모두 sci.space 게시판 글입니다.</p><p>1위 문서에는 space가 없지만, IDF가 더 큰 launch와 shuttle이 들어 있어 0.2124 + 0.2109 = 0.4233이 됩니다. 정규화 전 값으로도 86.424 / (7.410 × 27.550) = 0.4233으로 같습니다. IDF가 "흔한 단어보다 드문 단어를 믿는다"는 설계가 그대로 드러나는 사례입니다.</p></aside>
+</section>
+
+<!-- =========================================================
+     25 · SECTION 05 — 분류와 평가
+     ========================================================= -->
+<section class="slide s-sec">
+  <div class="panel"></div><div class="goal">TF-IDF가 주제를 얼마나 담는가</div><div class="no big">06</div>
+  <div class="txt">
+    <h2 class="r d1">분류와<br>평가</h2>
+    <p class="r d2">분류기는 목적이 아니라 <b>TF-IDF 벡터를 시험하는 도구</b>다.</p>
+    <ul class="r d3"><li><span>6.1</span>지도학습과 데이터 누수</li><li><span>6.2</span>선형 분류기</li><li><span>6.3</span>정확도의 함정, F1</li><li><span>6.4</span>혼동 행렬 읽기</li></ul>
+  </div>
+  <aside class="notes"><p>과제는 분류 모델 자체는 sklearn을 써도 된다고 허용합니다. 직접 구현하는 것은 TF-IDF와 코사인 유사도이고, 분류는 "단어 빈도 벡터가 주제를 얼마나 잘 담는지" 확인하는 실험입니다.</p></aside>
+</section>
+
+<!-- =========================================================
+     26 · 지도학습과 데이터 누수
+     ========================================================= -->
+<section class="slide">
+  <div class="top r"><span><b>A4-1</b>06 분류 · 실험 설계</span><span class="pg"></span></div>
+  <div class="rule"></div>
+  <div class="hd"><div class="kick r">지도학습 · 데이터 누수</div><h2 class="r d1">Test는 <em>미래</em>다 — 미리 보면 안 된다</h2></div>
+  <div class="bd" style="top:400px;display:grid;grid-template-columns:1fr 1.15fr;gap:90px">
+    <div class="r d2">
+      <div style="display:flex;align-items:center;gap:22px;font-size:34px;font-weight:700">
+        <span class="chip fill lat" style="margin:0">X</span><span style="font-size:28px;font-weight:500">TF-IDF 행렬</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:22px;font-size:34px;font-weight:700;margin-top:18px">
+        <span class="chip lat" style="margin:0">y</span><span style="font-size:28px;font-weight:500">카테고리 (정답)</span>
+      </div>
+      <p class="cap" style="margin-top:36px">정답이 붙은 문서로 규칙을 배워(fit), 처음 보는 문서를 맞힌다(predict). <b>Train 점수는 실력을 말해 주지 않는다</b> — 외우기만 해도 만점이다.</p>
+      <p class="ana" style="margin-top:30px">시험 문제를 미리 본 학생의 점수는 실력이 아니다.</p>
+    </div>
+    <div class="r d3">
+      <div style="display:flex;height:96px;font-size:30px;font-weight:700">
+        <div style="flex:8;background:var(--ink);color:#fff;display:flex;align-items:center;padding-left:28px">Train 80%</div>
+        <div style="flex:2;border:3px solid var(--red);color:var(--red);display:flex;align-items:center;justify-content:center">Test 20%</div>
+      </div>
+      <div style="display:flex;margin-top:18px;font-size:26px">
+        <div style="flex:8;padding-left:28px"><b>fit</b> — 어휘 · IDF 계산</div>
+        <div style="flex:2;text-align:center;color:var(--red)"><b>transform</b>만</div>
+      </div>
+      <p class="cap" style="margin-top:40px">전체로 fit하면 Test의 단어 분포가 IDF에 섞인다 = <b class="red">데이터 누수</b>. 점수가 늘 “실제보다 좋게” 나온다.</p>
+      <p class="small" style="margin-top:16px">stratify로 주제 비율 유지 · random_state 고정 · 중복 문서는 분할 전에 제거</p>
+    </div>
+  </div>
+  <aside class="notes"><p>TF-IDF를 전체 데이터로 fit하면 영어 정확도가 0.900 → 0.902, 한국어 0.770 → 0.776으로 조금 오릅니다. 차이는 작지만 방향이 늘 "실제보다 좋게"라서 원칙을 지켰습니다. 실제 서비스도 새 문서가 오면 기존 어휘·IDF로 transform만 합니다.</p><p>중복을 남기면 Test 934건 중 7건이 Train에도 있었고, 그 7건의 정확도는 1.000이었습니다. 시드 0~7로 바꿔 보면 영어 정확도가 0.886~0.913으로 흔들려서, 이 폭보다 작은 차이는 "개선"이라고 단정하지 않았습니다.</p></aside>
+</section>
+
+<!-- =========================================================
+     27 · 선형 분류기
+     ========================================================= -->
+<section class="slide">
+  <div class="top r"><span><b>A4-1</b>06 분류 · 선형 분류기</span><span class="pg"></span></div>
+  <div class="rule"></div>
+  <div class="hd"><div class="kick r">로지스틱 회귀</div><h2 class="r d1">단어마다 <em>가중치</em>, 더하면 점수</h2></div>
+  <div class="bd" style="top:360px;bottom:80px;display:grid;grid-template-columns:1fr 1fr;gap:100px">
+    <div class="r d2">
+      <div class="math" style="font-size:60px;font-weight:600">score = <b>w</b> · <b>x</b> + <i>b</i></div>
+      <div style="margin-top:30px;display:grid;grid-template-columns:170px 1fr 1fr 90px;gap:10px 0;align-items:center;font-family:var(--lat);font-size:26px;font-weight:700">
+        <span>space</span><div></div><div class="bar hot" style="width:100%;height:30px"></div><span class="red" style="text-align:right">+1.54</span>
+        <span>launched</span><div></div><div class="bar hot" style="width:69%;height:30px"></div><span class="red" style="text-align:right">+1.06</span>
+        <span>rocket</span><div></div><div class="bar hot" style="width:49%;height:30px"></div><span class="red" style="text-align:right">+0.75</span>
+        <span>baseball</span><div style="display:flex;justify-content:flex-end"><div class="bar" style="width:29%;height:30px;transform-origin:right"></div></div><div></div><span style="text-align:right">−0.45</span>
+        <span>pitcher</span><div style="display:flex;justify-content:flex-end"><div class="bar" style="width:59%;height:30px;transform-origin:right"></div></div><div></div><span style="text-align:right">−0.90</span>
+        <span>team</span><div style="display:flex;justify-content:flex-end"><div class="bar" style="width:100%;height:30px;transform-origin:right"></div></div><div></div><span style="text-align:right">−1.53</span>
+      </div>
+      <p class="small" style="margin-top:12px">미니 예제로 학습한 실제 가중치 · 양수 = space 쪽, 음수 = baseball 쪽</p>
+      <div class="py" style="margin-top:26px;font-size:23px">score = sum(w[t] * x[t] <span class="k">for</span> t <span class="k">in</span> x) + b</div>
+    </div>
+    <div class="r d3">
+      <p class="cap"><b>소프트맥스</b>가 카테고리별 점수를 합이 1인 확률로 바꾼다 → <b>확신도</b>를 볼 수 있다.</p>
+      <div style="margin-top:34px;border-top:3px solid var(--ink)">
+        <p class="cap" style="padding:20px 0;border-bottom:2px solid var(--line)"><b>고차원 · 희소</b> — 특성이 문서보다 많아 직선(초평면)으로도 잘 나뉜다</p>
+        <p class="cap" style="padding:20px 0;border-bottom:2px solid var(--line)"><b>빠르다</b> — 문서마다 0이 아닌 단어 몇십 개의 합</p>
+        <p class="cap" style="padding:20px 0;border-bottom:2px solid var(--line)"><b>읽힌다</b> — “어떤 단어 때문에 틀렸나”를 단어 단위로 분석</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes"><p>왼쪽 막대는 미니 코퍼스 5문서로 학습한 실제 가중치입니다(C=10). space +1.535, launched +1.060은 우주 쪽, team −1.530, pitcher −0.900은 야구 쪽으로 점수를 움직입니다. 선형 모델은 단어마다 가중치를 붙이고 TF-IDF 값과 곱해 더합니다. 내적 그대로입니다. 학습이 끝나면 "이 단어가 나오면 이 카테고리 쪽으로 점수를 얼마나 올리는가"가 남습니다.</p><p>영어 LR 0.900 / LinearSVC 0.897, 한국어 0.770 / 0.759로 비슷했고, 확률(predict_proba)로 "확신했는데 틀린 문서"를 찾을 수 있어 로지스틱 회귀를 골랐습니다. 영어 특성 11,488개 중 문서 하나에서 0이 아닌 것은 평균 55개(0.48%)입니다. C를 10 이상으로 키우면 Train만 1.000이 되고 Test는 그대로라 기본값 1.0을 썼습니다.</p></aside>
+</section>
+
+<!-- =========================================================
+     28 · 정확도의 함정, PRF
+     ========================================================= -->
+<section class="slide">
+  <div class="top r"><span><b>A4-1</b>06 분류 · 평가 지표</span><span class="pg"></span></div>
+  <div class="rule"></div>
+  <div class="hd"><div class="kick r">정확도의 함정</div><h2 class="r d1">전부 “정상”이라고 답해도<br>정확도 <em>0.95</em></h2></div>
+  <div class="bd" style="display:grid;grid-template-columns:420px 1fr;gap:110px">
+    <div class="r d2"><div id="dots" style="display:grid;grid-template-columns:repeat(10,1fr);gap:10px;width:400px"></div><p class="small" style="margin-top:16px">메일 100통 중 <span class="red" style="font-weight:700">스팸 5통</span> — 하나도 못 잡는다</p></div>
+    <div class="r d3">
+      <div style="display:grid;grid-template-columns:auto 1fr;gap:26px 40px;align-items:center">
+        <div class="math" style="font-size:40px">precision = <span class="frac"><span>TP</span><span>TP + FP</span></span></div><p class="cap"><b>예측한 것 중</b> 진짜 비율 — 결과가 얼마나 깨끗한가</p>
+        <div class="math" style="font-size:40px">recall = <span class="frac"><span>TP</span><span>TP + FN</span></span></div><p class="cap"><b>진짜 중</b> 찾아낸 비율 — 얼마나 덜 놓쳤나</p>
+        <div class="math" style="font-size:40px;color:var(--red)">F1</div><p class="cap">둘의 <b>조화평균</b> — 한쪽만 높으면 낮게 나온다</p>
+      </div>
+      <p class="cap" style="margin-top:26px;border-top:3px solid var(--ink);padding-top:18px"><b>macro F1</b> = 카테고리별 F1의 단순 평균. 작은 카테고리의 실패가 그대로 드러난다.</p>
+      <p class="ana" style="margin-top:20px;font-size:25px">그물 — precision은 “잡은 것 중 진짜 물고기”, recall은 “강의 물고기 중 잡은 것”.</p>
+    </div>
+  </div>
+  <aside class="notes"><p>스팸 예시에서 모두 정상으로 예측하면 정확도 0.95지만 스팸 recall과 F1은 0, macro F1은 0.49입니다. 그래서 과제도 정확도와 함께 F1을 요구합니다.</p><p>이 과제의 데이터는 카테고리가 고르게 뽑혀 있어서 두 값이 거의 같습니다. 영어 0.900 / 0.900, 한국어 Okt 0.770 / 0.770입니다. 카테고리별 차이는 혼동 행렬에서 봅니다.</p></aside>
+</section>
+
+<!-- =========================================================
+     29 · 혼동 행렬
+     ========================================================= -->
+<section class="slide">
+  <div class="top r"><span><b>A4-1</b>06 분류 · 혼동 행렬</span><span class="pg"></span></div>
+  <div class="rule"></div>
+  <div class="hd"><div class="kick r">혼동 행렬 Confusion Matrix</div><h2 class="r d1">대각선은 맞힌 것,<br>대각선 밖은 <em>헷갈린 방향</em></h2></div>
+  <div class="bd" style="top:420px;display:grid;grid-template-columns:auto 1fr;gap:110px">
+    <div class="r d2" style="display:grid;grid-template-columns:150px repeat(3,150px);grid-template-rows:56px repeat(3,110px);font-size:24px;font-weight:600">
+      <div class="small" style="align-self:end;font-weight:700">실제 ↓ 예측 →</div>
+      <div style="align-self:end;text-align:center" class="lat">graphics</div><div style="align-self:end;text-align:center" class="lat">windows.x</div><div style="align-self:end;text-align:center" class="lat">space</div>
+      <div class="lat" style="align-self:center">graphics</div>
+      <div style="background:var(--ink);border:2px solid #fff"></div><div style="background:var(--red-soft);border:2px solid #fff"></div><div style="background:#f0f0ec;border:2px solid #fff"></div>
+      <div class="lat" style="align-self:center">windows.x</div>
+      <div style="background:var(--red);border:2px solid #fff;color:#fff;display:flex;align-items:center;justify-content:center;font-size:40px">!</div><div style="background:var(--ink);border:2px solid #fff"></div><div style="background:#f0f0ec;border:2px solid #fff"></div>
+      <div class="lat" style="align-self:center">space</div>
+      <div style="background:#f0f0ec;border:2px solid #fff"></div><div style="background:#f0f0ec;border:2px solid #fff"></div><div style="background:var(--ink);border:2px solid #fff"></div>
+    </div>
+    <div class="r d3" style="align-self:center">
+      <p class="cap"><b>행</b> = 실제 카테고리 → 행에서 대각선을 뺀 것이 <b>FN</b> (recall)</p>
+      <p class="cap" style="margin-top:16px"><b>열</b> = 예측 카테고리 → 열에서 대각선을 뺀 것이 <b>FP</b> (precision)</p>
+      <p class="cap" style="margin-top:34px;border-top:3px solid var(--ink);padding-top:24px">어휘를 많이 공유하는 주제끼리(두 컴퓨터 게시판, 경제 ↔ IT과학) 가장 많이 헷갈린다. <b>숫자가 아니라 패턴을 읽는다.</b></p>
+    </div>
+  </div>
+  <aside class="notes"><p>영어 오분류 93건 중 graphics ↔ windows.x가 38건(41%)입니다. 두 게시판 모두 file, program, display, image 같은 어휘를 공유합니다. baseball ↔ hockey는 선수·팀 이름처럼 종목 고유 어휘가 뚜렷해서 덜 헷갈립니다.</p><p>한국어는 사회의 recall이 0.575로 가장 낮고(범위가 넓고 고유 어휘가 적음), 가장 많은 혼동은 경제 → IT과학 29건입니다. 주석자 3명의 1순위가 일치한 제목은 61.9%뿐이라, 레이블 자체가 애매한 경우도 섞여 있습니다.</p></aside>
+</section>
+
+<!-- =========================================================
+     NEW · 예제 ⑤ · 분류
+     ========================================================= -->
+<section class="slide">
+  <div class="top r"><span><b>A4-1</b>06 분류 · 예제</span><span class="pg"></span></div>
+  <div class="rule"></div>
+  <div class="extag r">예제</div>
+  <div class="hd"><div class="kick r">예제 ⑤ · 분류</div><h2 class="r d1">새 문장의 점수를 <em>확률</em>로 바꾼다</h2></div>
+  <div class="bd" style="top:400px">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:72px">
+      <div class="card hot r d2"><div class="lab">“NASA rocket launch”</div>
+        <div class="math" style="font-size:40px">score = <b>+1.214</b></div>
+        <div class="math" style="font-size:40px;margin-top:10px">σ(1.214) = <b class="red">0.771</b> → space</div>
+        <p class="cap" style="margin-top:16px;font-size:26px"><b class="lat">launch</b>는 어휘에 없다(<span class="lat">launched</span>만 있음) → 버려지고 nasa · rocket이 점수를 만든다.</p></div>
+      <div class="card r d3"><div class="lab">“baseball game tonight”</div>
+        <div class="math" style="font-size:40px">score = <b>−0.345</b></div>
+        <div class="math" style="font-size:40px;margin-top:10px">σ(−0.345) = <b>0.415</b> → baseball</div>
+        <p class="cap" style="margin-top:16px;font-size:26px"><b class="lat">tonight</b>는 처음 보는 단어 → 버려진다. space 확률이 0.5보다 작아 baseball.</p></div>
+    </div>
+    <div class="r d4" style="display:flex;align-items:center;gap:40px;margin-top:40px"><div class="math" style="font-size:44px">σ(<i>s</i>) = <span class="frac"><span>1</span><span>1 + <i>e</i><span class="sup">−<i>s</i></span></span></span></div>
+      <p class="cap">점수 0 → 확률 0.5. 클수록 1, 작을수록 0. 카테고리가 여럿이면 <b>소프트맥스</b>가 같은 일을 한다.</p></div>
+  </div>
+  <aside class="notes"><p>앞에서 본 미니 모델(가중치 space +1.535 …)로 처음 보는 두 문장을 분류한 실제 결과입니다. w·x + b를 직접 계산한 값과 sklearn decision_function이 1.2143, −0.3446으로 같습니다.</p><p>시그모이드는 점수를 0~1 확률로 바꿉니다. 0.771이면 space일 확률 77%입니다. 어간 추출을 하지 않았기 때문에 launch와 launched가 다른 단어라는 점도 함께 보입니다. 이런 확률(확신도)을 이용해 "확신했는데 틀린" 오분류를 찾습니다.</p></aside>
+</section>
+
+<!-- =========================================================
+     NEW · 오분류 분석
+     ========================================================= -->
+<section class="slide">
+  <div class="top r"><span><b>A4-1</b>06 분류 · 오분류 분석</span><span class="pg"></span></div>
+  <div class="rule"></div>
+  
+  <div class="hd"><div class="kick r">오분류 분석</div><h2 class="r d1">어떤 단어 때문에 틀렸나:<br><em>가중치 × TF-IDF</em></h2></div>
+  <div class="bd" style="display:grid;grid-template-columns:1fr 1fr;gap:100px">
+    <div class="r d2"><div class="math" style="font-size:56px;font-weight:600">기여도(<i>t</i>) = <i>w</i><span class="sub"><i>t</i></span> × <i>x</i><span class="sub"><i>t</i></span></div>
+      <p class="cap" style="margin-top:28px">점수 = 기여도를 모두 더한 값 + <i class="lat">b</i>. 그래서 점수를 <b>단어별로 쪼개 볼 수 있다.</b></p>
+      <div class="py" style="margin-top:30px;font-size:23px">contrib = {t: w[t] * x[t] <span class="k">for</span> t <span class="k">in</span> x}</div></div>
+    <div class="r d3"><div class="card" style="padding:30px 36px"><div class="lab">다음 사례 슬라이드 읽는 법</div>
+      <p class="cap"><span style="display:inline-block;width:40px;height:20px;background:var(--red);vertical-align:middle"></span> 예측한(틀린) 카테고리 쪽으로 민 단어</p>
+      <p class="cap" style="margin-top:12px"><span style="display:inline-block;width:40px;height:20px;background:var(--ink);vertical-align:middle"></span> 실제(정답) 카테고리 쪽 단어</p>
+      <p class="cap" style="margin-top:12px">막대 길이 = 기여도</p></div>
+      <p class="cap" style="margin-top:26px">확신도가 높은데 틀린 문서부터 연다 → 원인을 <b>BoW 한계</b>와 연결한다.</p></div>
+  </div>
+  <aside class="notes"><p>선형 모델은 점수가 단어별 기여도의 합이라서, 틀린 이유를 단어 단위로 읽을 수 있습니다. 이것이 로지스틱 회귀를 고른 이유이기도 합니다.</p><p>영어 오분류 93건, 한국어 322건 중 확신도가 높은 사례부터 열어 보고, 원인을 주제 겹침·문맥 부족·다의어·전처리 부산물·레이블 모호로 나눴습니다. 다음 네 장이 대표 사례입니다.</p></aside>
+</section>
+
+<!-- =========================================================
+     NEW · 오분류 사례 ① · 문맥
+     ========================================================= -->
+<section class="slide">
+  <div class="top r"><span><b>A4-1</b>06 분류 · 오분류 사례</span><span class="pg"></span></div>
+  <div class="rule"></div>
+  
+  <div class="hd"><div class="kick r">오분류 사례 ① · 문맥</div><h2 class="r d1">‘대통령’ 한 단어가 <em>어느 나라</em>인지 모른다</h2></div>
+  <div class="bd" style="top:400px">
+    <div class="r d2" style="display:flex;gap:40px;align-items:stretch">
+      <div style="flex:1;border-left:6px solid var(--ink);padding:6px 0 6px 28px;font-size:36px;font-weight:600;line-height:1.45">“두테르테 필리핀 대통령 방한…내일 문대통령과 정상회담”</div>
+      <div style="min-width:380px;font-size:28px;line-height:1.7"><div>실제 <b>세계</b></div><div>예측 <b class="red">정치</b> <span class="lat" style="font-weight:800">(0.89)</span></div></div>
+    </div>
+    <div class="r d3" style="display:grid;grid-template-columns:1fr 1fr;gap:72px;margin-top:40px">
+      <div><div class="small" style="font-weight:700;margin-bottom:12px;color:var(--red)">정치 쪽으로 민 단어</div><div class="contrib"><span>대통령</span><div><i style="width:100%"></i></div><b>+3.05</b><span>정상회담</span><div><i style="width:23%"></i></div><b>+0.71</b><span>내일</span><div><i style="width:9%"></i></div><b>+0.26</b></div></div>
+      <div><div class="small" style="font-weight:700;margin-bottom:12px">세계 쪽 단어</div><div class="contrib alt"><span>대통령</span><div><i style="width:23%"></i></div><b>+0.69</b><span>필리핀</span><div><i style="width:21%"></i></div><b>+0.64</b><span>정상회담</span><div><i style="width:2%"></i></div><b>+0.07</b></div></div>
+    </div>
+    <p class="cap r d4" style="margin-top:34px;border-top:3px solid var(--ink);padding-top:18px"><b class="red">BoW 한계 →</b> 단어 하나하나를 따로 센다. “필리핀 대통령”인지 “우리 대통령”인지 <b>문맥을 보지 못한다.</b></p>
+  </div>
+  <aside class="notes"><p>실제 세계 기사인데 정치로 0.89 확신했습니다. 대통령 한 단어가 정치 쪽으로 +3.05를 밀었습니다. 필리핀은 세계 쪽 단서지만 +0.64에 그쳤습니다.</p><p>주석자 1순위도 "세계 · 정치 · 세계"로 갈린 문서라, 모델만의 실수라기보다 주제 경계 자체가 모호한 경우입니다. 한국어 오분류 322건 중 42.2%는 주석자 한 명 이상이 모델과 같은 답을 골랐습니다.</p></aside>
+</section>
+
+<!-- =========================================================
+     NEW · 오분류 사례 ② · 동음이의어
+     ========================================================= -->
+<section class="slide">
+  <div class="top r"><span><b>A4-1</b>06 분류 · 오분류 사례</span><span class="pg"></span></div>
+  <div class="rule"></div>
+  
+  <div class="hd"><div class="kick r">오분류 사례 ② · 동음이의어</div><h2 class="r d1">경로 이름 속 <em>SPACE</em>에 끌려갔다</h2></div>
+  <div class="bd" style="top:400px">
+    <div class="r d2" style="display:flex;gap:40px;align-items:stretch">
+      <div style="flex:1;border-left:6px solid var(--ink);padding:6px 0 6px 28px;font-size:30px;font-weight:600;line-height:1.45;font-family:var(--lat)">“Look in the /pub/SPACE directory on ames.arc.nasa.gov — there are a number of earth images there. …”</div>
+      <div style="min-width:380px;font-size:28px;line-height:1.7"><div>실제 <b>comp.graphics</b></div><div>예측 <b class="red">sci.space</b> <span class="lat" style="font-weight:800">(0.85)</span></div></div>
+    </div>
+    <div class="r d3" style="display:grid;grid-template-columns:1fr 1fr;gap:72px;margin-top:40px">
+      <div><div class="small" style="font-weight:700;margin-bottom:12px;color:var(--red)">sci.space 쪽으로 민 단어</div><div class="contrib"><span class=lat>space</span><div><i style="width:100%"></i></div><b>+0.83</b><span class=lat>nasa</span><div><i style="width:58%"></i></div><b>+0.48</b><span class=lat>earth</span><div><i style="width:54%"></i></div><b>+0.45</b><span class=lat>mission</span><div><i style="width:37%"></i></div><b>+0.31</b></div></div>
+      <div><div class="small" style="font-weight:700;margin-bottom:12px">comp.graphics 쪽 단어</div><div class="contrib alt"><span class=lat>image</span><div><i style="width:61%"></i></div><b>+0.51</b><span class=lat>images</span><div><i style="width:42%"></i></div><b>+0.35</b><span class=lat>number</span><div><i style="width:23%"></i></div><b>+0.19</b><span class=lat>directory</span><div><i style="width:14%"></i></div><b>+0.12</b></div></div>
+    </div>
+    <p class="cap r d4" style="margin-top:34px;border-top:3px solid var(--ink);padding-top:18px"><b class="red">BoW 한계 →</b> 단어가 문장에서 <b>주제인지 경로 이름인지</b> 구별하지 못한다. 같은 글자면 같은 열이다.</p>
+  </div>
+  <aside class="notes"><p>"지구 이미지를 어디서 받나"라는 그래픽 질문인데, 경로 이름 /pub/SPACE와 서버 주소의 nasa가 우주 쪽으로 끌고 갔습니다. 정답 쪽 단서 image, images도 있었지만 합이 더 작았습니다.</p><p>영어 오분류는 이처럼 어휘를 공유하는 주제 사이에서 많이 나옵니다. 93건 중 38건(41%)이 graphics ↔ windows.x였습니다.</p></aside>
+</section>
+
+<!-- =========================================================
+     NEW · 오분류 사례 ③ · 전처리 부산물
+     ========================================================= -->
+<section class="slide">
+  <div class="top r"><span><b>A4-1</b>06 분류 · 오분류 사례</span><span class="pg"></span></div>
+  <div class="rule"></div>
+  
+  <div class="hd"><div class="kick r">오분류 사례 ③ · 전처리 부산물</div><h2 class="r d1">숫자가 떨어진 조각 <em>‘s’</em>가 1위 단서</h2></div>
+  <div class="bd" style="top:400px">
+    <div class="r d2" style="display:flex;gap:40px;align-items:stretch">
+      <div style="flex:1;border-left:6px solid var(--ink);padding:6px 0 6px 28px;font-size:36px;font-weight:600;line-height:1.45">“고동진 사장 갤럭시S8 판매 갤럭시S7보다 15% 많아”</div>
+      <div style="min-width:380px;font-size:28px;line-height:1.7"><div>실제 <b>경제</b></div><div>예측 <b class="red">IT과학</b> <span class="lat" style="font-weight:800">(0.82)</span></div></div>
+    </div>
+    <div class="r d3" style="display:grid;grid-template-columns:1fr 1fr;gap:72px;margin-top:40px">
+      <div><div class="small" style="font-weight:700;margin-bottom:12px;color:var(--red)">IT과학 쪽으로 민 단어</div><div class="contrib"><span>s</span><div><i style="width:100%"></i></div><b>+1.39</b><span>갤럭시</span><div><i style="width:83%"></i></div><b>+1.16</b><span>고동진</span><div><i style="width:18%"></i></div><b>+0.25</b><span>보다</span><div><i style="width:14%"></i></div><b>+0.20</b></div></div>
+      <div><div class="small" style="font-weight:700;margin-bottom:12px">경제 쪽 단어</div><div class="contrib alt"><span>판매</span><div><i style="width:26%"></i></div><b>+0.36</b><span>s</span><div><i style="width:9%"></i></div><b>+0.13</b><span>사장</span><div><i style="width:9%"></i></div><b>+0.12</b><span>갤럭시</span><div><i style="width:7%"></i></div><b>+0.10</b></div></div>
+    </div>
+    <p class="cap r d4" style="margin-top:34px;border-top:3px solid var(--ink);padding-top:18px"><b class="red">BoW 한계 →</b> ‘갤럭시S8’이 <b>갤럭시 + s</b>로 잘렸다. 토큰 단위가 잘못되면 BoW는 복구할 방법이 없다.</p>
+  </div>
+  <aside class="notes"><p>정제에서 숫자를 지우고 형태소 분석을 거치면서 갤럭시S8이 갤럭시와 s로 쪼개졌습니다. 이 s가 IT과학 쪽으로 +1.39, 가장 큰 단서가 됐습니다. 판매·사장 같은 경제 단서는 약했습니다.</p><p>5G에서 남은 g도 같은 현상입니다. 전처리 선택이 모델에 그대로 반영된다는 증거이고, 사용자 사전(갤럭시S8, 5G 등록)이 개선 방향입니다.</p></aside>
+</section>
+
+<!-- =========================================================
+     NEW · 오분류 사례 ④ · 주제 겹침
+     ========================================================= -->
+<section class="slide">
+  <div class="top r"><span><b>A4-1</b>06 분류 · 오분류 사례</span><span class="pg"></span></div>
+  <div class="rule"></div>
+  
+  <div class="hd"><div class="kick r">오분류 사례 ④ · 주제 겹침</div><h2 class="r d1">‘대통령’ · ‘북한’이 <em>‘올림픽’</em>을 이겼다</h2></div>
+  <div class="bd" style="top:400px">
+    <div class="r d2" style="display:flex;gap:40px;align-items:stretch">
+      <div style="flex:1;border-left:6px solid var(--ink);padding:6px 0 6px 28px;font-size:36px;font-weight:600;line-height:1.45">“올림픽 문 대통령 뒤에 북한 옆에 미국은 빈자리”</div>
+      <div style="min-width:380px;font-size:28px;line-height:1.7"><div>실제 <b>스포츠</b></div><div>예측 <b class="red">정치</b> <span class="lat" style="font-weight:800">(0.82)</span></div></div>
+    </div>
+    <div class="r d3" style="display:grid;grid-template-columns:1fr 1fr;gap:72px;margin-top:40px">
+      <div><div class="small" style="font-weight:700;margin-bottom:12px;color:var(--red)">정치 쪽으로 민 단어</div><div class="contrib"><span>대통령</span><div><i style="width:100%"></i></div><b>+1.73</b><span>북한</span><div><i style="width:59%"></i></div><b>+1.02</b><span>문</span><div><i style="width:46%"></i></div><b>+0.79</b><span>뒤</span><div><i style="width:10%"></i></div><b>+0.17</b></div></div>
+      <div><div class="small" style="font-weight:700;margin-bottom:12px">스포츠 쪽 단어</div><div class="contrib alt"><span>올림픽</span><div><i style="width:44%"></i></div><b>+0.76</b><span>북한</span><div><i style="width:3%"></i></div><b>+0.05</b><span>미국</span><div><i style="width:1%"></i></div><b>+0.00</b></div></div>
+    </div>
+    <p class="cap r d4" style="margin-top:34px;border-top:3px solid var(--ink);padding-top:18px"><b class="red">BoW 한계 →</b> 정치 인물이 나오는 스포츠 기사. 한 문서에 <b>두 주제의 단어가 섞이면</b> 더 많은 쪽이 이긴다.</p>
+  </div>
+  <aside class="notes"><p>올림픽 개막식 좌석 이야기라 스포츠 기사지만, 대통령·북한·문(대통령의 성)이 정치 쪽으로 모두 밀었습니다. 올림픽 하나로는 이기지 못했습니다.</p><p>"문"은 문(door)과 성(Moon)이 같은 글자라 동음이의어 문제도 겹쳐 있습니다. 단어를 세기만 하는 BoW에서는 "누가 주인공인가"를 알 수 없습니다.</p></aside>
+</section>
+
+<!-- =========================================================
+     30 · SECTION 06 — BoW의 한계
+     ========================================================= -->
+<section class="slide s-sec">
+  <div class="panel"></div><div class="goal">학습 목표 ④ BoW의 한계</div><div class="no big">07</div>
+  <div class="txt">
+    <h2 class="r d1">BoW의<br>한계</h2>
+    <p class="r d2">BoW가 <b>버린 것</b>이 그대로 약점이 된다.</p>
+    <ul class="r d3"><li><span>7.1</span>어순</li><li><span>7.2</span>동음이의어와 동의어</li><li><span>7.3</span>부정</li><li><span>7.4</span>처음 보는 단어와 희소성</li><li><span>7.5</span>개선 방향</li></ul>
+  </div>
+  <aside class="notes"><p>지금까지 "꽤 된다"를 확인했다면, 이제 "어디서 무너지는가"입니다. 모든 사례는 실제 코퍼스로 학습한 어휘와 IDF로 계산한 코사인 유사도입니다. 2장 BoW 슬라이드에서 "버리는 것" 세 가지(순서, 문맥, 단어 관계)가 여기서 하나씩 돌아옵니다.</p></aside>
+</section>
+
+<!-- =========================================================
+     31 · 어순
+     ========================================================= -->
+<section class="slide">
+  <div class="top r"><span><b>A4-1</b>07 BoW의 한계 · 어순</span><span class="pg"></span></div>
+  <div class="rule"></div>
+  <div class="hd"><div class="kick r">어순 무시</div><h2 class="r d1">단어가 같으면 뜻이 반대여도<br><em>같은 벡터</em></h2></div>
+  <div class="bd" style="display:grid;grid-template-columns:1fr auto;gap:100px;align-items:center">
+    <div class="r d2">
+      <div style="display:flex;align-items:center;gap:30px"><p class="lat" style="font-size:56px;font-weight:700;min-width:520px">dog bites man</p><div style="display:flex;gap:8px"><i style="width:70px;height:70px;background:var(--ink)"></i><i style="width:70px;height:70px;background:var(--ink)"></i><i style="width:70px;height:70px;background:var(--ink)"></i></div></div>
+      <div style="display:flex;align-items:center;gap:30px;margin-top:30px"><p class="lat" style="font-size:56px;font-weight:700;min-width:520px">man bites dog</p><div style="display:flex;gap:8px"><i style="width:70px;height:70px;background:var(--ink)"></i><i style="width:70px;height:70px;background:var(--ink)"></i><i style="width:70px;height:70px;background:var(--ink)"></i></div></div>
+      <p class="cap" style="margin-top:46px">누가 누구를 물었는지 사라진다. 한국어는 형태소 분석이 <b>조사(이/을)</b>까지 지워 역할 정보도 없어진다.</p>
+    </div>
+    <div class="r d3" style="text-align:right"><div class="small" style="font-weight:700">코사인 유사도</div><div class="big red" style="font-size:200px">1.000</div></div>
+  </div>
+  <aside class="notes"><p>BoW는 단어 주머니에 무엇이 몇 개 들었는지만 기록하고 순서를 버립니다. 두 문장의 BoW는 {bites: 1, dog: 1, man: 1}로 같고, 실제 TF-IDF 벡터의 코사인도 1.000입니다.</p><p>한국어를 공백으로 자르면 "고양이가 쥐를 잡았다"와 "쥐가 고양이를 잡았다"가 0.185로 떨어지지만, 이건 조사가 남아서 생긴 차이일 뿐입니다. 같은 문장에서 순서만 바꾸면 여전히 1.000입니다.</p></aside>
+</section>
+
+<!-- =========================================================
+     32 · 동음이의어 vs 동의어
+     ========================================================= -->
+<section class="slide">
+  <div class="top r"><span><b>A4-1</b>07 BoW의 한계 · 단어와 뜻</span><span class="pg"></span></div>
+  <div class="rule"></div>
+  <div class="hd"><div class="kick r">문맥 없음 · 단어 관계 없음</div><h2 class="r d1">BoW에게 단어는 <em>글자</em>일 뿐이다</h2></div>
+  <div class="bd" style="top:400px;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start">
+    <div class="card r d2">
+      <div class="lab">동음이의어 · 같은 글자, 다른 뜻</div>
+      <div style="display:flex;align-items:center;gap:24px;margin-top:8px"><div><span class="chip sm">배가 고프다</span><br><span class="chip sm">배를 타다</span><br><span class="chip sm">2배 늘었다</span></div><span class="arw">→</span><div style="text-align:center"><span class="chip fill" style="font-size:48px">배</span><div class="small">열 하나</div></div></div>
+      <p class="cap" style="margin-top:20px">뜻이 전혀 다른 문장끼리 <b>엉뚱하게 비슷해진다.</b></p>
+    </div>
+    <div class="card hot r d3">
+      <div class="lab">동의어 · 다른 글자, 같은 뜻</div>
+      <div style="display:flex;align-items:center;gap:30px;margin-top:8px"><div style="text-align:center"><span class="chip" style="font-size:48px">북한</span><div class="small">열 A</div></div><span class="arw">≠</span><div style="text-align:center"><span class="chip" style="font-size:48px">北</span><div class="small">열 B</div></div></div>
+      <p class="cap" style="margin-top:20px">겹치는 차원이 없으면 내적이 0 → 유사도 <b class="red">0</b>. “북한”으로는 北만 쓴 기사를 <b>절대 찾지 못한다.</b></p>
+    </div>
+  </div>
+  <aside class="notes"><p>동음이의어: 이 코퍼스의 "배"는 대부분 "2배, 10배"(곱절)라서, "배를 타고 바다로"를 검색하면 4~5위에 "N배 빨라" 기사가 나옵니다. 영어 space도 컴퓨터 게시판에서는 디스크 공간이라는 뜻인데 우주의 space와 같은 열에 더해집니다.</p><p>동의어: "북한"과 "北" 검색의 상위 10개 결과 중 겹치는 문서가 0개입니다. 데이터에서 北은 183개, 북한은 71개 문서에 나옵니다. 동의어 사전은 일부 쌍만 고치고 中처럼 뜻이 갈리는 경우도 있어, 고치기보다 한계로 분석했습니다.</p></aside>
+</section>
+
+<!-- =========================================================
+     NEW · 검색 데모 · 동의어
+     ========================================================= -->
+<section class="slide">
+  <div class="top r"><span><b>A4-1</b>07 BoW의 한계 · 검색 데모</span><span class="pg"></span></div>
+  <div class="rule"></div>
+  
+  <div class="hd"><div class="kick r">검색 데모 · 동의어</div><h2 class="r d1">“북한”과 “北” — <em>같은 뜻, 다른 결과</em></h2></div>
+  <div class="bd" style="top:400px;display:grid;grid-template-columns:1fr 1fr;gap:72px">
+    <div class="r d2"><div class="small" style="font-weight:700;margin-bottom:10px">Query “북한”</div><ul class="res">
+      <li><span class="sc">0.493</span><span>북한 목선 인양준비 작업</span><span class="lb">정치</span></li>
+      <li><span class="sc">0.443</span><span>북한 김정일 생일 경축 불꽃놀이</span><span class="lb">정치</span></li>
+      <li class="bad"><span class="sc">0.409</span><span>설산으로 변한 <b>북한산</b>은 한 폭의 수채화</span><span class="lb">생활문화</span></li></ul></div>
+    <div class="r d3"><div class="small" style="font-weight:700;margin-bottom:10px">Query “北”</div><ul class="res">
+      <li><span class="sc">0.506</span><span>유엔 北제재 더민주 北이 자초한 것…</span><span class="lb">세계</span></li>
+      <li><span class="sc">0.460</span><span>北대표단 北에서 점심…리선권 …</span><span class="lb">정치</span></li>
+      <li><span class="sc">0.436</span><span>한미정상 北 식량문제 오래 얘기…</span><span class="lb">정치</span></li></ul></div>
+    <p class="cap r d4" style="grid-column:1/3;border-top:3px solid var(--ink);padding-top:20px">상위 10개 중 <b class="red">겹치는 문서 0개.</b> 3위 ‘북한산’은 형태소 분석이 <b>북한 + 산</b>으로 잘라 끼어들었다.</p>
+  </div>
+  <aside class="notes"><p>실제로 python main.py --lang ko로 검색한 결과입니다. 같은 대상을 가리키는 두 검색어인데 상위 10개 중 겹치는 문서가 하나도 없습니다. 데이터에서 北은 183개, 북한은 71개 문서에 나와서, "북한"으로 검색하면 北만 쓴 기사 대부분을 놓칩니다.</p><p>반대로 3위 북한산 기사는 형태소 분석이 북한산을 북한 + 산으로 잘라서 끼어든 것입니다. 동의어 문제와 토큰화 한계가 한 화면에 함께 보입니다.</p></aside>
+</section>
+
+<!-- =========================================================
+     33 · 부정
+     ========================================================= -->
+<section class="slide">
+  <div class="top r"><span><b>A4-1</b>07 BoW의 한계 · 부정</span><span class="pg"></span></div>
+  <div class="rule"></div>
+  <div class="hd"><div class="kick r">부정과 문맥</div><h2 class="r d1">“좋다”와 “좋지 않다”가<br><em>같은 문장</em>이 된다</h2></div>
+  <div class="bd" style="display:grid;grid-template-columns:1fr auto;gap:100px;align-items:center">
+    <div class="r d2">
+      <div style="display:flex;align-items:center;gap:20px"><span style="font-size:40px;font-weight:700;min-width:380px">실적이 좋다</span><span class="arw" style="font-size:40px">→</span><span class="chip">실적</span><span class="chip">좋다</span></div>
+      <div style="display:flex;align-items:center;gap:20px;margin-top:24px"><span style="font-size:40px;font-weight:700;min-width:380px">실적이 좋지 않다</span><span class="arw" style="font-size:40px">→</span><span class="chip">실적</span><span class="chip">좋다</span><span class="chip ghost">않다</span></div>
+      <p class="cap" style="margin-top:44px"><b>좋지</b>는 원형 <b>좋다</b>가 되고, <b>않다</b>는 불용어로 지워진다. 영어도 NLTK 불용어 목록에 <b class="lat">not</b>이 들어 있다.</p>
+    </div>
+    <div class="r d3" style="text-align:right"><div class="small" style="font-weight:700">코사인 유사도</div><div class="big red" style="font-size:200px">1.000</div></div>
+  </div>
+  <aside class="notes"><p>부정 표현은 짧은 단어 하나로 의미를 뒤집는데, 그 단어가 불용어로 지워지거나 원형화로 사라지면 정반대 문장이 같아집니다. "the new card works well"과 "does not work"는 0.693인데, 남은 차이는 works/work뿐입니다.</p><p>주제 분류(우주냐 야구냐)에는 영향이 작지만 감성 분석에서는 치명적입니다. 부정어를 남기고 bigram을 쓰면 "good" vs "not good"이 1.000 → 0.756으로 구분됩니다. 다음 과제 A4-2에서 이 부정 처리를 직접 다룹니다.</p></aside>
+</section>
+
+<!-- =========================================================
+     34 · OOV와 희소성
+     ========================================================= -->
+<section class="slide">
+  <div class="top r"><span><b>A4-1</b>07 BoW의 한계 · OOV</span><span class="pg"></span></div>
+  <div class="rule"></div>
+  <div class="hd"><div class="kick r">처음 보는 단어 · 희소성</div><h2 class="r d1">어휘 밖의 단어는 <em>보이지 않는다</em></h2></div>
+  <div class="bd" style="top:400px;display:grid;grid-template-columns:1fr 1fr;gap:90px">
+    <div class="r d2">
+      <div><span class="chip">코로나</span><span class="chip">백신</span><span class="chip">접종</span></div>
+      <div style="display:flex;align-items:center;gap:20px;margin-top:20px"><span class="arw">→</span><span class="math" style="font-size:44px;color:var(--mute)">[ 0 0 0 0 0 … 0 ]</span></div>
+      <p class="cap" style="margin-top:28px">2016~2019년 기사로 학습한 어휘에는 없다. 세 단어가 모두 버려져 <b>0 벡터</b>. 색인을 다시 만들기 전까지 검색도 분류도 못 한다.</p>
+    </div>
+    <div class="r d3">
+      <div class="small" style="font-weight:700">희소성 · 짧은 문서</div>
+      <div style="display:flex;gap:6px;margin:22px 0 10px">
+        <i style="flex:1;height:52px;background:#ecece7"></i><i style="flex:1;height:52px;background:#ecece7"></i><i style="flex:1;height:52px;background:var(--ink)"></i><i style="flex:1;height:52px;background:#ecece7"></i><i style="flex:1;height:52px;background:#ecece7"></i><i style="flex:1;height:52px;background:#ecece7"></i><i style="flex:1;height:52px;background:#ecece7"></i><i style="flex:1;height:52px;background:var(--ink)"></i><i style="flex:1;height:52px;background:#ecece7"></i><i style="flex:1;height:52px;background:#ecece7"></i>
+      </div>
+      <div style="display:flex;gap:6px">
+        <i style="flex:1;height:52px;background:#ecece7"></i><i style="flex:1;height:52px;background:var(--ink)"></i><i style="flex:1;height:52px;background:#ecece7"></i><i style="flex:1;height:52px;background:#ecece7"></i><i style="flex:1;height:52px;background:#ecece7"></i><i style="flex:1;height:52px;background:var(--ink)"></i><i style="flex:1;height:52px;background:#ecece7"></i><i style="flex:1;height:52px;background:#ecece7"></i><i style="flex:1;height:52px;background:#ecece7"></i><i style="flex:1;height:52px;background:#ecece7"></i>
+      </div>
+      <p class="cap" style="margin-top:28px">제목처럼 짧은 문서는 0이 아닌 칸이 몇 개뿐이라 대부분의 쌍이 <b>겹치는 단어가 하나도 없다.</b> 단어 하나가 겹치느냐에 결과가 좌우된다.</p>
+    </div>
+  </div>
+  <aside class="notes"><p>TF-IDF는 학습한 어휘 밖의 단어를 버립니다. 이 데이터는 2016~2019년 기사 제목이라 "코로나", "백신", "접종"이 아예 없거나 min_df보다 드뭅니다. 그래서 "코로나 확진자" 검색이 엉뚱한 결과를 냈습니다.</p><p>희소성도 같은 뿌리입니다. 영어는 토큰이 5~9개인 문서의 정확도가 0.754, 100개 이상은 0.976이었습니다. 정보량 자체가 적으면 단어 하나에 결과가 흔들립니다.</p></aside>
+</section>
+
+<!-- =========================================================
+     NEW · 검색 데모 · 처음 보는 단어
+     ========================================================= -->
+<section class="slide">
+  <div class="top r"><span><b>A4-1</b>07 BoW의 한계 · 검색 데모</span><span class="pg"></span></div>
+  <div class="rule"></div>
+  
+  <div class="hd"><div class="kick r">검색 데모 · 처음 보는 단어</div><h2 class="r d1">“코로나 백신” — <em>일치하는 문서 없음</em></h2></div>
+  <div class="bd" style="top:400px;display:grid;grid-template-columns:1.3fr 1fr;gap:80px">
+    <div class="term r d2" style="align-self:start"><div><span class="p">$</span> python main.py --lang ko --query <span class="hl2">"코로나 백신"</span></div>
+      <div style="margin-top:14px">Query: "코로나 백신"</div>
+      <div>(일치하는 문서 없음: 검색어의 단어가 모두</div><div>&nbsp;불용어이거나 어휘 사전에 없습니다)</div>
+      <div style="margin-top:22px"><span class="p">$</span> python main.py --lang ko --query <span class="hl2">"손흥민 골"</span></div>
+      <div>1. [0.589] 500골 메시 역시 해결사…</div><div>2. [0.581] 손흥민 이제 차붐의 유럽 리그 98골 …</div></div>
+    <div class="r d3"><div class="chain" style="flex-direction:column">
+        <div class="bx" style="margin:0 0 -3px 0;padding:18px 24px"><div class="t" style="font-size:30px">코로나 · 백신</div><div class="s">2016~2019년 어휘에 없음</div></div>
+        <div class="bx" style="margin:0 0 -3px 0;padding:18px 24px"><div class="t" style="font-size:30px">0 벡터</div><div class="s">0 ÷ 0 = nan이 될 뻔</div></div>
+        <div class="bx hot" style="margin:0;padding:18px 24px"><div class="t" style="font-size:30px">“결과 없음” 안내</div><div class="s">에러 대신 정직한 응답</div></div></div></div>
+  </div>
+  <aside class="notes"><p>실제 출력입니다. 데이터가 2016~2019년 기사 제목이라 코로나·백신이 어휘에 없어서 쿼리가 0 벡터가 됩니다. 공식대로 나누면 모든 점수가 nan이 되는데, 노름 0을 처리해서 "일치하는 문서 없음"을 돌려주도록 만들었습니다.</p><p>대조로 "손흥민 골"은 어휘에 있는 단어라 0.589의 높은 점수로 찾습니다. 새로 생긴 단어는 색인을 다시 만들기 전까지 보이지 않는다는 것이 BoW(그리고 고정 어휘 방식)의 한계입니다.</p></aside>
+</section>
+
+<!-- =========================================================
+     35 · 개선 방향
+     ========================================================= -->
+<section class="slide">
+  <div class="top r"><span><b>A4-1</b>07 BoW의 한계 · 개선 방향</span><span class="pg"></span></div>
+  <div class="rule"></div>
+  <div class="hd"><div class="kick r">다음 단계</div><h2 class="r d1">한계마다 <em>다른 도구</em>가 필요하다</h2></div>
+  <div class="bd" style="top:390px">
+    <table class="tbl r d2" style="font-size:32px">
+      <tr><th style="width:24%">문제</th><th style="width:32%">개선 방법</th><th>무엇이 남나</th></tr>
+      <tr><td>어순 · 부정</td><td>n-gram (<span class="lat">not good</span>을 한 특성으로)</td><td style="font-weight:400;color:var(--ink-2)">짧은 범위만 잡고, 어휘가 폭발한다</td></tr>
+      <tr><td>동의어</td><td>단어 임베딩 (<span class="lat">Word2Vec</span>, <span class="lat">FastText</span>)</td><td style="font-weight:400;color:var(--ink-2)">단어마다 벡터가 하나라 다의어는 여전히 문제</td></tr>
+      <tr><td>다의어 · 문맥</td><td><span class="red">문맥 임베딩 (<span class="lat">BERT</span>)</span></td><td style="font-weight:400;color:var(--ink-2)">같은 “배”도 문장마다 다른 벡터. 계산 비용이 크다</td></tr>
+      <tr><td>처음 보는 단어</td><td>서브워드 토큰화 (<span class="lat">BPE</span>, <span class="lat">WordPiece</span>)</td><td style="font-weight:400;color:var(--ink-2)">새 단어도 조각으로 표현한다</td></tr>
+    </table>
+  </div>
+  <aside class="notes"><p>n-gram은 연속한 단어를 하나의 특성으로 써서 어순과 부정의 일부를 잡지만, 지운 단어는 되살리지 못하고 어휘가 크게 늘어 희소성이 심해집니다.</p><p>후속 학습 순서는 단어 임베딩 → BM25(TF 포화와 문서 길이 보정) → 문맥 임베딩과 벡터 검색입니다. 오분류 원인과의 연결: 주제 겹침은 문맥 부족, space/배 끌려감은 동음이의어, 짧은 문서는 희소성, 5G → g 같은 조각은 토큰화 한계입니다.</p></aside>
+</section>
+
+<!-- =========================================================
+     36 · CLOSING
+     ========================================================= -->
+<section class="slide s-stmt">
+  <div class="top r"><span><b>A4-1</b>정리</span><span class="pg"></span></div>
+  <div class="rule"></div>
+  <div class="mark r d3"></div>
+  <p class="q r d1" style="font-size:96px">단어 빈도만으로<br>주제는 <em>꽤 잘</em> 가른다.<br>의미는 <em>보지 못한다.</em></p>
+  <div class="a r d2" style="display:flex;gap:56px;font-size:28px">
+    <span><b class="red lat">①</b> 토큰 단위</span><span><b class="red lat">②</b> 자주 × 드물게</span><span><b class="red lat">③</b> 내적 ÷ 길이</span><span><b class="red lat">④</b> 버린 것이 한계</span><span><b class="red lat">⑤</b> 남길 것을 정한다</span>
+  </div>
+  <aside class="notes"><p><b>1분 요약:</b> 영어 4,646건과 한국어 7,000건으로 단어 빈도만으로 문서를 벡터로 바꿔 검색하고 분류했습니다. 남길 문자 범위로 정제하고, 한국어는 Okt로 조사·어미를 뗐으며(공백 토큰화 시 OOV 10.5% → 34.8%), 불용어는 문서 빈도와 카테고리 균등도로 골랐습니다.</p><p>TF-IDF는 NumPy로 직접 구현해 sklearn과 12개 조합 모두 1e-15 수준으로 일치했고, 정규화된 벡터의 행렬곱으로 코사인 검색을 했습니다. 분류는 영어 0.900, 한국어 0.770. 하지만 동의어, 어순, 부정, 문맥은 반영하지 못하고, 다음 단계는 n-gram, 임베딩, BERT입니다.</p></aside>
+</section>
+
+</main>
+</div>
+
+<!-- =========================================================
+     OUTSIDE-STAGE CHROME: 진행 막대, 발표자 메모, 편집 버튼
+     ========================================================= -->
+<div id="progress"></div>
+<div id="hint">← → 이동 · N 메모 · E 편집</div>
+<div id="notesPanel" aria-live="polite"><h4 id="notesHead">SPEAKER NOTES</h4><div id="notesBody"></div></div>
+<div class="edit-hotzone"></div>
+<button class="edit-toggle" id="editToggle" title="편집 모드 (E)">✏️ 편집</button>
+
+<script>
+/* ===========================================
+   SLIDE PRESENTATION CONTROLLER
+   - 1920×1080 스테이지를 창 크기에 맞춰 통째로 축소/확대
+   - 키보드(←→, Space, PageUp/Down, Home/End), 휠, 스와이프
+   - URL 해시(#5)로 특정 슬라이드 열기
+   =========================================== */
+class SlidePresentation{
+  constructor(){
+    this.slides=[...document.querySelectorAll('.slide')];
+    this.stage=document.getElementById('deckStage');
+    this.cur=0;this.lock=false;
+    this.numberPages();this.buildSparse();this.buildDots();
+    this.scale();addEventListener('resize',()=>this.scale());
+    this.keys();this.wheel();this.touch();
+    const h=parseInt(location.hash.slice(1),10);
+    this.show(Number.isFinite(h)?h-1:0);
+  }
+  scale(){
+    const f=Math.min(innerWidth/1920,innerHeight/1080);
+    this.stage.style.transform=`translate(${(innerWidth-1920*f)/2}px,${(innerHeight-1080*f)/2}px) scale(${f})`;
+  }
+  numberPages(){
+    const n=this.slides.length,p=i=>String(i).padStart(2,'0');
+    this.slides.forEach((s,i)=>s.querySelectorAll('.pg').forEach(e=>e.textContent=`${p(i+1)} / ${p(n)}`));
+  }
+  show(i){
+    this.cur=Math.max(0,Math.min(i,this.slides.length-1));
+    this.slides.forEach((s,k)=>{s.classList.toggle('active',k===this.cur);s.classList.toggle('visible',k===this.cur);});
+    document.getElementById('progress').style.width=`${(this.cur+1)/this.slides.length*100}%`;
+    history.replaceState(null,'',`#${this.cur+1}`);
+    notes.render(this.slides[this.cur],this.cur+1);
+  }
+  next(){this.show(this.cur+1)} prev(){this.show(this.cur-1)}
+  keys(){
+    addEventListener('keydown',e=>{
+      if(e.target.isContentEditable)return;
+      if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();this.next();}
+      else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();this.prev();}
+      else if(e.key==='Home')this.show(0);
+      else if(e.key==='End')this.show(this.slides.length-1);
+    });
+  }
+  wheel(){
+    addEventListener('wheel',e=>{
+      if(this.lock||Math.abs(e.deltaY)<30||e.target.closest('#notesPanel'))return;
+      this.lock=true;e.deltaY>0?this.next():this.prev();setTimeout(()=>this.lock=false,700);
+    },{passive:true});
+  }
+  touch(){
+    let x0=null;
+    addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
+    addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)dx<0?this.next():this.prev();x0=null;},{passive:true});
+  }
+  /* 문서-단어 행렬 슬라이드: 대부분 0인 격자를 만든다 (개념도, 결정적 의사난수) */
+  buildSparse(){
+    const box=document.getElementById('sparse');if(!box)return;
+    const words=['astronaut','baseball','game','launch','nasa','orbit','pitcher','rocket','space','team'];
+    let s=11;const rnd=()=>{s=(s*9301+49297)%233280;return s/233280;};
+    let h='<div style="display:grid;grid-template-columns:90px repeat(10,1fr);gap:4px;text-align:center">';
+    h+='<div></div>'+words.map(w=>`<div style="font-size:19px;color:#8d8d88;writing-mode:vertical-rl;transform:rotate(180deg);height:110px;justify-self:center">${w}</div>`).join('');
+    for(let r=0;r<7;r++){
+      h+=`<div style="text-align:left;font-weight:700;line-height:44px">doc ${r}</div>`;
+      for(let c=0;c<10;c++){const on=rnd()<.16;h+=on?`<div style="background:#0b0b0b;color:#fff;line-height:44px;font-weight:700">${1+Math.floor(rnd()*3)}</div>`:`<div style="color:#c9c9c3;line-height:44px;border:1px solid #ecece7">0</div>`;}
+    }
+    box.innerHTML=h+'</div><p style="font-family:var(--ko);font-size:22px;color:#8d8d88;margin-top:14px">실제는 열이 수만 개 — 칸 = 그 문서에서 단어가 나온 횟수</p>';
+  }
+  /* 정확도 함정 슬라이드: 메일 100통 점 그리드 */
+  buildDots(){
+    const box=document.getElementById('dots');if(!box)return;
+    const spam=new Set([17,42,58,73,96]);
+    box.innerHTML=Array.from({length:100},(_,i)=>`<i style="aspect-ratio:1;border-radius:50%;background:${spam.has(i)?'#ff3300':'#0b0b0b'}"></i>`).join('');
+  }
+}
+
+/* ===========================================
+   SPEAKER NOTES — N 키로 열고 닫기
+   각 슬라이드의 <aside class="notes"> 내용을 패널에 표시
+   =========================================== */
+const notes={
+  panel:document.getElementById('notesPanel'),body:document.getElementById('notesBody'),head:document.getElementById('notesHead'),
+  render(slide,n){const a=slide.querySelector('.notes');this.body.innerHTML=a?a.innerHTML:'<p>(메모 없음)</p>';this.head.textContent=`SPEAKER NOTES · ${String(n).padStart(2,'0')}`;},
+  toggle(){this.panel.classList.toggle('open');}
+};
+addEventListener('keydown',e=>{if((e.key==='n'||e.key==='N')&&!e.target.isContentEditable&&!e.metaKey&&!e.ctrlKey)notes.toggle();});
+
+/* ===========================================
+   INLINE EDITING — E 키 또는 왼쪽 위 모서리
+   편집 내용은 localStorage에 자동 저장, Ctrl/Cmd+S로 HTML 파일 저장
+   =========================================== */
+const editor={
+  isActive:false,key:'a41-core-deck-v2',
+  targets(){return [...document.querySelectorAll('.slide :is(h1,h2,p,li,td,th,h3,.kick,.lab,.ana,.py)')];},
+  toggleEditMode(){
+    this.isActive=!this.isActive;document.body.classList.toggle('editing',this.isActive);
+    document.getElementById('editToggle').classList.toggle('active',this.isActive);
+    this.targets().forEach(el=>{if(this.isActive)el.setAttribute('contenteditable','true');else el.removeAttribute('contenteditable');});
+    if(!this.isActive)this.save();
+  },
+  save(){const m={};this.targets().forEach((el,i)=>m[i]=el.innerHTML);try{localStorage.setItem(this.key,JSON.stringify(m));}catch(e){}},
+  restore(){try{const m=JSON.parse(localStorage.getItem(this.key)||'null');if(!m)return;this.targets().forEach((el,i)=>{if(m[i]!=null)el.innerHTML=m[i];});}catch(e){}},
+  download(){
+    const was=this.isActive;if(was)this.toggleEditMode();
+    const html='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));
+    a.download=decodeURIComponent(location.pathname.split('/').pop()||'slides.html');a.click();
+    if(was)this.toggleEditMode();
+  }
+};
+editor.restore();
+document.addEventListener('input',e=>{if(editor.isActive)editor.save();});
+document.addEventListener('keydown',e=>{
+  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='s'){e.preventDefault();editor.download();return;}
+  if((e.key==='e'||e.key==='E')&&!e.target.isContentEditable&&!e.metaKey&&!e.ctrlKey)editor.toggleEditMode();
+});
+(()=>{
+  const hz=document.querySelector('.edit-hotzone'),bt=document.getElementById('editToggle');let t=null;
+  const hide=()=>{t=setTimeout(()=>{if(!editor.isActive)bt.classList.remove('show');},400);};
+  hz.addEventListener('mouseenter',()=>{clearTimeout(t);bt.classList.add('show');});
+  hz.addEventListener('mouseleave',hide);
+  bt.addEventListener('mouseenter',()=>clearTimeout(t));
+  bt.addEventListener('mouseleave',hide);
+  hz.addEventListener('click',()=>editor.toggleEditMode());
+  bt.addEventListener('click',()=>editor.toggleEditMode());
+})();
+
+const deck=new SlidePresentation();
+</script>
+</body>
+</html>

@@ -11,6 +11,9 @@ __pycache__/
 # OS files
 .DS_Store
 
+# Java / JVM crash logs (KoNLPy)
+hs_err_pid*.log
+
 # Large datasets (re-download with the project README script)
 projects/a1-1-customer-analysis/data/raw/
 projects/a1-1-customer-analysis/data/images/
