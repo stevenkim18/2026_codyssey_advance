@@ -13,7 +13,16 @@ from src.geometry import (
 )
 from src.pipeline import Params, draw_contours, scan
 from src.postprocess import binarize
-from src.preprocess import canny, gaussian_blur, odd_kernel, resize_max_side
+from src.preprocess import (
+    bgr_to_rgb,
+    canny,
+    crop_roi,
+    gaussian_blur,
+    odd_kernel,
+    resize_max_side,
+    split_bgr,
+    to_gray,
+)
 
 TRUE_QUAD = np.array([[180, 120], [620, 90], [700, 520], [140, 560]], dtype=np.float64)
 
@@ -53,6 +62,26 @@ def test_blur_reduces_noise_and_canny_swaps_reversed_thresholds():
     noisy = rng.integers(0, 256, (100, 100), dtype=np.uint8)
     assert gaussian_blur(noisy, 7).std() < noisy.std()
     assert np.array_equal(canny(noisy, 200, 50), canny(noisy, 50, 200))
+
+
+def test_numpy_channel_indexing_and_roi_slicing():
+    img = np.zeros((20, 30, 3), dtype=np.uint8)
+    img[:, :, 0] = 10  # B
+    img[:, :, 1] = 20  # G
+    img[:, :, 2] = 30  # R
+    b, g, r = split_bgr(img)
+    assert (b.shape, g.shape, r.shape) == ((20, 30), (20, 30), (20, 30))
+    assert (b[0, 0], g[0, 0], r[0, 0]) == (10, 20, 30)
+
+    rgb = bgr_to_rgb(img)
+    assert tuple(rgb[0, 0]) == (30, 20, 10)
+
+    roi = crop_roi(img, 5, 15, 10, 25)
+    assert roi.shape == (10, 15, 3)
+
+    gray = to_gray(img)
+    assert gray.shape == (20, 30)
+    assert np.array_equal(to_gray(gray), gray)
 
 
 # ---------- 꼭짓점 정렬 ----------
