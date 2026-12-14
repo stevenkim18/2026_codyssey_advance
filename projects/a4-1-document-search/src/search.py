@@ -19,11 +19,26 @@ from functools import lru_cache
 import numpy as np
 import pandas as pd
 
-from src.corpus import MIN_DF, load_corpus
+from src.corpus import MIN_DF, load_corpus, output_dir
 from src.preprocess import get_preprocessor
 from src.tfidf import NumpyTfidf
 
 SNIPPET_LEN = 90
+DEFAULT_QUERIES = {
+    "en": [
+        "space shuttle launch",
+        "x window server motif widget",
+        "goalie playoff stanley cup",
+        "apple released a new golf app",
+    ],
+    "ko": [
+        "삼성전자 반도체 실적",
+        "북한 미사일 발사",
+        "딥러닝 이미지 분류",
+        "손흥민 골",
+        "코로나 백신",
+    ],
+}
 
 
 def cosine_similarity(doc_matrix: np.ndarray, query_vec: np.ndarray) -> np.ndarray:
@@ -115,12 +130,16 @@ class SearchEngine:
         raw = self.vec.term_frequency(self.vec.count_matrix([tokens, self.corpus.iloc[i]["tokens"]])) * self.vec.idf_
         rq, rd = raw
         rdot, rqn, rdn = float(rq @ rd), float(np.sqrt(rq @ rq)), float(np.sqrt(rd @ rd))
+        l2_dist_norm = float(np.linalg.norm(q - d))
+        l2_dist_raw = float(np.linalg.norm(rq - rd))
         lines += [
             "",
             "코사인 유사도 = (Query · 문서) / (||Query|| × ||문서||)",
             f"  L2 정규화된 벡터: = {dot:.4f} / ({qn:.4f} × {dn:.4f}) = {dot / (qn * dn) if qn * dn else 0.0:.4f}",
             f"  정규화 전 TF×IDF : = {rdot:.4f} / ({rqn:.4f} × {rdn:.4f}) = {rdot / (rqn * rdn) if rqn * rdn else 0.0:.4f}",
-            "정규화는 벡터 길이(문서 길이)를 1로 맞출 뿐 방향을 바꾸지 않으므로 두 값이 같다.",
+            f"  참고) 유클리드 거리 ||q - d||_2 : 정규화 후 {l2_dist_norm:.4f} vs 정규화 전 {l2_dist_raw:.4f}",
+            "정규화는 벡터 길이(문서 길이)를 1로 맞출 뿐 방향을 바꾸지 않으므로 코사인 값은 같다.",
+            "반면 유클리드 거리는 정규화 전 문서 길이(노름) 차이에 크게 영향을 받는다.",
             "공통 단어가 아닌 차원은 q 또는 d 쪽이 0이라 내적에 기여하지 않는다.",
         ]
         return "\n".join(lines) if known else "검색어에서 어휘 사전에 있는 단어가 없어 유사도가 모두 0입니다."
@@ -144,3 +163,31 @@ def format_results(query: str, results: list[tuple[float, str, str]], labels: di
         tag = f" [{labels[doc_id]}]" if labels else ""
         lines.append(f'{rank}. [{score:.3f}] {doc_id}{tag} "{snippet}"')
     return "\n".join(lines)
+
+
+def save_search_log(
+    lang: str = "en",
+    tokenizer: str = "okt",
+    queries: list[str] | None = None,
+    topk: int = 5,
+) -> str:
+    """대표 쿼리의 Top-k 검색 결과와 코사인 유사도 계산 과정을 outputs/*/search_log.txt로 저장한다."""
+    engine = get_engine(lang, tokenizer)
+    labels = dict(zip(engine.corpus["doc_id"], engine.corpus["label"]))
+    qs = queries or DEFAULT_QUERIES[lang]
+    header = [
+        f"=== 코사인 유사도 문서 검색 로그 ({lang}{'' if lang == 'en' else f'-{tokenizer}'}) ===",
+        f"말뭉치: 문서 {len(engine.corpus):,}건, 어휘 {len(engine.vec.vocabulary_):,}개, 행렬 shape: {engine.matrix.shape}",
+        "구현: src/search.py (cosine_similarity, top_k, SearchEngine.search, SearchEngine.explain)",
+        "",
+    ]
+    blocks = ["\n".join(header)]
+    for idx, q in enumerate(qs):
+        results = engine.search(q, topk=topk)
+        blocks.append(format_results(q, results, labels))
+        if idx == 0 and results:
+            blocks.append(engine.explain(q, rank=1))
+    text = "\n\n".join(blocks) + "\n"
+    path = output_dir(lang, tokenizer) / "search_log.txt"
+    path.write_text(text, encoding="utf-8")
+    return f"→ 저장: {path.relative_to(path.parents[2])}"

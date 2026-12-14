@@ -65,10 +65,12 @@ def main() -> None:
         from src.classify import run as classify_run
         from src.compare_tokenizers import main as compare_main
         from src.error_analysis import main as errors_main
+        from src.search import save_search_log
         from src.verify import run as verify_run
 
         for lang, tok in (("en", "okt"), ("ko", "okt"), ("ko", "whitespace")):
             print(verify_run(lang, tok), "\n")
+            print(save_search_log(lang, tok), "\n")
             classify_run(lang, tok)
             print()
         bow_main()

@@ -1,0 +1,63 @@
+=== 코사인 유사도 문서 검색 로그 (en) ===
+말뭉치: 문서 4,646건, 어휘 13,387개, 행렬 shape: (4646, 13387)
+구현: src/search.py (cosine_similarity, top_k, SearchEngine.search, SearchEngine.explain)
+
+
+=== 검색 결과 ===
+Query: "space shuttle launch"
+
+Top 5 결과:
+1. [0.423] en-03186 [sci.space] "Well, you better not get the shuttle as your launch vehicle. and most ELV's have too far o…"
+2. [0.418] en-01889 [sci.space] "COMMERCIAL SPACE NEWS/SPACE TECHNOLOGY INVESTOR NUMBER 22 This is number twenty-two in an …"
+3. [0.406] en-04447 [sci.space] "…st exercise is analogous to a shuttle landing/launch in terms of stresses/misalignments/et…"
+4. [0.406] en-01329 [sci.space] "…d on the technical aspects of space, but I couldn't find the answer on the FAQs ! I'm curr…"
+5. [0.399] en-00039 [sci.space] "…essay, I am writing about the space shuttle and a need for a better propulsion system. Thr…"
+
+=== 코사인 유사도 계산 예시 ===
+Query: "space shuttle launch"
+전처리 후 토큰: ['space', 'shuttle', 'launch']
+대상 문서: 1위 en-03186 [sci.space]
+벡터 차원: 13,387 (검색어에서 0이 아닌 차원 3개, 문서에서 21개)
+
+단어                 IDF     q 가중치     d 가중치       q×d
+launch           4.656    0.6284    0.3380    0.2124
+shuttle          4.640    0.6262    0.3368    0.2109
+space            3.421    0.4616    0.0000    0.0000
+
+코사인 유사도 = (Query · 문서) / (||Query|| × ||문서||)
+  L2 정규화된 벡터: = 0.4233 / (1.0000 × 1.0000) = 0.4233
+  정규화 전 TF×IDF : = 86.4241 / (7.4103 × 27.5497) = 0.4233
+  참고) 유클리드 거리 ||q - d||_2 : 정규화 후 1.0739 vs 정규화 전 25.3189
+정규화는 벡터 길이(문서 길이)를 1로 맞출 뿐 방향을 바꾸지 않으므로 코사인 값은 같다.
+반면 유클리드 거리는 정규화 전 문서 길이(노름) 차이에 크게 영향을 받는다.
+공통 단어가 아닌 차원은 q 또는 d 쪽이 0이라 내적에 기여하지 않는다.
+
+=== 검색 결과 ===
+Query: "x window server motif widget"
+
+Top 5 결과:
+1. [0.429] en-00179 [comp.windows.x] "It works for me. I've run Motif 1.1.3,1.1.4,1.1.5,1.2,1.2.1, and 1.2.2 on an X11R5 server …"
+2. [0.393] en-04211 [comp.windows.x] "I am working on an X-Window based application that needs to override some of the window ma…"
+3. [0.390] en-02392 [comp.windows.x] "…o. I need to make a composite widget that does nothing at all but is merely a placeholder …"
+4. [0.378] en-01157 [comp.windows.x] "…- Subject: 119) I'm writing a widget and can't use a float as a resource value. Float reso…"
+5. [0.377] en-02815 [comp.windows.x] "… to write an application in X/Motif that will require the embedding of a pseudo tty. So, b…"
+
+=== 검색 결과 ===
+Query: "goalie playoff stanley cup"
+
+Top 5 결과:
+1. [0.402] en-03529 [rec.sport.hockey] "…urgh players not playing, the Stanley cup would be devaluated. -- ________________________…"
+2. [0.284] en-01681 [rec.sport.hockey] "…nipeg Jets have never won the Stanley Cup (or even come that close). These Stanley Cup cha…"
+3. [0.266] en-02587 [rec.sport.hockey] "…n octopus on the ice during a Stanley Cup game. They say it dates back to '52 at the Olymp…"
+4. [0.260] en-00238 [rec.sport.hockey] "…l, if SHIT means going to the Stanley Cup finals a couple years ago, I'd rather be shit th…"
+5. [0.230] en-04296 [rec.sport.hockey] "…m that was contending for the Stanley Cup but looked unlikely to win it. Now they are a pr…"
+
+=== 검색 결과 ===
+Query: "apple released a new golf app"
+
+Top 5 결과:
+1. [0.317] en-03474 [comp.graphics] "Apple just released the Quicktime volume of the new Inside Macintosh series. Any bookstore…"
+2. [0.258] en-01825 [comp.graphics] "Have you considered the Apple Laserwriter IIg. We use it for all our B&W image printing."
+3. [0.242] en-00325 [comp.windows.x] "…. The ICCCM specifies how the app should set its title, so the wm is obliged to do it. If …"
+4. [0.210] en-00623 [comp.windows.x] "… knocked up the following Wcl application that does what you want using a Command widget. …"
+5. [0.195] en-00586 [rec.sport.hockey] "…awhile. He must be out on the golf course waiting for the Leafs to join him any day now. :…"
