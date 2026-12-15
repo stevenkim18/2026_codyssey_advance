@@ -234,8 +234,9 @@ class EnglishDocumentOptions:
 
     - tail_fraction / tail_weight: 문서 끝부분(결론부) 감성어 점수 가중치.
       영화 리뷰는 앞부분이 줄거리 요약이고 평가는 끝에 오는 경우가 많다.
-    - density_threshold: 판정 기준점(100토큰당 점수). 영어 감성사전은 긍정어가 더 많아(Pollyanna 효과)
-      줄거리 서술만으로도 점수가 양수가 되므로, 0 대신 이 값보다 클 때만 긍정으로 판정한다.
+    - density_threshold: 판정 기준점(100토큰당 점수). VADER 표제어는 부정어가 더 많지만, 실제 글에서는
+      긍정어가 더 자주 쓰여(Pollyanna 효과, movie_reviews 본문 출현 1.45배) 줄거리 서술이나 혹평 리뷰도
+      점수가 양수로 쏠리므로, 0 대신 이 값보다 클 때만 긍정으로 판정한다.
     값은 평가 샘플과 겹치지 않는 movie_reviews 1,500건에서 격자 탐색으로 정했다.
     """
 
