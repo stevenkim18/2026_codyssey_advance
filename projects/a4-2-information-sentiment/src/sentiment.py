@@ -179,6 +179,11 @@ class SentimentResult:
     use_double_negation: bool
 
 
+def _is_clause_break(token: str, breaks: set[str]) -> bool:
+    """절 경계 토큰 또는 연속 구두점('..', '...', '!!', '??') 여부를 판별한다."""
+    return token in breaks or (bool(token) and all(ch in ".!?,;" for ch in token))
+
+
 def detect_language(text: str) -> str:
     """텍스트에 한글이 포함되어 있으면 'ko', 아니면 'en'을 반환한다."""
     return "ko" if _HANGUL_RE.search(text) else "en"
@@ -219,7 +224,7 @@ class RuleBasedSentimentAnalyzer:
                 # 조사(Josa)는 감성 판단 노이즈가 크므로 제외하되, 쉼표/구두점은 절 경계로 보존
                 if tag == "Josa":
                     continue
-                if tag == "Punctuation" and word not in KO_CLAUSE_BREAKS:
+                if tag == "Punctuation" and not _is_clause_break(word, KO_CLAUSE_BREAKS):
                     continue
                 tokens.append(word)
             return tokens
@@ -291,13 +296,13 @@ class RuleBasedSentimentAnalyzer:
         skip_indices: set[int] = set()
 
         for i, tok in enumerate(tokens):
-            if i in skip_indices or tok in KO_CLAUSE_BREAKS:
+            if i in skip_indices or _is_clause_break(tok, KO_CLAUSE_BREAKS):
                 continue
 
             # 복합 도메인어(예: '인생' + '영화' -> '인생영화', '시간' + '낭비' -> '시간낭비') 우선 매칭
             matched_word: str | None = None
             end_idx = i
-            if i + 1 < n and tokens[i + 1] not in KO_CLAUSE_BREAKS:
+            if i + 1 < n and not _is_clause_break(tokens[i + 1], KO_CLAUSE_BREAKS):
                 bigram = tok + tokens[i + 1]
                 if bigram in self.lexicon and self.lexicon[bigram] != 0.0:
                     matched_word = bigram
@@ -322,7 +327,7 @@ class RuleBasedSentimentAnalyzer:
             # 1) 선행 윈도우 탐색 (최대 2토큰 앞, 절 경계에서 중단)
             for j in range(i - 1, max(-1, i - 3), -1):
                 prev_tok = tokens[j]
-                if prev_tok in KO_CLAUSE_BREAKS:
+                if _is_clause_break(prev_tok, KO_CLAUSE_BREAKS):
                     break
                 if use_negation and prev_tok in KO_PRE_NEGATORS:
                     negators.append(prev_tok)
@@ -333,7 +338,7 @@ class RuleBasedSentimentAnalyzer:
             if use_negation:
                 for j in range(end_idx + 1, min(n, end_idx + 3)):
                     next_tok = tokens[j]
-                    if next_tok in KO_CLAUSE_BREAKS:
+                    if _is_clause_break(next_tok, KO_CLAUSE_BREAKS):
                         break
                     if next_tok in KO_POST_NEGATORS:
                         negators.append(next_tok)

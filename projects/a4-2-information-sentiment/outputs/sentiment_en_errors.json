@@ -1,0 +1,2005 @@
+[
+  {
+    "id": "neg/cv976_10724.txt",
+    "text": "nostalgia for the 70s continues , as we see a revival of one of the decade's greatest achievements : the marijuana comedy . \nhowever half baked doesn't quite run with all its brain cells , and will make you appreciate the questionable talen...",
+    "gold": 0,
+    "pred": 1,
+    "pred_label": "positive",
+    "score": 24.89,
+    "matched_words": [
+      {
+        "word": "greatest",
+        "base": 3.2,
+        "final": 3.2,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "comedy",
+        "base": 1.5,
+        "final": 1.5,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "appreciate",
+        "base": 1.7,
+        "final": 1.7,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "questionable",
+        "base": -1.2,
+        "final": -1.2,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "talents",
+        "base": 2.0,
+        "final": 2.0,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "trouble",
+        "base": -1.7,
+        "final": -1.7,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "accused",
+        "base": -1.2,
+        "final": -1.2,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "killing",
+        "base": -3.4,
+        "final": -3.4,
+        "negators": [],
+        "intensifiers": []
+      }
+    ]
+  },
+  {
+    "id": "neg/cv611_2253.txt",
+    "text": "it's a rare treat when a quality horror film is released in the theater . \nand unfortunately with man's best friend , we'll be waiting a while longer . \nthe film stars ally sheedy and lance henrikson in a tale of bio-genetics gone wrong . \n...",
+    "gold": 0,
+    "pred": 1,
+    "pred_label": "positive",
+    "score": 5.66,
+    "matched_words": [
+      {
+        "word": "treat",
+        "base": 1.7,
+        "final": 1.7,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "horror",
+        "base": -2.7,
+        "final": -2.7,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "unfortunately",
+        "base": -1.4,
+        "final": -1.4,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "best",
+        "base": 3.2,
+        "final": 3.2,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "friend",
+        "base": 2.2,
+        "final": 2.2,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "wrong",
+        "base": -2.1,
+        "final": -2.1,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "plays",
+        "base": 1.0,
+        "final": 1.0,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "good",
+        "base": 1.9,
+        "final": 1.9,
+        "negators": [],
+        "intensifiers": []
+      }
+    ]
+  },
+  {
+    "id": "neg/cv699_7773.txt",
+    "text": "okay , i just don't know why , but i seem to be getting this diversion to disney-made real-life actors movies . . . as \nwell as real-life acting tim allen movies . \ni couldn't even make it through \" the santa clause , \" so why did i even se...",
+    "gold": 0,
+    "pred": 1,
+    "pred_label": "positive",
+    "score": 11.9,
+    "matched_words": [
+      {
+        "word": "okay",
+        "base": 0.9,
+        "final": 0.9,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "well",
+        "base": 1.1,
+        "final": 1.1,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "like",
+        "base": 1.5,
+        "final": 1.5,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "good",
+        "base": 1.9,
+        "final": 1.9,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "aversion",
+        "base": -1.9,
+        "final": -1.9,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "bad",
+        "base": -2.5,
+        "final": -2.5,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "well",
+        "base": 1.1,
+        "final": 1.1,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "excuse",
+        "base": 0.3,
+        "final": 0.3,
+        "negators": [],
+        "intensifiers": []
+      }
+    ]
+  },
+  {
+    "id": "neg/cv577_28220.txt",
+    "text": "around the end of 1998 , a japanese cartoon came to the usa television , and really wasn't that big . \nin fact not many people even knew what pokemon was , but in 1999 it hit big with kids and adults alike , and became one of the biggest fr...",
+    "gold": 0,
+    "pred": 1,
+    "pred_label": "positive",
+    "score": 9.34,
+    "matched_words": [
+      {
+        "word": "adventure",
+        "base": 1.3,
+        "final": 1.3,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "bad",
+        "base": -2.5,
+        "final": 1.75,
+        "negators": [
+          "wasn't"
+        ],
+        "intensifiers": []
+      },
+      {
+        "word": "grossed",
+        "base": -0.4,
+        "final": -0.4,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "great",
+        "base": 3.1,
+        "final": 3.1,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "craze",
+        "base": -0.6,
+        "final": -0.6,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "inferior",
+        "base": -1.7,
+        "final": -1.7,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "original",
+        "base": 1.3,
+        "final": 1.3,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "bad",
+        "base": -2.5,
+        "final": -2.5,
+        "negators": [],
+        "intensifiers": []
+      }
+    ]
+  },
+  {
+    "id": "neg/cv177_10904.txt",
+    "text": "deserves recognition for : achieving the near-impossible task of making a grander monument to self-love than steven seagal's on deadly ground . \ncapsule review : a question : after the floating baby ruth that was waterworld , what in the @$...",
+    "gold": 0,
+    "pred": 1,
+    "pred_label": "positive",
+    "score": 7.9,
+    "matched_words": [
+      {
+        "word": "grander",
+        "base": 1.7,
+        "final": 1.7,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "plays",
+        "base": 1.0,
+        "final": 1.0,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "dead",
+        "base": -3.3,
+        "final": -3.3,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "idealized",
+        "base": 1.8,
+        "final": 1.8,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "brave",
+        "base": 2.4,
+        "final": 2.4,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "nice",
+        "base": 1.8,
+        "final": 1.8,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "fascinating",
+        "base": 2.5,
+        "final": 2.5,
+        "negators": [],
+        "intensifiers": []
+      }
+    ]
+  },
+  {
+    "id": "neg/cv784_16077.txt",
+    "text": "\" varsity blues \" is the best film of 1999 thus far . \nunfortunately , it is also the first film i have seen from 1999 . \nit is another one of those small-town sports movies that involves a flawed , but good-heartedfrom 1999 . \nit is anothe...",
+    "gold": 0,
+    "pred": 1,
+    "pred_label": "positive",
+    "score": 30.55,
+    "matched_words": [
+      {
+        "word": "best",
+        "base": 3.2,
+        "final": 3.2,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "unfortunately",
+        "base": -1.4,
+        "final": -1.4,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "great",
+        "base": 3.1,
+        "final": 3.1,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "triumph",
+        "base": 2.1,
+        "final": 2.1,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "win",
+        "base": 2.8,
+        "final": 2.8,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "hero",
+        "base": 2.6,
+        "final": 2.6,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "plays",
+        "base": 1.0,
+        "final": 1.0,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "hoping",
+        "base": 1.8,
+        "final": 2.7,
+        "negators": [],
+        "intensifiers": [
+          "really"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "neg/cv523_18285.txt",
+    "text": "1989's \" major league \" was a delightful surprise . \ni didn't expect much of it when i decided to watch it on cable , but it proved to be fresh and funny . \nhowever , when the appeal of a movie is its freshness , the sequels are virtually g...",
+    "gold": 0,
+    "pred": 1,
+    "pred_label": "positive",
+    "score": 8.29,
+    "matched_words": [
+      {
+        "word": "delightful",
+        "base": 2.8,
+        "final": 2.8,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "surprise",
+        "base": 1.1,
+        "final": 1.1,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "fresh",
+        "base": 1.3,
+        "final": 1.3,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "funny",
+        "base": 1.9,
+        "final": 1.9,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "certainly",
+        "base": 1.4,
+        "final": 1.4,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "true",
+        "base": 1.8,
+        "final": 1.8,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "contradiction",
+        "base": -1.0,
+        "final": -1.0,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "contradiction",
+        "base": -1.0,
+        "final": -1.0,
+        "negators": [],
+        "intensifiers": []
+      }
+    ]
+  },
+  {
+    "id": "neg/cv767_15673.txt",
+    "text": "everything about this ninth trek movie seems on the cheap , from the roger corman-grade special effects to its highly derivative and ugly ad campaign ( the poster is nearly identical to that of star trek vi : the undiscovered country ) . \nb...",
+    "gold": 0,
+    "pred": 1,
+    "pred_label": "positive",
+    "score": 2.29,
+    "matched_words": [
+      {
+        "word": "special",
+        "base": 1.7,
+        "final": 1.7,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "ugly",
+        "base": -2.3,
+        "final": -2.3,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "failure",
+        "base": -2.3,
+        "final": -2.3,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "solid",
+        "base": 0.6,
+        "final": 0.6,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "like",
+        "base": 1.5,
+        "final": 1.5,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "well",
+        "base": 1.1,
+        "final": 1.1,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "affected",
+        "base": -0.6,
+        "final": -0.6,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "positive",
+        "base": 2.6,
+        "final": 2.6,
+        "negators": [],
+        "intensifiers": []
+      }
+    ]
+  },
+  {
+    "id": "neg/cv580_15681.txt",
+    "text": "after the recent animated debacles of , \" a rugrats movie , \" and \" a bug's life , \" i am seriously considering raising my highly negative rating on dreamworks' other insect film from october , \" antz . \" \ni hated that movie , and yet , it ...",
+    "gold": 0,
+    "pred": 1,
+    "pred_label": "positive",
+    "score": 7.19,
+    "matched_words": [
+      {
+        "word": "seriously",
+        "base": -0.7,
+        "final": -0.7,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "negative",
+        "base": -2.7,
+        "final": -3.78,
+        "negators": [],
+        "intensifiers": [
+          "highly"
+        ]
+      },
+      {
+        "word": "hated",
+        "base": -3.2,
+        "final": -3.2,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "better",
+        "base": 1.9,
+        "final": 2.66,
+        "negators": [],
+        "intensifiers": [
+          "so"
+        ]
+      },
+      {
+        "word": "hoped",
+        "base": 1.6,
+        "final": 1.6,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "best",
+        "base": 3.2,
+        "final": 3.2,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "wonderful",
+        "base": 2.7,
+        "final": 2.7,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "dominating",
+        "base": -1.2,
+        "final": -1.2,
+        "negators": [],
+        "intensifiers": []
+      }
+    ]
+  },
+  {
+    "id": "pos/cv823_15569.txt",
+    "text": "upon taking a seat at the theater , and surveying the crowd , i soon realized that i was the only person under forty in the premises . \ni'm twenty-two , but have been accused of looking sixteen . \nyet as the film began , any consciousness o...",
+    "gold": 1,
+    "pred": 0,
+    "pred_label": "negative",
+    "score": -2.9,
+    "matched_words": [
+      {
+        "word": "accused",
+        "base": -1.2,
+        "final": -1.2,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "troubled",
+        "base": -2.0,
+        "final": -2.0,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "friends",
+        "base": 2.1,
+        "final": 2.1,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "loss",
+        "base": -1.3,
+        "final": -1.3,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "tense",
+        "base": -1.4,
+        "final": -1.4,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "loving",
+        "base": 2.9,
+        "final": 2.9,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "best",
+        "base": 3.2,
+        "final": 3.2,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "problems",
+        "base": -1.7,
+        "final": -1.7,
+        "negators": [],
+        "intensifiers": []
+      }
+    ]
+  },
+  {
+    "id": "pos/cv229_13611.txt",
+    "text": "today , war became a reality to me after seeing a screening of saving priivate ryan . \nsteve spielberg goes beyond reality with his latest production . \nthe audience is tossed about the theatre witnessing the horror of war . \nplease keep th...",
+    "gold": 1,
+    "pred": 0,
+    "pred_label": "negative",
+    "score": -7.71,
+    "matched_words": [
+      {
+        "word": "war",
+        "base": -2.9,
+        "final": -2.9,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "horror",
+        "base": -2.7,
+        "final": -2.7,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "war",
+        "base": -2.9,
+        "final": -2.9,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "please",
+        "base": 1.3,
+        "final": 1.3,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "stunning",
+        "base": 1.6,
+        "final": 1.6,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "rescue",
+        "base": 2.3,
+        "final": 2.3,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "lost",
+        "base": -1.3,
+        "final": -1.3,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "war",
+        "base": -2.9,
+        "final": -2.9,
+        "negators": [],
+        "intensifiers": []
+      }
+    ]
+  },
+  {
+    "id": "pos/cv336_10143.txt",
+    "text": "scream 2 isn't quite as clever as its predecessor , but it fills the gap with a cutting wit . \ndeath -- even gruesome , bloody death -- can be funny if handled the right way ( some will be offended by this statement , but you need look no f...",
+    "gold": 1,
+    "pred": 0,
+    "pred_label": "negative",
+    "score": -26.28,
+    "matched_words": [
+      {
+        "word": "scream",
+        "base": -1.7,
+        "final": -1.7,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "clever",
+        "base": 2.0,
+        "final": -2.4,
+        "negators": [
+          "isn't"
+        ],
+        "intensifiers": [
+          "quite"
+        ]
+      },
+      {
+        "word": "cutting",
+        "base": -0.5,
+        "final": -0.5,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "death",
+        "base": -2.9,
+        "final": -2.9,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "bloody",
+        "base": -1.9,
+        "final": -1.9,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "death",
+        "base": -2.9,
+        "final": -2.9,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "funny",
+        "base": 1.9,
+        "final": 1.9,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "offended",
+        "base": -1.0,
+        "final": -1.0,
+        "negators": [],
+        "intensifiers": []
+      }
+    ]
+  },
+  {
+    "id": "neg/cv801_26335.txt",
+    "text": "according to hitchcock and various other filmmakers , isolated motels , diners , gas stations and similar establishments in american southwest can be rather dangerous place for weary travellers . \nat the beginning of eye of the storm , 1991...",
+    "gold": 0,
+    "pred": 1,
+    "pred_label": "positive",
+    "score": 7.5,
+    "matched_words": [
+      {
+        "word": "isolated",
+        "base": -1.3,
+        "final": -1.3,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "dangerous",
+        "base": -2.1,
+        "final": -1.68,
+        "negators": [],
+        "intensifiers": [
+          "rather"
+        ]
+      },
+      {
+        "word": "weary",
+        "base": -1.1,
+        "final": -1.1,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "thriller",
+        "base": 0.4,
+        "final": 0.4,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "murdered",
+        "base": -3.4,
+        "final": -3.4,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "played",
+        "base": 1.4,
+        "final": 1.4,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "played",
+        "base": 1.4,
+        "final": 1.4,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "abusive",
+        "base": -3.2,
+        "final": -3.2,
+        "negators": [],
+        "intensifiers": []
+      }
+    ]
+  },
+  {
+    "id": "pos/cv028_26746.txt",
+    "text": "\" the blair witch project \" was perhaps one of a kind , a unique film that played completely on its own merit , managing to scare even the most experienced horror fans out of their senses . \nits success made a sequel inevitable , but this i...",
+    "gold": 1,
+    "pred": 0,
+    "pred_label": "negative",
+    "score": -9.134,
+    "matched_words": [
+      {
+        "word": "witch",
+        "base": -1.5,
+        "final": -1.5,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "kind",
+        "base": 2.4,
+        "final": 2.4,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "played",
+        "base": 1.4,
+        "final": 1.4,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "merit",
+        "base": 1.8,
+        "final": 1.8,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "scare",
+        "base": -2.2,
+        "final": -2.2,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "horror",
+        "base": -2.7,
+        "final": -3.51,
+        "negators": [],
+        "intensifiers": [
+          "most"
+        ]
+      },
+      {
+        "word": "success",
+        "base": 2.7,
+        "final": 2.7,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "suspect",
+        "base": -1.2,
+        "final": -1.2,
+        "negators": [],
+        "intensifiers": []
+      }
+    ]
+  },
+  {
+    "id": "neg/cv288_20212.txt",
+    "text": "the 13th warrior reeks so badly of melodrama and poor acting that it carries a worst scent than a canine's least appetizing residue . \nthe best part of the film would be a close contest between the closing credits and a brief moment in the ...",
+    "gold": 0,
+    "pred": 1,
+    "pred_label": "positive",
+    "score": 1.22,
+    "matched_words": [
+      {
+        "word": "badly",
+        "base": -2.1,
+        "final": -2.94,
+        "negators": [],
+        "intensifiers": [
+          "so"
+        ]
+      },
+      {
+        "word": "poor",
+        "base": -2.1,
+        "final": -2.1,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "worst",
+        "base": -3.1,
+        "final": -3.1,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "best",
+        "base": 3.2,
+        "final": 3.2,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "credits",
+        "base": 1.5,
+        "final": 1.5,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "hope",
+        "base": 1.9,
+        "final": 1.9,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "credits",
+        "base": 1.5,
+        "final": 1.5,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "awful",
+        "base": -2.0,
+        "final": -2.0,
+        "negators": [],
+        "intensifiers": []
+      }
+    ]
+  },
+  {
+    "id": "neg/cv884_15230.txt",
+    "text": "for those interested in the true spirit of moviemaking - or what's left of it in mainstream hollywood - movie which are star vehicles are terrible things . \nas a rule , the ignore general principles of cinema because they are not made to ad...",
+    "gold": 0,
+    "pred": 1,
+    "pred_label": "positive",
+    "score": 3.44,
+    "matched_words": [
+      {
+        "word": "interested",
+        "base": 1.7,
+        "final": 1.7,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "true",
+        "base": 1.8,
+        "final": 1.8,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "spirit",
+        "base": 0.7,
+        "final": 0.7,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "terrible",
+        "base": -2.1,
+        "final": -2.1,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "ignore",
+        "base": -1.5,
+        "final": -1.5,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "hand",
+        "base": 2.2,
+        "final": 2.2,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "matter",
+        "base": 0.1,
+        "final": -0.1,
+        "negators": [
+          "doesn't"
+        ],
+        "intensifiers": []
+      },
+      {
+        "word": "plays",
+        "base": 1.0,
+        "final": 1.0,
+        "negators": [],
+        "intensifiers": []
+      }
+    ]
+  },
+  {
+    "id": "neg/cv432_15873.txt",
+    "text": "robin williams , this time without a beard , returns to drama in this sloppy , sickly sweet fantasy with few redeeming features apart from the incredible effects . \nhe plays chris nielsen , who meets annie ( annabella sciora ) and promptly ...",
+    "gold": 0,
+    "pred": 1,
+    "pred_label": "positive",
+    "score": 2.87,
+    "matched_words": [
+      {
+        "word": "sweet",
+        "base": 2.0,
+        "final": 2.0,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "plays",
+        "base": 1.0,
+        "final": 1.0,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "great",
+        "base": 3.1,
+        "final": 3.1,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "sadly",
+        "base": -1.8,
+        "final": -1.8,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "die",
+        "base": -2.9,
+        "final": -2.9,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "crash",
+        "base": -1.7,
+        "final": -1.7,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "worse",
+        "base": -2.1,
+        "final": 1.47,
+        "negators": [
+          "couldn't"
+        ],
+        "intensifiers": []
+      },
+      {
+        "word": "killed",
+        "base": -3.5,
+        "final": -3.5,
+        "negators": [],
+        "intensifiers": []
+      }
+    ]
+  },
+  {
+    "id": "neg/cv396_19127.txt",
+    "text": "adam sandler isn't known for appearing in deep , thought-provoking films , but he's still a really funny guy . \nmost of his movies are successful not because of the film making behind them , but because they let sandler do what he does best...",
+    "gold": 0,
+    "pred": 1,
+    "pred_label": "positive",
+    "score": 8.63,
+    "matched_words": [
+      {
+        "word": "thought-provoking",
+        "base": 2.2,
+        "final": 2.2,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "funny",
+        "base": 1.9,
+        "final": 2.85,
+        "negators": [],
+        "intensifiers": [
+          "really"
+        ]
+      },
+      {
+        "word": "successful",
+        "base": 2.8,
+        "final": 2.8,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "best",
+        "base": 3.2,
+        "final": 3.2,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "stupid",
+        "base": -2.4,
+        "final": 1.68,
+        "negators": [
+          "without"
+        ],
+        "intensifiers": []
+      },
+      {
+        "word": "drown",
+        "base": -2.7,
+        "final": -2.7,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "important",
+        "base": 0.8,
+        "final": 0.8,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "miserable",
+        "base": -2.2,
+        "final": -2.2,
+        "negators": [],
+        "intensifiers": []
+      }
+    ]
+  },
+  {
+    "id": "neg/cv042_11927.txt",
+    "text": "a pseudo-intellectual film about the pseudo-intellectual world of art magazines , high art is as wasted as its drug-addled protagonists . \nin the only notable part of the movie , ally sheedy and radha mitchell deliver nice performances in t...",
+    "gold": 0,
+    "pred": 1,
+    "pred_label": "positive",
+    "score": 25.9,
+    "matched_words": [
+      {
+        "word": "wasted",
+        "base": -2.2,
+        "final": -2.2,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "nice",
+        "base": 1.8,
+        "final": 1.8,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "care",
+        "base": 2.2,
+        "final": 2.2,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "heroin",
+        "base": -2.2,
+        "final": -2.2,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "love",
+        "base": 3.2,
+        "final": 3.2,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "awarded",
+        "base": 1.7,
+        "final": 1.7,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "grant",
+        "base": 1.5,
+        "final": 1.5,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "promoted",
+        "base": 1.8,
+        "final": 1.8,
+        "negators": [],
+        "intensifiers": []
+      }
+    ]
+  },
+  {
+    "id": "pos/cv731_4136.txt",
+    "text": "( warning to those who have not seen seven : this review contains some spoiler information . ) \nseven is a powerful , fully-realized film on the level of the silence of the lambs . \nit is a disturbing film that accomplishes its biggest of g...",
+    "gold": 1,
+    "pred": 0,
+    "pred_label": "negative",
+    "score": -36.56,
+    "matched_words": [
+      {
+        "word": "warning",
+        "base": -1.4,
+        "final": -1.4,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "powerful",
+        "base": 1.8,
+        "final": 1.8,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "disturbing",
+        "base": -2.3,
+        "final": -2.3,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "accomplishes",
+        "base": 1.7,
+        "final": 1.7,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "credits",
+        "base": 1.5,
+        "final": 1.5,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "denying",
+        "base": -1.4,
+        "final": 0.98,
+        "negators": [
+          "no"
+        ],
+        "intensifiers": []
+      },
+      {
+        "word": "thriller",
+        "base": 0.4,
+        "final": 0.4,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "thrilled",
+        "base": 1.9,
+        "final": 1.9,
+        "negators": [],
+        "intensifiers": []
+      }
+    ]
+  },
+  {
+    "id": "neg/cv886_19210.txt",
+    "text": "i am continually amazed at movies like this . \nthat some producer would waste an abundance of talent and money on a script as abysmal as this one is mind-boggeling , but it seems to happen a lot nowadays . \n \" wild wild west \" is a beautifu...",
+    "gold": 0,
+    "pred": 1,
+    "pred_label": "positive",
+    "score": 33.25,
+    "matched_words": [
+      {
+        "word": "amazed",
+        "base": 2.2,
+        "final": 2.2,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "like",
+        "base": 1.5,
+        "final": 1.5,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "waste",
+        "base": -1.8,
+        "final": -1.8,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "talent",
+        "base": 1.8,
+        "final": 1.8,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "beautifully",
+        "base": 2.7,
+        "final": 2.7,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "well",
+        "base": 1.1,
+        "final": 1.1,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "well",
+        "base": 1.1,
+        "final": 1.1,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "insipid",
+        "base": -2.0,
+        "final": -2.0,
+        "negators": [],
+        "intensifiers": []
+      }
+    ]
+  },
+  {
+    "id": "neg/cv545_12848.txt",
+    "text": "this movie about two dysfunctional families never really gets off the ground , despite some good performances from a basically competent cast . \neddie ( sean penn ) and maureen ( robin wright penn ) are a not-so-happily married couple down ...",
+    "gold": 0,
+    "pred": 1,
+    "pred_label": "positive",
+    "score": 6.25,
+    "matched_words": [
+      {
+        "word": "good",
+        "base": 1.9,
+        "final": 1.9,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "competent",
+        "base": 1.3,
+        "final": 1.3,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "luck",
+        "base": 2.0,
+        "final": 2.0,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "best",
+        "base": 3.2,
+        "final": 3.2,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "friend",
+        "base": 2.2,
+        "final": 2.2,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "share",
+        "base": 1.2,
+        "final": 1.2,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "odd",
+        "base": -1.3,
+        "final": -1.3,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "promises",
+        "base": 1.6,
+        "final": 1.6,
+        "negators": [],
+        "intensifiers": []
+      }
+    ]
+  },
+  {
+    "id": "pos/cv173_4471.txt",
+    "text": "with stars like sigourney weaver ( \" alien \" trilogy ) and academy award winner holly hunter ( the piano , raising arizona , etc . ) together in a single hollywood production , one would immediately identify the film as a potential academy ...",
+    "gold": 1,
+    "pred": 0,
+    "pred_label": "negative",
+    "score": -17.92,
+    "matched_words": [
+      {
+        "word": "like",
+        "base": 1.5,
+        "final": 1.5,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "award",
+        "base": 2.5,
+        "final": 2.5,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "winner",
+        "base": 2.8,
+        "final": 2.8,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "award",
+        "base": 2.5,
+        "final": 2.5,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "sadly",
+        "base": -1.8,
+        "final": -1.8,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "nicely",
+        "base": 1.9,
+        "final": 1.9,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "thriller",
+        "base": 0.4,
+        "final": 0.4,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "traumatic",
+        "base": -2.7,
+        "final": -2.7,
+        "negators": [],
+        "intensifiers": []
+      }
+    ]
+  },
+  {
+    "id": "neg/cv187_14112.txt",
+    "text": "54 is dull , perfunctory , uninspired , and boring . \na greater writer might have created a lyrical sentence for each of those adjectives , flowing in lovely arangements with soaring metaphors . \ni , however , would rather cut to the chase ...",
+    "gold": 0,
+    "pred": 1,
+    "pred_label": "positive",
+    "score": 26.03,
+    "matched_words": [
+      {
+        "word": "dull",
+        "base": -1.7,
+        "final": -1.7,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "boring",
+        "base": -1.3,
+        "final": -1.3,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "greater",
+        "base": 1.5,
+        "final": 1.5,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "created",
+        "base": 1.0,
+        "final": 1.0,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "sentence",
+        "base": 0.3,
+        "final": 0.3,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "lovely",
+        "base": 2.8,
+        "final": 2.8,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "cut",
+        "base": -1.1,
+        "final": -0.88,
+        "negators": [],
+        "intensifiers": [
+          "rather"
+        ]
+      },
+      {
+        "word": "dull",
+        "base": -1.7,
+        "final": -1.7,
+        "negators": [],
+        "intensifiers": []
+      }
+    ]
+  },
+  {
+    "id": "neg/cv323_29633.txt",
+    "text": "plot : a rich psychiatrist with a great home life gets his cute daughter kidnapped by some bad guys who want him to extract some information from the mind of one of his nutty patients . \nof course , the patient is not cooperative and the do...",
+    "gold": 0,
+    "pred": 1,
+    "pred_label": "positive",
+    "score": 2.85,
+    "matched_words": [
+      {
+        "word": "rich",
+        "base": 2.6,
+        "final": 2.6,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "great",
+        "base": 3.1,
+        "final": 3.1,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "cute",
+        "base": 2.0,
+        "final": 2.0,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "bad",
+        "base": -2.5,
+        "final": -2.5,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "want",
+        "base": 0.3,
+        "final": 0.3,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "kill",
+        "base": -3.7,
+        "final": -3.7,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "pretty",
+        "base": 2.2,
+        "final": 2.2,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "good",
+        "base": 1.9,
+        "final": 1.9,
+        "negators": [],
+        "intensifiers": []
+      }
+    ]
+  },
+  {
+    "id": "neg/cv375_9932.txt",
+    "text": "you would think that this film's dismal failure would be due to american filmmakers getting hold of a brilliant british comedy and \" americanizing \" it . \nyou'd be wrong , since full blame can be placed on the very folks who wrote and creat...",
+    "gold": 0,
+    "pred": 1,
+    "pred_label": "positive",
+    "score": 11.6,
+    "matched_words": [
+      {
+        "word": "dismal",
+        "base": -3.0,
+        "final": -3.0,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "failure",
+        "base": -2.3,
+        "final": -2.3,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "brilliant",
+        "base": 2.8,
+        "final": 2.8,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "comedy",
+        "base": 1.5,
+        "final": 1.5,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "wrong",
+        "base": -2.1,
+        "final": -2.1,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "blame",
+        "base": -1.4,
+        "final": -1.4,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "created",
+        "base": 1.0,
+        "final": 1.0,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "favor",
+        "base": 1.7,
+        "final": 1.7,
+        "negators": [],
+        "intensifiers": []
+      }
+    ]
+  },
+  {
+    "id": "neg/cv560_18608.txt",
+    "text": "i love movies . \ni really do . \nevery time i watch great movies like goodfellas ( 1990 ) or raiders of the lost ark ( 1981 ) , a tear comes to my eye due to the awesome talent , skill and entertainment that is on display . \neven lower grade...",
+    "gold": 0,
+    "pred": 1,
+    "pred_label": "positive",
+    "score": 32.51,
+    "matched_words": [
+      {
+        "word": "love",
+        "base": 3.2,
+        "final": 3.2,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "great",
+        "base": 3.1,
+        "final": 3.1,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "like",
+        "base": 1.5,
+        "final": 1.5,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "lost",
+        "base": -1.3,
+        "final": -1.3,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "awesome",
+        "base": 3.1,
+        "final": 3.1,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "talent",
+        "base": 1.8,
+        "final": 1.8,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "entertainment",
+        "base": 1.8,
+        "final": 1.8,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "lower",
+        "base": -1.2,
+        "final": -1.2,
+        "negators": [],
+        "intensifiers": []
+      }
+    ]
+  },
+  {
+    "id": "neg/cv301_13010.txt",
+    "text": "carry on at your convenience is all about the goings-on in the factory of a toilet manufacturer , wc boggs ( kenneth williams ) . \nonce they have won an order to manufacture 1000 bidets in two months and charles coote ( charles hawtrey ) ha...",
+    "gold": 0,
+    "pred": 1,
+    "pred_label": "positive",
+    "score": 30.23,
+    "matched_words": [
+      {
+        "word": "won",
+        "base": 2.7,
+        "final": 2.7,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "interrupted",
+        "base": -1.2,
+        "final": -1.2,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "friend",
+        "base": 2.2,
+        "final": 2.2,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "strikes",
+        "base": -1.5,
+        "final": -1.5,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "growing",
+        "base": 0.7,
+        "final": 0.7,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "tired",
+        "base": -1.9,
+        "final": -1.9,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "winners",
+        "base": 2.1,
+        "final": 2.1,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "conflict",
+        "base": -1.3,
+        "final": -1.3,
+        "negators": [],
+        "intensifiers": []
+      }
+    ]
+  },
+  {
+    "id": "neg/cv532_6495.txt",
+    "text": "this is crap , but , honestly , what older american audience is going to be able to resist seeing jack lemmon and james garner as bicker- ing ex-presidents ? \nespecially when their supporting players in- clude dan aykroyd as the current com...",
+    "gold": 0,
+    "pred": 1,
+    "pred_label": "positive",
+    "score": 5.76,
+    "matched_words": [
+      {
+        "word": "crap",
+        "base": -1.6,
+        "final": -1.6,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "honestly",
+        "base": 2.0,
+        "final": 2.0,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "supporting",
+        "base": 1.9,
+        "final": 1.9,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "perfect",
+        "base": 2.7,
+        "final": 2.7,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "fit",
+        "base": 1.5,
+        "final": 1.5,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "holiday",
+        "base": 1.7,
+        "final": 1.7,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "fine",
+        "base": 0.8,
+        "final": 0.8,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "alone",
+        "base": -1.0,
+        "final": -1.0,
+        "negators": [],
+        "intensifiers": []
+      }
+    ]
+  },
+  {
+    "id": "neg/cv059_28723.txt",
+    "text": "louie is a trumpeter swan with no voice . \nin order to woo his lady love serina , louie makes friends with a young boy , sammy , who persuades teacher mrs . hammerbottom ( carol burnett ) to allow louie to attend class . \nlouie learns to re...",
+    "gold": 0,
+    "pred": 1,
+    "pred_label": "positive",
+    "score": 26.4,
+    "matched_words": [
+      {
+        "word": "woo",
+        "base": 2.1,
+        "final": 2.1,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "love",
+        "base": 3.2,
+        "final": 3.2,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "friends",
+        "base": 2.1,
+        "final": 2.1,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "allow",
+        "base": 0.9,
+        "final": 0.9,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "laughed",
+        "base": 2.0,
+        "final": 2.0,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "love",
+        "base": 3.2,
+        "final": 3.2,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "matters",
+        "base": 0.1,
+        "final": 0.1,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "worse",
+        "base": -2.1,
+        "final": -2.1,
+        "negators": [],
+        "intensifiers": []
+      }
+    ]
+  }
+]

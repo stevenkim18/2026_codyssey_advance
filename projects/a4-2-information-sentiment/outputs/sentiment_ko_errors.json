@@ -1,0 +1,619 @@
+[
+  {
+    "id": "10140039",
+    "text": "그저께 쥬라기공원 트릴로지 다시 정주행 해보았다. 1993년에 나온 1편은 지금봐도 촌스럽지 않고 무난하게 보는 재미가 있다. 그게 단순히 cg,특수효과가 뛰어나서 일까? 영화는 말그대로 이야기지. 특수효과는 단지 효과적인 도구일뿐이고 말이야.",
+    "gold": 0,
+    "pred": 1,
+    "pred_label": "positive",
+    "score": 5.0,
+    "matched_words": [
+      {
+        "word": "정",
+        "base": 1.0,
+        "final": 1.0,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "재미있다",
+        "base": 2.0,
+        "final": 2.0,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "뛰어나다",
+        "base": 2.0,
+        "final": 2.0,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "이야기",
+        "base": -1.0,
+        "final": -1.0,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "효과적",
+        "base": 1.0,
+        "final": 1.0,
+        "negators": [],
+        "intensifiers": []
+      }
+    ]
+  },
+  {
+    "id": "1627871",
+    "text": "정서에 맞지않지만 그래도 뮤지컬적인요소는 이렇게해 라는 모범적인영화",
+    "gold": 1,
+    "pred": 0,
+    "pred_label": "neutral",
+    "score": 0.0,
+    "matched_words": [
+      {
+        "word": "해",
+        "base": -2.0,
+        "final": -2.0,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "모범",
+        "base": 2.0,
+        "final": 2.0,
+        "negators": [],
+        "intensifiers": []
+      }
+    ]
+  },
+  {
+    "id": "9560290",
+    "text": "오호호재밌게봤어용",
+    "gold": 1,
+    "pred": 0,
+    "pred_label": "neutral",
+    "score": 0,
+    "matched_words": []
+  },
+  {
+    "id": "9503854",
+    "text": "10화 대박 특히 엔딩씬 광해 임해 표정연기 ㄷㄷ눈오는 밤 영상미까지 다음회 기다려지는 드라마 오랜만임",
+    "gold": 1,
+    "pred": 0,
+    "pred_label": "negative",
+    "score": -1.0,
+    "matched_words": [
+      {
+        "word": "화",
+        "base": -2.0,
+        "final": -2.0,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "영상미",
+        "base": 1.0,
+        "final": 1.0,
+        "negators": [],
+        "intensifiers": []
+      }
+    ]
+  },
+  {
+    "id": "6838254",
+    "text": "카메라 돌아가면 그냥 영화가 되는줄 안다.남주인공은 연기력이 왜 저래..",
+    "gold": 0,
+    "pred": 1,
+    "pred_label": "positive",
+    "score": 1.0,
+    "matched_words": [
+      {
+        "word": "연기력",
+        "base": 1.0,
+        "final": 1.0,
+        "negators": [],
+        "intensifiers": []
+      }
+    ]
+  },
+  {
+    "id": "4324763",
+    "text": "평점 조정을 위해 1점.실제로는 7~8점 정도가 적당.(평점 조정 위원회)",
+    "gold": 0,
+    "pred": 1,
+    "pred_label": "positive",
+    "score": 1.0,
+    "matched_words": [
+      {
+        "word": "적당",
+        "base": 1.0,
+        "final": 1.0,
+        "negators": [],
+        "intensifiers": []
+      }
+    ]
+  },
+  {
+    "id": "6051027",
+    "text": "앞으로 다시는 이런 명품액션사극을 티비에서는 볼수 없을 것이다.",
+    "gold": 1,
+    "pred": 0,
+    "pred_label": "neutral",
+    "score": 0,
+    "matched_words": []
+  },
+  {
+    "id": "10027066",
+    "text": "그냥 재미없다;; 솔직히 지금 시대에 저 사람들이 옜날에 무엇을했든 그건 내 알빠 아니다 왜 영화로 슬픔을 강요하는 거지?",
+    "gold": 0,
+    "pred": 1,
+    "pred_label": "positive",
+    "score": 0.3,
+    "matched_words": [
+      {
+        "word": "재미없다",
+        "base": -1.0,
+        "final": -0.7,
+        "negators": [],
+        "intensifiers": [
+          "그냥"
+        ]
+      },
+      {
+        "word": "솔직하다",
+        "base": 2.0,
+        "final": 2.0,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "사람",
+        "base": 1.0,
+        "final": 1.0,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "슬픔",
+        "base": -2.0,
+        "final": -2.0,
+        "negators": [],
+        "intensifiers": []
+      }
+    ]
+  },
+  {
+    "id": "9399125",
+    "text": "배우들의 연기가 대박이네",
+    "gold": 1,
+    "pred": 0,
+    "pred_label": "neutral",
+    "score": 0,
+    "matched_words": []
+  },
+  {
+    "id": "9294280",
+    "text": "오늘 날 히어로물의 교과서",
+    "gold": 1,
+    "pred": 0,
+    "pred_label": "neutral",
+    "score": 0,
+    "matched_words": []
+  },
+  {
+    "id": "4492250",
+    "text": "번역도 맛깔스럽고~ 교실 속 소란스러움이 고스란히 느껴지는 영화! 입 꿰맨다는 말^^",
+    "gold": 1,
+    "pred": 0,
+    "pred_label": "negative",
+    "score": -1.0,
+    "matched_words": [
+      {
+        "word": "맛깔",
+        "base": 1.0,
+        "final": 1.0,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "소란스러움",
+        "base": -2.0,
+        "final": -2.0,
+        "negators": [],
+        "intensifiers": []
+      }
+    ]
+  },
+  {
+    "id": "7457635",
+    "text": "노미라파스 기억하겠다...",
+    "gold": 1,
+    "pred": 0,
+    "pred_label": "neutral",
+    "score": 0,
+    "matched_words": []
+  },
+  {
+    "id": "8852078",
+    "text": "정도전 포스터 어디서 다운로드 받아요 ㅠㅠ",
+    "gold": 1,
+    "pred": 0,
+    "pred_label": "neutral",
+    "score": 0.0,
+    "matched_words": [
+      {
+        "word": "받다",
+        "base": 1.0,
+        "final": 1.0,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "ㅠㅠ",
+        "base": -1.0,
+        "final": -1.0,
+        "negators": [],
+        "intensifiers": []
+      }
+    ]
+  },
+  {
+    "id": "9946868",
+    "text": "1998 -->2038 --->중세시대-->벤틀리-->2030--->쉴새없이 터지네.",
+    "gold": 1,
+    "pred": 0,
+    "pred_label": "neutral",
+    "score": 0,
+    "matched_words": []
+  },
+  {
+    "id": "5304290",
+    "text": "몇천년을 이어졌던 첩/노예 문화... 항거 수단이 미친 척일 수 밖에 없어 안타까운...",
+    "gold": 1,
+    "pred": 0,
+    "pred_label": "negative",
+    "score": -5.0,
+    "matched_words": [
+      {
+        "word": "노예",
+        "base": -2.0,
+        "final": -2.0,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "항거",
+        "base": -1.0,
+        "final": -1.0,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "안타깝다",
+        "base": -2.0,
+        "final": -2.0,
+        "negators": [],
+        "intensifiers": []
+      }
+    ]
+  },
+  {
+    "id": "9629389",
+    "text": "마지막인 소련군이 정부를 잃어 군에 대한 복지와보상이 무시되는 것이 가장 포인트이다.냉전시대 종전을 알리는 소련의 붕괴.아프간 전쟁에 투입되 총대매어 상처받은 군인들.하여튼 빨갱이 배경으로 나온영화라 색다른 감을 준다.",
+    "gold": 1,
+    "pred": 0,
+    "pred_label": "negative",
+    "score": -4.0,
+    "matched_words": [
+      {
+        "word": "잃다",
+        "base": -1.0,
+        "final": -1.0,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "무시",
+        "base": -2.0,
+        "final": -2.0,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "상처",
+        "base": -2.0,
+        "final": -2.0,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "받다",
+        "base": 1.0,
+        "final": 1.0,
+        "negators": [],
+        "intensifiers": []
+      }
+    ]
+  },
+  {
+    "id": "8745169",
+    "text": "더락은 역시 킬링타임용이야",
+    "gold": 0,
+    "pred": 1,
+    "pred_label": "positive",
+    "score": 1.0,
+    "matched_words": [
+      {
+        "word": "용이",
+        "base": 1.0,
+        "final": 1.0,
+        "negators": [],
+        "intensifiers": []
+      }
+    ]
+  },
+  {
+    "id": "8135104",
+    "text": "나쁜놈들이 많아 조심해야 돼",
+    "gold": 1,
+    "pred": 0,
+    "pred_label": "negative",
+    "score": -1.0,
+    "matched_words": [
+      {
+        "word": "나쁘다",
+        "base": -2.0,
+        "final": -2.0,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "많다",
+        "base": 2.0,
+        "final": 2.0,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "조심하다",
+        "base": -1.0,
+        "final": -1.0,
+        "negators": [],
+        "intensifiers": []
+      }
+    ]
+  },
+  {
+    "id": "9990755",
+    "text": "굿굿재밌게봤어요~^^",
+    "gold": 1,
+    "pred": 0,
+    "pred_label": "neutral",
+    "score": 0,
+    "matched_words": []
+  },
+  {
+    "id": "3519252",
+    "text": "난 재밌게 봣네",
+    "gold": 1,
+    "pred": 0,
+    "pred_label": "neutral",
+    "score": 0,
+    "matched_words": []
+  },
+  {
+    "id": "7477173",
+    "text": "매일같이 당연하게 학교에 가면서도, 왜 다녀야 하나 알지 못했다. 그런데 이 드라마를 만나고 나서 무겁기만 했던 등굣길이 가벼워졌음을 느꼈다. 학교와 조금은 친해진 느낌이랄까. 학교에 다니고 있는 모든 대한민국 학생들이 꼭 한 번 보았으면 하는 드라마",
+    "gold": 1,
+    "pred": 0,
+    "pred_label": "negative",
+    "score": -2.0,
+    "matched_words": [
+      {
+        "word": "알못",
+        "base": -1.0,
+        "final": -1.0,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "무겁다",
+        "base": -1.0,
+        "final": -1.0,
+        "negators": [],
+        "intensifiers": []
+      }
+    ]
+  },
+  {
+    "id": "7533037",
+    "text": "연기만 괜찮다면 좀 봐줄만했는데..",
+    "gold": 0,
+    "pred": 1,
+    "pred_label": "positive",
+    "score": 1.0,
+    "matched_words": [
+      {
+        "word": "괜찮다",
+        "base": 1.0,
+        "final": 1.0,
+        "negators": [],
+        "intensifiers": []
+      }
+    ]
+  },
+  {
+    "id": "7311493",
+    "text": "아무리 광고효과가 있어 전문성우가 아닌 연예인을 쓸거면 좀 성우로서 기질이 있고 목소리도 성우로서 괜찮은 사람을 써야지.. 차라리 광고가 아니라 영화 완성도에 신경좀 써줬으면 더 좋았을 텐데...",
+    "gold": 0,
+    "pred": 1,
+    "pred_label": "positive",
+    "score": 5.0,
+    "matched_words": [
+      {
+        "word": "괜찮다",
+        "base": 1.0,
+        "final": 1.0,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "사람",
+        "base": 1.0,
+        "final": 1.0,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "완성",
+        "base": 1.0,
+        "final": 1.0,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "좋다",
+        "base": 2.0,
+        "final": 2.0,
+        "negators": [],
+        "intensifiers": []
+      }
+    ]
+  },
+  {
+    "id": "7826356",
+    "text": "만약,사랑하는 그녀일지라도,땟국물이 줄줄 흐른다면,별로 좋은 모습은 아니다.하물며 입냄새에,겨드랑이 암내에,옷에는 김치국물,머리에는 비듬 한가득이라면,그 상대가 (본인이 한평생 여신으로 숭배하는)소녀시대윤아일지라도,도망가고 싶은건 어찌보면 인지상정이다",
+    "gold": 0,
+    "pred": 1,
+    "pred_label": "positive",
+    "score": 3.5,
+    "matched_words": [
+      {
+        "word": "사랑하다",
+        "base": 2.0,
+        "final": 2.0,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "좋다",
+        "base": 2.0,
+        "final": 1.5,
+        "negators": [
+          "별로",
+          "아니다"
+        ],
+        "intensifiers": []
+      }
+    ]
+  },
+  {
+    "id": "8805748",
+    "text": "너무너무너무너무너무너무잼잇슴다ㅋㅋㅋ",
+    "gold": 1,
+    "pred": 0,
+    "pred_label": "neutral",
+    "score": 0,
+    "matched_words": []
+  },
+  {
+    "id": "8204871",
+    "text": "작가에 대한 모독이다...캐서린 아역은 말괄량이스러움 대신 후덕함이 돋았고, 성인이 된 히스클리프 역을 맡은 흑형의 연기는 눈을 뜨고 보기 민망했다. 그 좋은 스토리로 어떻게 똥같은 영화가 나왔는지 신기할 따름이다.",
+    "gold": 0,
+    "pred": 1,
+    "pred_label": "positive",
+    "score": 5.0,
+    "matched_words": [
+      {
+        "word": "크다",
+        "base": 1.0,
+        "final": 1.0,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "좋다",
+        "base": 2.0,
+        "final": 2.0,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "신기하다",
+        "base": 1.0,
+        "final": 1.0,
+        "negators": [],
+        "intensifiers": []
+      },
+      {
+        "word": "따름",
+        "base": 1.0,
+        "final": 1.0,
+        "negators": [],
+        "intensifiers": []
+      }
+    ]
+  },
+  {
+    "id": "5275798",
+    "text": "이런 쓰래기같은영화 개나줘라 포스터로 사람낚냐? 내인생최고의 쓰래기영화다",
+    "gold": 0,
+    "pred": 1,
+    "pred_label": "positive",
+    "score": 2.0,
+    "matched_words": [
+      {
+        "word": "최고",
+        "base": 2.0,
+        "final": 2.0,
+        "negators": [],
+        "intensifiers": []
+      }
+    ]
+  },
+  {
+    "id": "9162839",
+    "text": "최근 평점들 보면 거의 다 1점대인데 그래도 평점 7.9 유지하네.. 알바들이란 ㅋ",
+    "gold": 0,
+    "pred": 1,
+    "pred_label": "positive",
+    "score": 2.0,
+    "matched_words": [
+      {
+        "word": "유지",
+        "base": 2.0,
+        "final": 2.0,
+        "negators": [],
+        "intensifiers": []
+      }
+    ]
+  },
+  {
+    "id": "7380310",
+    "text": "3기언제나오노ㅜㅜ",
+    "gold": 1,
+    "pred": 0,
+    "pred_label": "negative",
+    "score": -1.0,
+    "matched_words": [
+      {
+        "word": "ㅜㅜ",
+        "base": -1.0,
+        "final": -1.0,
+        "negators": [],
+        "intensifiers": []
+      }
+    ]
+  },
+  {
+    "id": "6311153",
+    "text": "평점 좀 올려주시다",
+    "gold": 1,
+    "pred": 0,
+    "pred_label": "neutral",
+    "score": 0,
+    "matched_words": []
+  }
+]
