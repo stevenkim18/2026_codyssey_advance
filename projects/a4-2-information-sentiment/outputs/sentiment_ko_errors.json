@@ -5,99 +5,59 @@
     "gold": 0,
     "pred": 1,
     "pred_label": "positive",
-    "score": 5.0,
+    "score": 4.0,
+    "decision_note": "",
     "matched_words": [
-      {
-        "word": "정",
-        "base": 1.0,
-        "final": 1.0,
-        "negators": [],
-        "intensifiers": []
-      },
       {
         "word": "재미있다",
         "base": 2.0,
         "final": 2.0,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "뛰어나다",
         "base": 2.0,
         "final": 2.0,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "이야기",
         "base": -1.0,
         "final": -1.0,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "효과적",
         "base": 1.0,
         "final": 1.0,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       }
     ]
   },
   {
-    "id": "1627871",
-    "text": "정서에 맞지않지만 그래도 뮤지컬적인요소는 이렇게해 라는 모범적인영화",
-    "gold": 1,
-    "pred": 0,
-    "pred_label": "neutral",
-    "score": 0.0,
+    "id": "5845567",
+    "text": "재밌을까해서봤는데 남주 여주 캐릭터성격 성격& 연기 맘에안듬 ...",
+    "gold": 0,
+    "pred": 1,
+    "pred_label": "positive",
+    "score": 2.0,
+    "decision_note": "",
     "matched_words": [
       {
-        "word": "해",
-        "base": -2.0,
-        "final": -2.0,
-        "negators": [],
-        "intensifiers": []
-      },
-      {
-        "word": "모범",
+        "word": "재밌다",
         "base": 2.0,
         "final": 2.0,
         "negators": [],
-        "intensifiers": []
-      }
-    ]
-  },
-  {
-    "id": "9560290",
-    "text": "오호호재밌게봤어용",
-    "gold": 1,
-    "pred": 0,
-    "pred_label": "neutral",
-    "score": 0,
-    "matched_words": []
-  },
-  {
-    "id": "9503854",
-    "text": "10화 대박 특히 엔딩씬 광해 임해 표정연기 ㄷㄷ눈오는 밤 영상미까지 다음회 기다려지는 드라마 오랜만임",
-    "gold": 1,
-    "pred": 0,
-    "pred_label": "negative",
-    "score": -1.0,
-    "matched_words": [
-      {
-        "word": "화",
-        "base": -2.0,
-        "final": -2.0,
-        "negators": [],
-        "intensifiers": []
-      },
-      {
-        "word": "영상미",
-        "base": 1.0,
-        "final": 1.0,
-        "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       }
     ]
   },
@@ -108,90 +68,17 @@
     "pred": 1,
     "pred_label": "positive",
     "score": 1.0,
+    "decision_note": "",
     "matched_words": [
       {
         "word": "연기력",
         "base": 1.0,
         "final": 1.0,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       }
     ]
-  },
-  {
-    "id": "4324763",
-    "text": "평점 조정을 위해 1점.실제로는 7~8점 정도가 적당.(평점 조정 위원회)",
-    "gold": 0,
-    "pred": 1,
-    "pred_label": "positive",
-    "score": 1.0,
-    "matched_words": [
-      {
-        "word": "적당",
-        "base": 1.0,
-        "final": 1.0,
-        "negators": [],
-        "intensifiers": []
-      }
-    ]
-  },
-  {
-    "id": "6051027",
-    "text": "앞으로 다시는 이런 명품액션사극을 티비에서는 볼수 없을 것이다.",
-    "gold": 1,
-    "pred": 0,
-    "pred_label": "neutral",
-    "score": 0,
-    "matched_words": []
-  },
-  {
-    "id": "10027066",
-    "text": "그냥 재미없다;; 솔직히 지금 시대에 저 사람들이 옜날에 무엇을했든 그건 내 알빠 아니다 왜 영화로 슬픔을 강요하는 거지?",
-    "gold": 0,
-    "pred": 1,
-    "pred_label": "positive",
-    "score": 0.3,
-    "matched_words": [
-      {
-        "word": "재미없다",
-        "base": -1.0,
-        "final": -0.7,
-        "negators": [],
-        "intensifiers": [
-          "그냥"
-        ]
-      },
-      {
-        "word": "솔직하다",
-        "base": 2.0,
-        "final": 2.0,
-        "negators": [],
-        "intensifiers": []
-      },
-      {
-        "word": "사람",
-        "base": 1.0,
-        "final": 1.0,
-        "negators": [],
-        "intensifiers": []
-      },
-      {
-        "word": "슬픔",
-        "base": -2.0,
-        "final": -2.0,
-        "negators": [],
-        "intensifiers": []
-      }
-    ]
-  },
-  {
-    "id": "9399125",
-    "text": "배우들의 연기가 대박이네",
-    "gold": 1,
-    "pred": 0,
-    "pred_label": "neutral",
-    "score": 0,
-    "matched_words": []
   },
   {
     "id": "9294280",
@@ -200,6 +87,7 @@
     "pred": 0,
     "pred_label": "neutral",
     "score": 0,
+    "decision_note": "",
     "matched_words": []
   },
   {
@@ -209,20 +97,23 @@
     "pred": 0,
     "pred_label": "negative",
     "score": -1.0,
+    "decision_note": "",
     "matched_words": [
       {
         "word": "맛깔",
         "base": 1.0,
         "final": 1.0,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "소란스러움",
         "base": -2.0,
         "final": -2.0,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       }
     ]
   },
@@ -233,31 +124,8 @@
     "pred": 0,
     "pred_label": "neutral",
     "score": 0,
+    "decision_note": "",
     "matched_words": []
-  },
-  {
-    "id": "8852078",
-    "text": "정도전 포스터 어디서 다운로드 받아요 ㅠㅠ",
-    "gold": 1,
-    "pred": 0,
-    "pred_label": "neutral",
-    "score": 0.0,
-    "matched_words": [
-      {
-        "word": "받다",
-        "base": 1.0,
-        "final": 1.0,
-        "negators": [],
-        "intensifiers": []
-      },
-      {
-        "word": "ㅠㅠ",
-        "base": -1.0,
-        "final": -1.0,
-        "negators": [],
-        "intensifiers": []
-      }
-    ]
   },
   {
     "id": "9946868",
@@ -266,6 +134,7 @@
     "pred": 0,
     "pred_label": "neutral",
     "score": 0,
+    "decision_note": "",
     "matched_words": []
   },
   {
@@ -274,28 +143,42 @@
     "gold": 1,
     "pred": 0,
     "pred_label": "negative",
-    "score": -5.0,
+    "score": -6.0,
+    "decision_note": "",
     "matched_words": [
       {
         "word": "노예",
         "base": -2.0,
         "final": -2.0,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "항거",
         "base": -1.0,
         "final": -1.0,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "없다",
+        "base": -1.0,
+        "final": -1.0,
+        "negators": [],
+        "intensifiers": [],
+        "notes": [
+          "단독 부정어 (수식할 감성어 없음)"
+        ]
       },
       {
         "word": "안타깝다",
         "base": -2.0,
         "final": -2.0,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       }
     ]
   },
@@ -306,34 +189,39 @@
     "pred": 0,
     "pred_label": "negative",
     "score": -4.0,
+    "decision_note": "",
     "matched_words": [
       {
         "word": "잃다",
         "base": -1.0,
         "final": -1.0,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "무시",
         "base": -2.0,
         "final": -2.0,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "상처",
         "base": -2.0,
         "final": -2.0,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "받다",
         "base": 1.0,
         "final": 1.0,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       }
     ]
   },
@@ -344,13 +232,15 @@
     "pred": 1,
     "pred_label": "positive",
     "score": 1.0,
+    "decision_note": "",
     "matched_words": [
       {
         "word": "용이",
         "base": 1.0,
         "final": 1.0,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       }
     ]
   },
@@ -361,47 +251,33 @@
     "pred": 0,
     "pred_label": "negative",
     "score": -1.0,
+    "decision_note": "",
     "matched_words": [
       {
         "word": "나쁘다",
         "base": -2.0,
         "final": -2.0,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "많다",
         "base": 2.0,
         "final": 2.0,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "조심하다",
         "base": -1.0,
         "final": -1.0,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       }
     ]
-  },
-  {
-    "id": "9990755",
-    "text": "굿굿재밌게봤어요~^^",
-    "gold": 1,
-    "pred": 0,
-    "pred_label": "neutral",
-    "score": 0,
-    "matched_words": []
-  },
-  {
-    "id": "3519252",
-    "text": "난 재밌게 봣네",
-    "gold": 1,
-    "pred": 0,
-    "pred_label": "neutral",
-    "score": 0,
-    "matched_words": []
   },
   {
     "id": "7477173",
@@ -410,20 +286,23 @@
     "pred": 0,
     "pred_label": "negative",
     "score": -2.0,
+    "decision_note": "",
     "matched_words": [
       {
         "word": "알못",
         "base": -1.0,
         "final": -1.0,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "무겁다",
         "base": -1.0,
         "final": -1.0,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       }
     ]
   },
@@ -434,13 +313,15 @@
     "pred": 1,
     "pred_label": "positive",
     "score": 1.0,
+    "decision_note": "",
     "matched_words": [
       {
         "word": "괜찮다",
         "base": 1.0,
         "final": 1.0,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       }
     ]
   },
@@ -450,62 +331,60 @@
     "gold": 0,
     "pred": 1,
     "pred_label": "positive",
-    "score": 5.0,
+    "score": 4.7,
+    "decision_note": "",
     "matched_words": [
+      {
+        "word": "아니다",
+        "base": -1.0,
+        "final": -1.0,
+        "negators": [],
+        "intensifiers": [],
+        "notes": [
+          "단독 부정어 (수식할 감성어 없음)"
+        ]
+      },
       {
         "word": "괜찮다",
         "base": 1.0,
         "final": 1.0,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "사람",
         "base": 1.0,
         "final": 1.0,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "차라리",
+        "base": -1.0,
+        "final": 0.7,
+        "negators": [
+          "아니다"
+        ],
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "완성",
         "base": 1.0,
         "final": 1.0,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "좋다",
         "base": 2.0,
         "final": 2.0,
         "negators": [],
-        "intensifiers": []
-      }
-    ]
-  },
-  {
-    "id": "7826356",
-    "text": "만약,사랑하는 그녀일지라도,땟국물이 줄줄 흐른다면,별로 좋은 모습은 아니다.하물며 입냄새에,겨드랑이 암내에,옷에는 김치국물,머리에는 비듬 한가득이라면,그 상대가 (본인이 한평생 여신으로 숭배하는)소녀시대윤아일지라도,도망가고 싶은건 어찌보면 인지상정이다",
-    "gold": 0,
-    "pred": 1,
-    "pred_label": "positive",
-    "score": 3.5,
-    "matched_words": [
-      {
-        "word": "사랑하다",
-        "base": 2.0,
-        "final": 2.0,
-        "negators": [],
-        "intensifiers": []
-      },
-      {
-        "word": "좋다",
-        "base": 2.0,
-        "final": 1.5,
-        "negators": [
-          "별로",
-          "아니다"
-        ],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       }
     ]
   },
@@ -516,6 +395,7 @@
     "pred": 0,
     "pred_label": "neutral",
     "score": 0,
+    "decision_note": "",
     "matched_words": []
   },
   {
@@ -525,34 +405,39 @@
     "pred": 1,
     "pred_label": "positive",
     "score": 5.0,
+    "decision_note": "",
     "matched_words": [
       {
         "word": "크다",
         "base": 1.0,
         "final": 1.0,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "좋다",
         "base": 2.0,
         "final": 2.0,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "신기하다",
         "base": 1.0,
         "final": 1.0,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "따름",
         "base": 1.0,
         "final": 1.0,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       }
     ]
   },
@@ -563,30 +448,15 @@
     "pred": 1,
     "pred_label": "positive",
     "score": 2.0,
+    "decision_note": "",
     "matched_words": [
       {
         "word": "최고",
         "base": 2.0,
         "final": 2.0,
         "negators": [],
-        "intensifiers": []
-      }
-    ]
-  },
-  {
-    "id": "9162839",
-    "text": "최근 평점들 보면 거의 다 1점대인데 그래도 평점 7.9 유지하네.. 알바들이란 ㅋ",
-    "gold": 0,
-    "pred": 1,
-    "pred_label": "positive",
-    "score": 2.0,
-    "matched_words": [
-      {
-        "word": "유지",
-        "base": 2.0,
-        "final": 2.0,
-        "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       }
     ]
   },
@@ -597,13 +467,15 @@
     "pred": 0,
     "pred_label": "negative",
     "score": -1.0,
+    "decision_note": "",
     "matched_words": [
       {
         "word": "ㅜㅜ",
         "base": -1.0,
         "final": -1.0,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       }
     ]
   },
@@ -614,6 +486,339 @@
     "pred": 0,
     "pred_label": "neutral",
     "score": 0,
+    "decision_note": "",
     "matched_words": []
+  },
+  {
+    "id": "8418930",
+    "text": "사지멀쩡한 남자가 좌절해서 인생을포기했는데 여자가 그걸 있는그대로 받아들이고 OO가는 동안 항께하는게 사랑이라고? 암이라도 걸렸든지 해서 시한부라면 몰라도 이건아니지. 똥을 포장한 포장지가 아무리 아름다워도 거기현혹돼서 똥을 귀하게 여기면 안된다",
+    "gold": 0,
+    "pred": 1,
+    "pred_label": "positive",
+    "score": 2.0,
+    "decision_note": "",
+    "matched_words": [
+      {
+        "word": "멀쩡하다",
+        "base": 1.0,
+        "final": 1.0,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "좌절하다",
+        "base": -2.0,
+        "final": -2.0,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "포기하다",
+        "base": -1.0,
+        "final": -1.0,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "사랑",
+        "base": 2.0,
+        "final": 2.0,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "걸리다",
+        "base": -1.0,
+        "final": -1.0,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "아니다",
+        "base": -1.0,
+        "final": -1.0,
+        "negators": [],
+        "intensifiers": [],
+        "notes": [
+          "단독 부정어 (수식할 감성어 없음)"
+        ]
+      },
+      {
+        "word": "아름답다",
+        "base": 2.0,
+        "final": 2.0,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "귀하다",
+        "base": 2.0,
+        "final": 2.0,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      }
+    ]
+  },
+  {
+    "id": "3256591",
+    "text": "will crying",
+    "gold": 1,
+    "pred": 0,
+    "pred_label": "neutral",
+    "score": 0,
+    "decision_note": "",
+    "matched_words": []
+  },
+  {
+    "id": "8211831",
+    "text": "의식과 인형을 엮은 무한한 상상력",
+    "gold": 1,
+    "pred": 0,
+    "pred_label": "negative",
+    "score": -1.0,
+    "decision_note": "",
+    "matched_words": [
+      {
+        "word": "무한",
+        "base": -1.0,
+        "final": -1.0,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      }
+    ]
+  },
+  {
+    "id": "3371377",
+    "text": "블루썬더는 에어울프보다 좀 더 현실적인 헬리콥터。",
+    "gold": 1,
+    "pred": 0,
+    "pred_label": "neutral",
+    "score": 0,
+    "decision_note": "",
+    "matched_words": []
+  },
+  {
+    "id": "8155413",
+    "text": "미키루크... 이건 연기가 아니다 그의 삶이다. 생각나면 우려먹는 사골같은 소재가 진짜인생을 만났다 ..커트코베인이 다 망쳐버렸어 머리로 한 눈 가리고 똥폼잡으며 흐느끼는 백인보컬들 정말 봐줄 수가 없어",
+    "gold": 1,
+    "pred": 0,
+    "pred_label": "negative",
+    "score": -7.0,
+    "decision_note": "",
+    "matched_words": [
+      {
+        "word": "아니다",
+        "base": -1.0,
+        "final": -1.0,
+        "negators": [],
+        "intensifiers": [],
+        "notes": [
+          "단독 부정어 (수식할 감성어 없음)"
+        ]
+      },
+      {
+        "word": "생각나다",
+        "base": 1.0,
+        "final": 1.0,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "우려",
+        "base": -2.0,
+        "final": -2.0,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "망치다",
+        "base": -2.0,
+        "final": -2.0,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "버리다",
+        "base": -2.0,
+        "final": -2.0,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "없다",
+        "base": -1.0,
+        "final": -1.0,
+        "negators": [],
+        "intensifiers": [],
+        "notes": [
+          "단독 부정어 (수식할 감성어 없음)"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "9958050",
+    "text": "월,화 11시를 기다리는 이유~~~",
+    "gold": 1,
+    "pred": 0,
+    "pred_label": "neutral",
+    "score": 0,
+    "decision_note": "",
+    "matched_words": []
+  },
+  {
+    "id": "5109190",
+    "text": "큰 기대는 금물. 음악만은 좋다.",
+    "gold": 0,
+    "pred": 1,
+    "pred_label": "positive",
+    "score": 3.0,
+    "decision_note": "",
+    "matched_words": [
+      {
+        "word": "크다",
+        "base": 1.0,
+        "final": 1.0,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "좋다",
+        "base": 2.0,
+        "final": 2.0,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      }
+    ]
+  },
+  {
+    "id": "7903351",
+    "text": "남자색퀴들은 함부로 똘똘이 놀리지 말라는 교훈적인 영화네요.",
+    "gold": 1,
+    "pred": 0,
+    "pred_label": "negative",
+    "score": -1.0,
+    "decision_note": "",
+    "matched_words": [
+      {
+        "word": "함부로",
+        "base": -1.0,
+        "final": -1.0,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "놀리다",
+        "base": -1.0,
+        "final": -1.0,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "교훈",
+        "base": 1.0,
+        "final": 1.0,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      }
+    ]
+  },
+  {
+    "id": "8394568",
+    "text": "웃겨 죽는줄 알았어요. ㅋㅋㅋ",
+    "gold": 1,
+    "pred": 0,
+    "pred_label": "negative",
+    "score": -1.0,
+    "decision_note": "",
+    "matched_words": [
+      {
+        "word": "죽다",
+        "base": -1.0,
+        "final": -1.0,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      }
+    ]
+  },
+  {
+    "id": "9594644",
+    "text": "70년대 영화 보는 느낌...음악이랑 영상 기가 막히게 맞아 떨어지는데 겁나 웃김ㅋㅋ코미디 영화로 보시면 재밌게 보실수 있습니다",
+    "gold": 0,
+    "pred": 1,
+    "pred_label": "positive",
+    "score": 1.0,
+    "decision_note": "",
+    "matched_words": [
+      {
+        "word": "기막히다",
+        "base": 1.0,
+        "final": 1.0,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "떨어지다",
+        "base": -1.0,
+        "final": -1.0,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "겁나다",
+        "base": -1.0,
+        "final": -1.0,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "재밌다",
+        "base": 2.0,
+        "final": 2.0,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      }
+    ]
+  },
+  {
+    "id": "9974473",
+    "text": "심형래의 용가리가 더 재밌겠다",
+    "gold": 0,
+    "pred": 1,
+    "pred_label": "positive",
+    "score": 2.0,
+    "decision_note": "",
+    "matched_words": [
+      {
+        "word": "재밌다",
+        "base": 2.0,
+        "final": 2.0,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      }
+    ]
   }
 ]

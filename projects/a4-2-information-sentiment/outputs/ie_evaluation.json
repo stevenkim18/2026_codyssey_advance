@@ -2,20 +2,20 @@
   "total_sentences": 60,
   "per_pattern": {
     "email": {
-      "tp": 9,
+      "tp": 10,
       "fp": 0,
-      "fn": 2,
+      "fn": 1,
       "precision": 1.0,
-      "recall": 0.8182,
-      "f1": 0.9
+      "recall": 0.9091,
+      "f1": 0.9524
     },
     "phone": {
-      "tp": 11,
+      "tp": 12,
       "fp": 0,
-      "fn": 2,
+      "fn": 1,
       "precision": 1.0,
-      "recall": 0.8462,
-      "f1": 0.9167
+      "recall": 0.9231,
+      "f1": 0.96
     },
     "date": {
       "tp": 10,
@@ -26,29 +26,29 @@
       "f1": 0.9091
     },
     "amount": {
-      "tp": 14,
+      "tp": 16,
       "fp": 0,
-      "fn": 2,
+      "fn": 0,
       "precision": 1.0,
-      "recall": 0.875,
-      "f1": 0.9333
+      "recall": 1.0,
+      "f1": 1.0
     },
     "url": {
-      "tp": 10,
+      "tp": 11,
       "fp": 1,
-      "fn": 2,
-      "precision": 0.9091,
-      "recall": 0.8333,
-      "f1": 0.8696
+      "fn": 1,
+      "precision": 0.9167,
+      "recall": 0.9167,
+      "f1": 0.9167
     }
   },
   "overall_micro": {
-    "tp": 54,
+    "tp": 59,
     "fp": 1,
-    "fn": 10,
-    "precision": 0.9818,
-    "recall": 0.8438,
-    "f1": 0.9076
+    "fn": 5,
+    "precision": 0.9833,
+    "recall": 0.9219,
+    "f1": 0.9516
   },
   "normal_only_per_pattern": {
     "email": {
@@ -100,20 +100,8 @@
     "recall": 1.0,
     "f1": 1.0
   },
-  "failure_count": 10,
+  "failure_count": 5,
   "failures": [
-    {
-      "id": "email_11",
-      "pattern": "email",
-      "language": "ko",
-      "variant": "스팸 방지 난독화 표기(한계 케이스)",
-      "difficulty": "hard",
-      "text": "문의 메일은 help [at] service [dot] co [dot] kr 로 주세요.",
-      "expected": [
-        "help@service.co.kr"
-      ],
-      "predicted": []
-    },
     {
       "id": "email_12",
       "pattern": "email",
@@ -123,18 +111,6 @@
       "text": "Reach me at contact @ mycompany . com anytime.",
       "expected": [
         "contact@mycompany.com"
-      ],
-      "predicted": []
-    },
-    {
-      "id": "phone_11",
-      "pattern": "phone",
-      "language": "ko",
-      "variant": "한글 숫자 표기(한계 케이스)",
-      "difficulty": "hard",
-      "text": "연락처는 공일공-일이삼사-오육칠팔입니다.",
-      "expected": [
-        "010-1234-5678"
       ],
       "predicted": []
     },
@@ -171,42 +147,6 @@
       "text": "5월 12일에 배송이 도착할 예정입니다.",
       "expected": [
         "YYYY-05-12"
-      ],
-      "predicted": []
-    },
-    {
-      "id": "amount_11",
-      "pattern": "amount",
-      "language": "ko",
-      "variant": "순한글 숫자 금액(한계 케이스)",
-      "difficulty": "hard",
-      "text": "가격은 삼만 오천원 정도였습니다.",
-      "expected": [
-        "KRW:35000"
-      ],
-      "predicted": []
-    },
-    {
-      "id": "amount_12",
-      "pattern": "amount",
-      "language": "en",
-      "variant": "약어 단위 K 표기(한계 케이스)",
-      "difficulty": "hard",
-      "text": "The indie film had a budget of $50K.",
-      "expected": [
-        "USD:50000"
-      ],
-      "predicted": []
-    },
-    {
-      "id": "url_11",
-      "pattern": "url",
-      "language": "en",
-      "variant": "프로토콜과 www 모두 생략된 도메인(한계 케이스)",
-      "difficulty": "hard",
-      "text": "Read more at example.com/blog/nlp-rules today.",
-      "expected": [
-        "https://example.com/blog/nlp-rules"
       ],
       "predicted": []
     },

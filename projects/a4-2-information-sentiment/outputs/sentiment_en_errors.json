@@ -5,195 +5,149 @@
     "gold": 0,
     "pred": 1,
     "pred_label": "positive",
-    "score": 24.89,
+    "score": 33.78,
+    "decision_note": "장문 판정: 100토큰당 +6.47 > 기준점 3.5",
     "matched_words": [
       {
         "word": "greatest",
         "base": 3.2,
         "final": 3.2,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "comedy",
         "base": 1.5,
         "final": 1.5,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "appreciate",
         "base": 1.7,
         "final": 1.7,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "questionable",
         "base": -1.2,
         "final": -1.2,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "talents",
         "base": 2.0,
         "final": 2.0,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "trouble",
         "base": -1.7,
         "final": -1.7,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "accused",
         "base": -1.2,
         "final": -1.2,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "killing",
         "base": -3.4,
         "final": -3.4,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       }
     ]
   },
   {
-    "id": "neg/cv611_2253.txt",
-    "text": "it's a rare treat when a quality horror film is released in the theater . \nand unfortunately with man's best friend , we'll be waiting a while longer . \nthe film stars ally sheedy and lance henrikson in a tale of bio-genetics gone wrong . \n...",
-    "gold": 0,
-    "pred": 1,
-    "pred_label": "positive",
-    "score": 5.66,
+    "id": "pos/cv922_10073.txt",
+    "text": "if there is one thing that bothers me about hollywood films it's their predictable endings . \nthe devil's advocate has the atypical hollywood ending , when everything that should happen does . \nunfortunately for the devil's advocate , this ...",
+    "gold": 1,
+    "pred": 0,
+    "pred_label": "negative",
+    "score": 46.6,
+    "decision_note": "장문 판정: 100토큰당 +2.70 <= 기준점 3.5",
     "matched_words": [
       {
-        "word": "treat",
-        "base": 1.7,
-        "final": 1.7,
+        "word": "bothers",
+        "base": -0.8,
+        "final": -0.8,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
-        "word": "horror",
-        "base": -2.7,
-        "final": -2.7,
+        "word": "predictable",
+        "base": -1.8,
+        "final": -1.8,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "unfortunately",
         "base": -1.4,
         "final": -1.4,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
-        "word": "best",
-        "base": 3.2,
-        "final": 3.2,
+        "word": "collapses",
+        "base": -1.2,
+        "final": -1.2,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
-        "word": "friend",
-        "base": 2.2,
-        "final": 2.2,
-        "negators": [],
-        "intensifiers": []
-      },
-      {
-        "word": "wrong",
-        "base": -2.1,
-        "final": -2.1,
-        "negators": [],
-        "intensifiers": []
-      },
-      {
-        "word": "plays",
-        "base": 1.0,
-        "final": 1.0,
-        "negators": [],
-        "intensifiers": []
-      },
-      {
-        "word": "good",
-        "base": 1.9,
-        "final": 1.9,
-        "negators": [],
-        "intensifiers": []
-      }
-    ]
-  },
-  {
-    "id": "neg/cv699_7773.txt",
-    "text": "okay , i just don't know why , but i seem to be getting this diversion to disney-made real-life actors movies . . . as \nwell as real-life acting tim allen movies . \ni couldn't even make it through \" the santa clause , \" so why did i even se...",
-    "gold": 0,
-    "pred": 1,
-    "pred_label": "positive",
-    "score": 11.9,
-    "matched_words": [
-      {
-        "word": "okay",
-        "base": 0.9,
-        "final": 0.9,
-        "negators": [],
-        "intensifiers": []
-      },
-      {
-        "word": "well",
-        "base": 1.1,
-        "final": 1.1,
-        "negators": [],
-        "intensifiers": []
-      },
-      {
-        "word": "like",
-        "base": 1.5,
-        "final": 1.5,
-        "negators": [],
-        "intensifiers": []
-      },
-      {
-        "word": "good",
-        "base": 1.9,
-        "final": 1.9,
-        "negators": [],
-        "intensifiers": []
-      },
-      {
-        "word": "aversion",
+        "word": "ruins",
         "base": -1.9,
         "final": -1.9,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
-        "word": "bad",
-        "base": -2.5,
-        "final": -2.5,
+        "word": "entertainment",
+        "base": 1.8,
+        "final": 1.8,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
-        "word": "well",
-        "base": 1.1,
-        "final": 1.1,
+        "word": "kill",
+        "base": -3.7,
+        "final": -3.7,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
-        "word": "excuse",
-        "base": 0.3,
-        "final": 0.3,
+        "word": "prepared",
+        "base": 0.9,
+        "final": 1.08,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [
+          "quite"
+        ],
+        "notes": []
       }
     ]
   },
@@ -203,14 +157,16 @@
     "gold": 0,
     "pred": 1,
     "pred_label": "positive",
-    "score": 9.34,
+    "score": 21.64,
+    "decision_note": "장문 판정: 100토큰당 +4.52 > 기준점 3.5",
     "matched_words": [
       {
         "word": "adventure",
         "base": 1.3,
         "final": 1.3,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "bad",
@@ -219,49 +175,56 @@
         "negators": [
           "wasn't"
         ],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "grossed",
         "base": -0.4,
         "final": -0.4,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "great",
         "base": 3.1,
         "final": 3.1,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "craze",
         "base": -0.6,
         "final": -0.6,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "inferior",
         "base": -1.7,
         "final": -1.7,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "original",
         "base": 1.3,
         "final": 1.3,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "bad",
         "base": -2.5,
         "final": -2.5,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       }
     ]
   },
@@ -272,55 +235,63 @@
     "pred": 1,
     "pred_label": "positive",
     "score": 7.9,
+    "decision_note": "장문 판정: 100토큰당 +4.32 > 기준점 3.5",
     "matched_words": [
       {
         "word": "grander",
         "base": 1.7,
         "final": 1.7,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "plays",
         "base": 1.0,
         "final": 1.0,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "dead",
         "base": -3.3,
         "final": -3.3,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "idealized",
         "base": 1.8,
         "final": 1.8,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "brave",
         "base": 2.4,
         "final": 2.4,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "nice",
         "base": 1.8,
         "final": 1.8,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "fascinating",
         "base": 2.5,
         "final": 2.5,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       }
     ]
   },
@@ -330,56 +301,64 @@
     "gold": 0,
     "pred": 1,
     "pred_label": "positive",
-    "score": 30.55,
+    "score": 40.2,
+    "decision_note": "장문 판정: 100토큰당 +4.17 > 기준점 3.5",
     "matched_words": [
       {
         "word": "best",
         "base": 3.2,
         "final": 3.2,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "unfortunately",
         "base": -1.4,
         "final": -1.4,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "great",
         "base": 3.1,
         "final": 3.1,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "triumph",
         "base": 2.1,
         "final": 2.1,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "win",
         "base": 2.8,
         "final": 2.8,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "hero",
         "base": 2.6,
         "final": 2.6,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "plays",
         "base": 1.0,
         "final": 1.0,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "hoping",
@@ -388,209 +367,158 @@
         "negators": [],
         "intensifiers": [
           "really"
-        ]
+        ],
+        "notes": []
       }
     ]
   },
   {
-    "id": "neg/cv523_18285.txt",
-    "text": "1989's \" major league \" was a delightful surprise . \ni didn't expect much of it when i decided to watch it on cable , but it proved to be fresh and funny . \nhowever , when the appeal of a movie is its freshness , the sequels are virtually g...",
-    "gold": 0,
-    "pred": 1,
-    "pred_label": "positive",
-    "score": 8.29,
+    "id": "pos/cv560_17175.txt",
+    "text": "oh god how many john grisham lawyer films we have been munundated with ! \nin a perfect world , \" a civil action \" would be a breath of fresh air . \nit's cynical about lawyers in a way that grisham isn't . \nit's romantic in the exact opposit...",
+    "gold": 1,
+    "pred": 0,
+    "pred_label": "negative",
+    "score": 50.58,
+    "decision_note": "장문 판정: 100토큰당 +2.69 <= 기준점 3.5",
     "matched_words": [
       {
-        "word": "delightful",
-        "base": 2.8,
-        "final": 2.8,
-        "negators": [],
-        "intensifiers": []
-      },
-      {
-        "word": "surprise",
+        "word": "god",
         "base": 1.1,
         "final": 1.1,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "perfect",
+        "base": 2.7,
+        "final": 2.7,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "fresh",
         "base": 1.3,
         "final": 1.3,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
-        "word": "funny",
-        "base": 1.9,
-        "final": 1.9,
+        "word": "cynical",
+        "base": -1.6,
+        "final": -1.6,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
-        "word": "certainly",
-        "base": 1.4,
-        "final": 1.4,
+        "word": "romantic",
+        "base": 1.7,
+        "final": 1.7,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "true",
         "base": 1.8,
         "final": 1.8,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
-        "word": "contradiction",
-        "base": -1.0,
-        "final": -1.0,
+        "word": "true",
+        "base": 1.8,
+        "final": 1.8,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
-        "word": "contradiction",
-        "base": -1.0,
-        "final": -1.0,
+        "word": "hell",
+        "base": -3.6,
+        "final": -3.6,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       }
     ]
   },
   {
-    "id": "neg/cv767_15673.txt",
-    "text": "everything about this ninth trek movie seems on the cheap , from the roger corman-grade special effects to its highly derivative and ugly ad campaign ( the poster is nearly identical to that of star trek vi : the undiscovered country ) . \nb...",
-    "gold": 0,
-    "pred": 1,
-    "pred_label": "positive",
-    "score": 2.29,
+    "id": "pos/cv004_11636.txt",
+    "text": "moviemaking is a lot like being the general manager of an nfl team in the post-salary cap era -- you've got to know how to allocate your resources . \nevery dollar spent on a free-agent defensive tackle is one less dollar than you can spend ...",
+    "gold": 1,
+    "pred": 0,
+    "pred_label": "negative",
+    "score": 6.99,
+    "decision_note": "장문 판정: 100토큰당 +0.96 <= 기준점 3.5",
     "matched_words": [
       {
-        "word": "special",
-        "base": 1.7,
-        "final": 1.7,
+        "word": "like",
+        "base": 1.5,
+        "final": 1.5,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
-        "word": "ugly",
-        "base": -2.3,
-        "final": -2.3,
+        "word": "defensive",
+        "base": 0.1,
+        "final": 0.1,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
-        "word": "failure",
-        "base": -2.3,
-        "final": -2.3,
+        "word": "safeties",
+        "base": 1.5,
+        "final": 1.5,
         "negators": [],
-        "intensifiers": []
-      },
-      {
-        "word": "solid",
-        "base": 0.6,
-        "final": 0.6,
-        "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "like",
         "base": 1.5,
         "final": 1.5,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
-        "word": "well",
-        "base": 1.1,
-        "final": 1.1,
+        "word": "huge",
+        "base": 1.3,
+        "final": 1.3,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
-        "word": "affected",
-        "base": -0.6,
-        "final": -0.6,
+        "word": "block",
+        "base": -1.9,
+        "final": -1.9,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
-        "word": "positive",
-        "base": 2.6,
-        "final": 2.6,
+        "word": "like",
+        "base": 1.5,
+        "final": 1.5,
         "negators": [],
-        "intensifiers": []
-      }
-    ]
-  },
-  {
-    "id": "neg/cv580_15681.txt",
-    "text": "after the recent animated debacles of , \" a rugrats movie , \" and \" a bug's life , \" i am seriously considering raising my highly negative rating on dreamworks' other insect film from october , \" antz . \" \ni hated that movie , and yet , it ...",
-    "gold": 0,
-    "pred": 1,
-    "pred_label": "positive",
-    "score": 7.19,
-    "matched_words": [
-      {
-        "word": "seriously",
-        "base": -0.7,
-        "final": -0.7,
-        "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
-        "word": "negative",
-        "base": -2.7,
-        "final": -3.78,
+        "word": "huge",
+        "base": 1.3,
+        "final": 1.3,
         "negators": [],
-        "intensifiers": [
-          "highly"
-        ]
-      },
-      {
-        "word": "hated",
-        "base": -3.2,
-        "final": -3.2,
-        "negators": [],
-        "intensifiers": []
-      },
-      {
-        "word": "better",
-        "base": 1.9,
-        "final": 2.66,
-        "negators": [],
-        "intensifiers": [
-          "so"
-        ]
-      },
-      {
-        "word": "hoped",
-        "base": 1.6,
-        "final": 1.6,
-        "negators": [],
-        "intensifiers": []
-      },
-      {
-        "word": "best",
-        "base": 3.2,
-        "final": 3.2,
-        "negators": [],
-        "intensifiers": []
-      },
-      {
-        "word": "wonderful",
-        "base": 2.7,
-        "final": 2.7,
-        "negators": [],
-        "intensifiers": []
-      },
-      {
-        "word": "dominating",
-        "base": -1.2,
-        "final": -1.2,
-        "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       }
     ]
   },
@@ -599,64 +527,73 @@
     "text": "upon taking a seat at the theater , and surveying the crowd , i soon realized that i was the only person under forty in the premises . \ni'm twenty-two , but have been accused of looking sixteen . \nyet as the film began , any consciousness o...",
     "gold": 1,
     "pred": 0,
-    "pred_label": "negative",
-    "score": -2.9,
+    "pred_label": "neutral",
+    "score": 0.0,
+    "decision_note": "",
     "matched_words": [
       {
         "word": "accused",
         "base": -1.2,
         "final": -1.2,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "troubled",
         "base": -2.0,
         "final": -2.0,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "friends",
         "base": 2.1,
         "final": 2.1,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "loss",
         "base": -1.3,
         "final": -1.3,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "tense",
         "base": -1.4,
         "final": -1.4,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "loving",
         "base": 2.9,
         "final": 2.9,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "best",
         "base": 3.2,
         "final": 3.2,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "problems",
         "base": -1.7,
         "final": -1.7,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       }
     ]
   },
@@ -666,63 +603,147 @@
     "gold": 1,
     "pred": 0,
     "pred_label": "negative",
-    "score": -7.71,
+    "score": -3.85,
+    "decision_note": "장문 판정: 100토큰당 -1.80 <= 기준점 3.5",
     "matched_words": [
       {
         "word": "war",
         "base": -2.9,
         "final": -2.9,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "horror",
         "base": -2.7,
         "final": -2.7,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "war",
         "base": -2.9,
         "final": -2.9,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "please",
         "base": 1.3,
         "final": 1.3,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "stunning",
         "base": 1.6,
         "final": 1.6,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "rescue",
         "base": 2.3,
         "final": 2.3,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "lost",
         "base": -1.3,
         "final": -1.3,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "war",
         "base": -2.9,
         "final": -2.9,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
+      }
+    ]
+  },
+  {
+    "id": "pos/cv769_8123.txt",
+    "text": "men in black is an explosive mix of science fiction , action , and comedy that hits the target in every possible way . \nalthough another alien movie , men in black succeeds in every way that independence day didn't , and towers above many o...",
+    "gold": 1,
+    "pred": 0,
+    "pred_label": "negative",
+    "score": 21.98,
+    "decision_note": "장문 판정: 100토큰당 +2.57 <= 기준점 3.5",
+    "matched_words": [
+      {
+        "word": "comedy",
+        "base": 1.5,
+        "final": 1.5,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "succeeds",
+        "base": 2.2,
+        "final": 2.2,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "brilliant",
+        "base": 2.8,
+        "final": 2.8,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "good",
+        "base": 1.9,
+        "final": 1.9,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "masterpiece",
+        "base": 3.5,
+        "final": 3.5,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "interesting",
+        "base": 1.7,
+        "final": 1.7,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "want",
+        "base": 0.3,
+        "final": 0.3,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "responsible",
+        "base": 1.3,
+        "final": 1.3,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
       }
     ]
   },
@@ -732,14 +753,16 @@
     "gold": 1,
     "pred": 0,
     "pred_label": "negative",
-    "score": -26.28,
+    "score": -18.18,
+    "decision_note": "장문 판정: 100토큰당 -1.92 <= 기준점 3.5",
     "matched_words": [
       {
         "word": "scream",
         "base": -1.7,
         "final": -1.7,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "clever",
@@ -750,117 +773,287 @@
         ],
         "intensifiers": [
           "quite"
-        ]
+        ],
+        "notes": []
       },
       {
         "word": "cutting",
         "base": -0.5,
         "final": -0.5,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "death",
         "base": -2.9,
         "final": -2.9,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "bloody",
         "base": -1.9,
         "final": -1.9,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "death",
         "base": -2.9,
         "final": -2.9,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "funny",
         "base": 1.9,
         "final": 1.9,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "offended",
         "base": -1.0,
         "final": -1.0,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       }
     ]
   },
   {
-    "id": "neg/cv801_26335.txt",
-    "text": "according to hitchcock and various other filmmakers , isolated motels , diners , gas stations and similar establishments in american southwest can be rather dangerous place for weary travellers . \nat the beginning of eye of the storm , 1991...",
-    "gold": 0,
-    "pred": 1,
-    "pred_label": "positive",
-    "score": 7.5,
+    "id": "pos/cv200_2915.txt",
+    "text": "a common complaint amongst film critics is \" why aren't there more literate scripts available ? \" \nquiz show gives signs of hope that the art of writing isn't dead in hollywood and that we need not only look to independent films for thought...",
+    "gold": 1,
+    "pred": 0,
+    "pred_label": "negative",
+    "score": 6.71,
+    "decision_note": "장문 판정: 100토큰당 +1.56 <= 기준점 3.5",
     "matched_words": [
       {
-        "word": "isolated",
-        "base": -1.3,
-        "final": -1.3,
+        "word": "complaint",
+        "base": -1.2,
+        "final": -1.2,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
-        "word": "dangerous",
-        "base": -2.1,
-        "final": -1.68,
+        "word": "critics",
+        "base": -1.2,
+        "final": -1.2,
         "negators": [],
-        "intensifiers": [
-          "rather"
-        ]
+        "intensifiers": [],
+        "notes": []
       },
       {
-        "word": "weary",
-        "base": -1.1,
-        "final": -1.1,
+        "word": "hope",
+        "base": 1.9,
+        "final": 1.9,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "dead",
+        "base": -3.3,
+        "final": 2.31,
+        "negators": [
+          "isn't"
+        ],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "thoughtful",
+        "base": 1.6,
+        "final": 1.6,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "thriller",
         "base": 0.4,
         "final": 0.4,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
-        "word": "murdered",
-        "base": -3.4,
-        "final": -3.4,
+        "word": "scandals",
+        "base": -2.2,
+        "final": -2.2,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "emptiness",
+        "base": -1.9,
+        "final": -1.9,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      }
+    ]
+  },
+  {
+    "id": "pos/cv334_10001.txt",
+    "text": "the booming introduction music finishes , and the camera sweeps over red mountains . \nwe see two figures looking over a barren , and very red landscape . \nthey kiss , then walk on . \none of the characters ( schwarzenegger ) slips , and fall...",
+    "gold": 1,
+    "pred": 0,
+    "pred_label": "negative",
+    "score": 21.13,
+    "decision_note": "장문 판정: 100토큰당 +2.55 <= 기준점 3.5",
+    "matched_words": [
+      {
+        "word": "kiss",
+        "base": 1.8,
+        "final": 1.8,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "played",
         "base": 1.4,
         "final": 1.4,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "dream",
+        "base": 1.0,
+        "final": 1.0,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "beautiful",
+        "base": 2.9,
+        "final": 2.9,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "played",
         "base": 1.4,
         "final": 1.4,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
-        "word": "abusive",
-        "base": -3.2,
-        "final": -3.2,
+        "word": "dreams",
+        "base": 1.7,
+        "final": 1.7,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "holiday",
+        "base": 1.7,
+        "final": 1.7,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "fan",
+        "base": 1.3,
+        "final": 1.3,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      }
+    ]
+  },
+  {
+    "id": "pos/cv490_17872.txt",
+    "text": "the thought-provoking question of tradition over morals is the subject directly at the core of \" leila , \" a powerfully articulated and subtle drama from famous iranian director dariush mehrjui , that is his first motion picture in a prospe...",
+    "gold": 1,
+    "pred": 0,
+    "pred_label": "negative",
+    "score": 8.44,
+    "decision_note": "장문 판정: 100토큰당 +0.66 <= 기준점 3.5",
+    "matched_words": [
+      {
+        "word": "thought-provoking",
+        "base": 2.2,
+        "final": 2.2,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "prosperous",
+        "base": 2.1,
+        "final": 2.1,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "gain",
+        "base": 2.4,
+        "final": 2.4,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "thanks",
+        "base": 1.9,
+        "final": 1.9,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "hand",
+        "base": 2.2,
+        "final": 2.2,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "doubt",
+        "base": -1.5,
+        "final": 1.05,
+        "negators": [
+          "no"
+        ],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "exclusive",
+        "base": 0.5,
+        "final": -0.5,
+        "negators": [
+          "no"
+        ],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "heartbreaking",
+        "base": -2.0,
+        "final": -2.0,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
       }
     ]
   },
@@ -870,42 +1063,48 @@
     "gold": 1,
     "pred": 0,
     "pred_label": "negative",
-    "score": -9.134,
+    "score": -6.538,
+    "decision_note": "장문 판정: 100토큰당 -0.60 <= 기준점 3.5",
     "matched_words": [
       {
         "word": "witch",
         "base": -1.5,
         "final": -1.5,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "kind",
         "base": 2.4,
         "final": 2.4,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "played",
         "base": 1.4,
         "final": 1.4,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "merit",
         "base": 1.8,
         "final": 1.8,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "scare",
         "base": -2.2,
         "final": -2.2,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "horror",
@@ -914,225 +1113,99 @@
         "negators": [],
         "intensifiers": [
           "most"
-        ]
+        ],
+        "notes": []
       },
       {
         "word": "success",
         "base": 2.7,
         "final": 2.7,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "suspect",
         "base": -1.2,
         "final": -1.2,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       }
     ]
   },
   {
-    "id": "neg/cv288_20212.txt",
-    "text": "the 13th warrior reeks so badly of melodrama and poor acting that it carries a worst scent than a canine's least appetizing residue . \nthe best part of the film would be a close contest between the closing credits and a brief moment in the ...",
-    "gold": 0,
-    "pred": 1,
-    "pred_label": "positive",
-    "score": 1.22,
-    "matched_words": [
-      {
-        "word": "badly",
-        "base": -2.1,
-        "final": -2.94,
-        "negators": [],
-        "intensifiers": [
-          "so"
-        ]
-      },
-      {
-        "word": "poor",
-        "base": -2.1,
-        "final": -2.1,
-        "negators": [],
-        "intensifiers": []
-      },
-      {
-        "word": "worst",
-        "base": -3.1,
-        "final": -3.1,
-        "negators": [],
-        "intensifiers": []
-      },
-      {
-        "word": "best",
-        "base": 3.2,
-        "final": 3.2,
-        "negators": [],
-        "intensifiers": []
-      },
-      {
-        "word": "credits",
-        "base": 1.5,
-        "final": 1.5,
-        "negators": [],
-        "intensifiers": []
-      },
-      {
-        "word": "hope",
-        "base": 1.9,
-        "final": 1.9,
-        "negators": [],
-        "intensifiers": []
-      },
-      {
-        "word": "credits",
-        "base": 1.5,
-        "final": 1.5,
-        "negators": [],
-        "intensifiers": []
-      },
-      {
-        "word": "awful",
-        "base": -2.0,
-        "final": -2.0,
-        "negators": [],
-        "intensifiers": []
-      }
-    ]
-  },
-  {
-    "id": "neg/cv884_15230.txt",
-    "text": "for those interested in the true spirit of moviemaking - or what's left of it in mainstream hollywood - movie which are star vehicles are terrible things . \nas a rule , the ignore general principles of cinema because they are not made to ad...",
-    "gold": 0,
-    "pred": 1,
-    "pred_label": "positive",
-    "score": 3.44,
-    "matched_words": [
-      {
-        "word": "interested",
-        "base": 1.7,
-        "final": 1.7,
-        "negators": [],
-        "intensifiers": []
-      },
-      {
-        "word": "true",
-        "base": 1.8,
-        "final": 1.8,
-        "negators": [],
-        "intensifiers": []
-      },
-      {
-        "word": "spirit",
-        "base": 0.7,
-        "final": 0.7,
-        "negators": [],
-        "intensifiers": []
-      },
-      {
-        "word": "terrible",
-        "base": -2.1,
-        "final": -2.1,
-        "negators": [],
-        "intensifiers": []
-      },
-      {
-        "word": "ignore",
-        "base": -1.5,
-        "final": -1.5,
-        "negators": [],
-        "intensifiers": []
-      },
-      {
-        "word": "hand",
-        "base": 2.2,
-        "final": 2.2,
-        "negators": [],
-        "intensifiers": []
-      },
-      {
-        "word": "matter",
-        "base": 0.1,
-        "final": -0.1,
-        "negators": [
-          "doesn't"
-        ],
-        "intensifiers": []
-      },
-      {
-        "word": "plays",
-        "base": 1.0,
-        "final": 1.0,
-        "negators": [],
-        "intensifiers": []
-      }
-    ]
-  },
-  {
-    "id": "neg/cv432_15873.txt",
-    "text": "robin williams , this time without a beard , returns to drama in this sloppy , sickly sweet fantasy with few redeeming features apart from the incredible effects . \nhe plays chris nielsen , who meets annie ( annabella sciora ) and promptly ...",
-    "gold": 0,
-    "pred": 1,
-    "pred_label": "positive",
-    "score": 2.87,
+    "id": "pos/cv499_10658.txt",
+    "text": "towards the middle of \" the sweet hereafter , \" a crowded school bus skids on an icy road surface as it rounds a bend , careens through the steel guard rail , and disappears out of sight . \nthen , in long shot , we see the vehicle slowly sl...",
+    "gold": 1,
+    "pred": 0,
+    "pred_label": "negative",
+    "score": 15.33,
+    "decision_note": "장문 판정: 100토큰당 +2.98 <= 기준점 3.5",
     "matched_words": [
       {
         "word": "sweet",
         "base": 2.0,
         "final": 2.0,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
-        "word": "plays",
-        "base": 1.0,
-        "final": 1.0,
+        "word": "disappears",
+        "base": -1.4,
+        "final": -1.4,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
-        "word": "great",
-        "base": 3.1,
-        "final": 3.1,
+        "word": "like",
+        "base": 1.5,
+        "final": 1.5,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
-        "word": "sadly",
-        "base": -1.8,
-        "final": -1.8,
+        "word": "bright",
+        "base": 1.9,
+        "final": 1.9,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
-        "word": "die",
-        "base": -2.9,
-        "final": -2.9,
+        "word": "appreciate",
+        "base": 1.7,
+        "final": 1.7,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
-        "word": "crash",
-        "base": -1.7,
-        "final": -1.7,
+        "word": "sweet",
+        "base": 2.0,
+        "final": 2.0,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
-        "word": "worse",
-        "base": -2.1,
-        "final": 1.47,
-        "negators": [
-          "couldn't"
-        ],
-        "intensifiers": []
-      },
-      {
-        "word": "killed",
-        "base": -3.5,
-        "final": -3.5,
+        "word": "screaming",
+        "base": -1.6,
+        "final": -1.6,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "terrified",
+        "base": -3.0,
+        "final": -3.0,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
       }
     ]
   },
@@ -1142,14 +1215,16 @@
     "gold": 0,
     "pred": 1,
     "pred_label": "positive",
-    "score": 8.63,
+    "score": 11.13,
+    "decision_note": "장문 판정: 100토큰당 +5.23 > 기준점 3.5",
     "matched_words": [
       {
         "word": "thought-provoking",
         "base": 2.2,
         "final": 2.2,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "funny",
@@ -1158,21 +1233,24 @@
         "negators": [],
         "intensifiers": [
           "really"
-        ]
+        ],
+        "notes": []
       },
       {
         "word": "successful",
         "base": 2.8,
         "final": 2.8,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "best",
         "base": 3.2,
         "final": 3.2,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "stupid",
@@ -1181,28 +1259,111 @@
         "negators": [
           "without"
         ],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "drown",
         "base": -2.7,
         "final": -2.7,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "important",
         "base": 0.8,
         "final": 0.8,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "miserable",
         "base": -2.2,
         "final": -2.2,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
+      }
+    ]
+  },
+  {
+    "id": "pos/cv414_10518.txt",
+    "text": "jackie brown entered theaters with little fanfare and a lot of expectation . \neven though advance publicity on this one was fairly limited , the audiences waited for the showings with heightened anticipation . \nthis is , after all , the fir...",
+    "gold": 1,
+    "pred": 0,
+    "pred_label": "negative",
+    "score": 28.75,
+    "decision_note": "장문 판정: 100토큰당 +2.20 <= 기준점 3.5",
+    "matched_words": [
+      {
+        "word": "limited",
+        "base": -0.9,
+        "final": -0.72,
+        "negators": [],
+        "intensifiers": [
+          "fairly"
+        ],
+        "notes": []
+      },
+      {
+        "word": "anticipation",
+        "base": 0.4,
+        "final": 0.4,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "touted",
+        "base": -0.2,
+        "final": -0.28,
+        "negators": [],
+        "intensifiers": [
+          "highly"
+        ],
+        "notes": []
+      },
+      {
+        "word": "help",
+        "base": 1.7,
+        "final": 1.7,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "true",
+        "base": 1.8,
+        "final": 1.8,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "gaining",
+        "base": 1.8,
+        "final": 1.8,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "credits",
+        "base": 1.5,
+        "final": 1.5,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "gun",
+        "base": -1.4,
+        "final": -1.4,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
       }
     ]
   },
@@ -1212,63 +1373,72 @@
     "gold": 0,
     "pred": 1,
     "pred_label": "positive",
-    "score": 25.9,
+    "score": 27.4,
+    "decision_note": "장문 판정: 100토큰당 +5.02 > 기준점 3.5",
     "matched_words": [
       {
         "word": "wasted",
         "base": -2.2,
         "final": -2.2,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "nice",
         "base": 1.8,
         "final": 1.8,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "care",
         "base": 2.2,
         "final": 2.2,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "heroin",
         "base": -2.2,
         "final": -2.2,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "love",
         "base": 3.2,
         "final": 3.2,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "awarded",
         "base": 1.7,
         "final": 1.7,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "grant",
         "base": 1.5,
         "final": 1.5,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "promoted",
         "base": 1.8,
         "final": 1.8,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       }
     ]
   },
@@ -1278,42 +1448,48 @@
     "gold": 1,
     "pred": 0,
     "pred_label": "negative",
-    "score": -36.56,
+    "score": -53.09,
+    "decision_note": "장문 판정: 100토큰당 -6.61 <= 기준점 3.5",
     "matched_words": [
       {
         "word": "warning",
         "base": -1.4,
         "final": -1.4,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "powerful",
         "base": 1.8,
         "final": 1.8,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "disturbing",
         "base": -2.3,
         "final": -2.3,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "accomplishes",
         "base": 1.7,
         "final": 1.7,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "credits",
         "base": 1.5,
         "final": 1.5,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "denying",
@@ -1322,21 +1498,24 @@
         "negators": [
           "no"
         ],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "thriller",
         "base": 0.4,
         "final": 0.4,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "thrilled",
         "base": 1.9,
         "final": 1.9,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       }
     ]
   },
@@ -1346,129 +1525,72 @@
     "gold": 0,
     "pred": 1,
     "pred_label": "positive",
-    "score": 33.25,
+    "score": 33.24,
+    "decision_note": "장문 판정: 100토큰당 +5.35 > 기준점 3.5",
     "matched_words": [
       {
         "word": "amazed",
         "base": 2.2,
         "final": 2.2,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "like",
         "base": 1.5,
         "final": 1.5,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "waste",
         "base": -1.8,
         "final": -1.8,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "talent",
         "base": 1.8,
         "final": 1.8,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "beautifully",
         "base": 2.7,
         "final": 2.7,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "well",
         "base": 1.1,
         "final": 1.1,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "well",
         "base": 1.1,
         "final": 1.1,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "insipid",
         "base": -2.0,
         "final": -2.0,
         "negators": [],
-        "intensifiers": []
-      }
-    ]
-  },
-  {
-    "id": "neg/cv545_12848.txt",
-    "text": "this movie about two dysfunctional families never really gets off the ground , despite some good performances from a basically competent cast . \neddie ( sean penn ) and maureen ( robin wright penn ) are a not-so-happily married couple down ...",
-    "gold": 0,
-    "pred": 1,
-    "pred_label": "positive",
-    "score": 6.25,
-    "matched_words": [
-      {
-        "word": "good",
-        "base": 1.9,
-        "final": 1.9,
-        "negators": [],
-        "intensifiers": []
-      },
-      {
-        "word": "competent",
-        "base": 1.3,
-        "final": 1.3,
-        "negators": [],
-        "intensifiers": []
-      },
-      {
-        "word": "luck",
-        "base": 2.0,
-        "final": 2.0,
-        "negators": [],
-        "intensifiers": []
-      },
-      {
-        "word": "best",
-        "base": 3.2,
-        "final": 3.2,
-        "negators": [],
-        "intensifiers": []
-      },
-      {
-        "word": "friend",
-        "base": 2.2,
-        "final": 2.2,
-        "negators": [],
-        "intensifiers": []
-      },
-      {
-        "word": "share",
-        "base": 1.2,
-        "final": 1.2,
-        "negators": [],
-        "intensifiers": []
-      },
-      {
-        "word": "odd",
-        "base": -1.3,
-        "final": -1.3,
-        "negators": [],
-        "intensifiers": []
-      },
-      {
-        "word": "promises",
-        "base": 1.6,
-        "final": 1.6,
-        "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       }
     ]
   },
@@ -1478,263 +1600,72 @@
     "gold": 1,
     "pred": 0,
     "pred_label": "negative",
-    "score": -17.92,
+    "score": -15.54,
+    "decision_note": "장문 판정: 100토큰당 -3.77 <= 기준점 3.5",
     "matched_words": [
       {
         "word": "like",
         "base": 1.5,
         "final": 1.5,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "award",
         "base": 2.5,
         "final": 2.5,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "winner",
         "base": 2.8,
         "final": 2.8,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "award",
         "base": 2.5,
         "final": 2.5,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "sadly",
         "base": -1.8,
         "final": -1.8,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "nicely",
         "base": 1.9,
         "final": 1.9,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "thriller",
         "base": 0.4,
         "final": 0.4,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "traumatic",
         "base": -2.7,
         "final": -2.7,
         "negators": [],
-        "intensifiers": []
-      }
-    ]
-  },
-  {
-    "id": "neg/cv187_14112.txt",
-    "text": "54 is dull , perfunctory , uninspired , and boring . \na greater writer might have created a lyrical sentence for each of those adjectives , flowing in lovely arangements with soaring metaphors . \ni , however , would rather cut to the chase ...",
-    "gold": 0,
-    "pred": 1,
-    "pred_label": "positive",
-    "score": 26.03,
-    "matched_words": [
-      {
-        "word": "dull",
-        "base": -1.7,
-        "final": -1.7,
-        "negators": [],
-        "intensifiers": []
-      },
-      {
-        "word": "boring",
-        "base": -1.3,
-        "final": -1.3,
-        "negators": [],
-        "intensifiers": []
-      },
-      {
-        "word": "greater",
-        "base": 1.5,
-        "final": 1.5,
-        "negators": [],
-        "intensifiers": []
-      },
-      {
-        "word": "created",
-        "base": 1.0,
-        "final": 1.0,
-        "negators": [],
-        "intensifiers": []
-      },
-      {
-        "word": "sentence",
-        "base": 0.3,
-        "final": 0.3,
-        "negators": [],
-        "intensifiers": []
-      },
-      {
-        "word": "lovely",
-        "base": 2.8,
-        "final": 2.8,
-        "negators": [],
-        "intensifiers": []
-      },
-      {
-        "word": "cut",
-        "base": -1.1,
-        "final": -0.88,
-        "negators": [],
-        "intensifiers": [
-          "rather"
-        ]
-      },
-      {
-        "word": "dull",
-        "base": -1.7,
-        "final": -1.7,
-        "negators": [],
-        "intensifiers": []
-      }
-    ]
-  },
-  {
-    "id": "neg/cv323_29633.txt",
-    "text": "plot : a rich psychiatrist with a great home life gets his cute daughter kidnapped by some bad guys who want him to extract some information from the mind of one of his nutty patients . \nof course , the patient is not cooperative and the do...",
-    "gold": 0,
-    "pred": 1,
-    "pred_label": "positive",
-    "score": 2.85,
-    "matched_words": [
-      {
-        "word": "rich",
-        "base": 2.6,
-        "final": 2.6,
-        "negators": [],
-        "intensifiers": []
-      },
-      {
-        "word": "great",
-        "base": 3.1,
-        "final": 3.1,
-        "negators": [],
-        "intensifiers": []
-      },
-      {
-        "word": "cute",
-        "base": 2.0,
-        "final": 2.0,
-        "negators": [],
-        "intensifiers": []
-      },
-      {
-        "word": "bad",
-        "base": -2.5,
-        "final": -2.5,
-        "negators": [],
-        "intensifiers": []
-      },
-      {
-        "word": "want",
-        "base": 0.3,
-        "final": 0.3,
-        "negators": [],
-        "intensifiers": []
-      },
-      {
-        "word": "kill",
-        "base": -3.7,
-        "final": -3.7,
-        "negators": [],
-        "intensifiers": []
-      },
-      {
-        "word": "pretty",
-        "base": 2.2,
-        "final": 2.2,
-        "negators": [],
-        "intensifiers": []
-      },
-      {
-        "word": "good",
-        "base": 1.9,
-        "final": 1.9,
-        "negators": [],
-        "intensifiers": []
-      }
-    ]
-  },
-  {
-    "id": "neg/cv375_9932.txt",
-    "text": "you would think that this film's dismal failure would be due to american filmmakers getting hold of a brilliant british comedy and \" americanizing \" it . \nyou'd be wrong , since full blame can be placed on the very folks who wrote and creat...",
-    "gold": 0,
-    "pred": 1,
-    "pred_label": "positive",
-    "score": 11.6,
-    "matched_words": [
-      {
-        "word": "dismal",
-        "base": -3.0,
-        "final": -3.0,
-        "negators": [],
-        "intensifiers": []
-      },
-      {
-        "word": "failure",
-        "base": -2.3,
-        "final": -2.3,
-        "negators": [],
-        "intensifiers": []
-      },
-      {
-        "word": "brilliant",
-        "base": 2.8,
-        "final": 2.8,
-        "negators": [],
-        "intensifiers": []
-      },
-      {
-        "word": "comedy",
-        "base": 1.5,
-        "final": 1.5,
-        "negators": [],
-        "intensifiers": []
-      },
-      {
-        "word": "wrong",
-        "base": -2.1,
-        "final": -2.1,
-        "negators": [],
-        "intensifiers": []
-      },
-      {
-        "word": "blame",
-        "base": -1.4,
-        "final": -1.4,
-        "negators": [],
-        "intensifiers": []
-      },
-      {
-        "word": "created",
-        "base": 1.0,
-        "final": 1.0,
-        "negators": [],
-        "intensifiers": []
-      },
-      {
-        "word": "favor",
-        "base": 1.7,
-        "final": 1.7,
-        "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       }
     ]
   },
@@ -1744,63 +1675,151 @@
     "gold": 0,
     "pred": 1,
     "pred_label": "positive",
-    "score": 32.51,
+    "score": 41.01,
+    "decision_note": "장문 판정: 100토큰당 +5.28 > 기준점 3.5",
     "matched_words": [
       {
         "word": "love",
         "base": 3.2,
         "final": 3.2,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "great",
         "base": 3.1,
         "final": 3.1,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "like",
         "base": 1.5,
         "final": 1.5,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "lost",
         "base": -1.3,
         "final": -1.3,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "awesome",
         "base": 3.1,
         "final": 3.1,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "talent",
         "base": 1.8,
         "final": 1.8,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "entertainment",
         "base": 1.8,
         "final": 1.8,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "lower",
         "base": -1.2,
         "final": -1.2,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
+      }
+    ]
+  },
+  {
+    "id": "pos/cv287_15900.txt",
+    "text": "written by mark rosenthal and lawrence konner \nstarring charlize theron , bill paxton , david paymer \nas reviewed by james brundage \ni'm beginning to get fed up . \nover my four years as a critic , the thing which has kept me going is the mo...",
+    "gold": 1,
+    "pred": 0,
+    "pred_label": "negative",
+    "score": 4.07,
+    "decision_note": "장문 판정: 100토큰당 +0.99 <= 기준점 3.5",
+    "matched_words": [
+      {
+        "word": "critic",
+        "base": -1.1,
+        "final": -1.1,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "good",
+        "base": 1.9,
+        "final": 1.9,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "bad",
+        "base": -2.5,
+        "final": -2.5,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "terrible",
+        "base": -2.1,
+        "final": -3.15,
+        "negators": [],
+        "intensifiers": [
+          "truly"
+        ],
+        "notes": []
+      },
+      {
+        "word": "loathe",
+        "base": -2.2,
+        "final": -3.08,
+        "negators": [],
+        "intensifiers": [
+          "so"
+        ],
+        "notes": []
+      },
+      {
+        "word": "bad",
+        "base": -2.5,
+        "final": -2.5,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "bad",
+        "base": -2.5,
+        "final": -2.5,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "fun",
+        "base": 2.3,
+        "final": 2.3,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
       }
     ]
   },
@@ -1810,129 +1829,147 @@
     "gold": 0,
     "pred": 1,
     "pred_label": "positive",
-    "score": 30.23,
+    "score": 40.83,
+    "decision_note": "장문 판정: 100토큰당 +7.19 > 기준점 3.5",
     "matched_words": [
       {
         "word": "won",
         "base": 2.7,
         "final": 2.7,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "interrupted",
         "base": -1.2,
         "final": -1.2,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "friend",
         "base": 2.2,
         "final": 2.2,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "strikes",
         "base": -1.5,
         "final": -1.5,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "growing",
         "base": 0.7,
         "final": 0.7,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "tired",
         "base": -1.9,
         "final": -1.9,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "winners",
         "base": 2.1,
         "final": 2.1,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "conflict",
         "base": -1.3,
         "final": -1.3,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       }
     ]
   },
   {
-    "id": "neg/cv532_6495.txt",
-    "text": "this is crap , but , honestly , what older american audience is going to be able to resist seeing jack lemmon and james garner as bicker- ing ex-presidents ? \nespecially when their supporting players in- clude dan aykroyd as the current com...",
-    "gold": 0,
-    "pred": 1,
-    "pred_label": "positive",
-    "score": 5.76,
+    "id": "pos/cv965_26071.txt",
+    "text": "in many ways , \" twotg \" does for tough-guy movies what la confidential did for police stories . \nthere's savviness in its writing and a mature patience in allowing the material to unfold . \nbut , i suppose , we wouldn't expect less from ch...",
+    "gold": 1,
+    "pred": 0,
+    "pred_label": "negative",
+    "score": -0.08,
+    "decision_note": "장문 판정: 100토큰당 -0.01 <= 기준점 3.5",
     "matched_words": [
       {
-        "word": "crap",
-        "base": -1.6,
-        "final": -1.6,
+        "word": "mature",
+        "base": 1.8,
+        "final": 1.8,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
-        "word": "honestly",
+        "word": "responsible",
+        "base": 1.3,
+        "final": 1.3,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "giving",
+        "base": 1.4,
+        "final": 1.4,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "suspects",
+        "base": -1.4,
+        "final": -1.4,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "talents",
         "base": 2.0,
         "final": 2.0,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
-        "word": "supporting",
-        "base": 1.9,
-        "final": 1.9,
+        "word": "bloody",
+        "base": -1.9,
+        "final": -1.9,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
-        "word": "perfect",
-        "base": 2.7,
-        "final": 2.7,
+        "word": "intellectual",
+        "base": 2.3,
+        "final": 2.3,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
-        "word": "fit",
-        "base": 1.5,
-        "final": 1.5,
+        "word": "tough",
+        "base": -0.5,
+        "final": -0.5,
         "negators": [],
-        "intensifiers": []
-      },
-      {
-        "word": "holiday",
-        "base": 1.7,
-        "final": 1.7,
-        "negators": [],
-        "intensifiers": []
-      },
-      {
-        "word": "fine",
-        "base": 0.8,
-        "final": 0.8,
-        "negators": [],
-        "intensifiers": []
-      },
-      {
-        "word": "alone",
-        "base": -1.0,
-        "final": -1.0,
-        "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       }
     ]
   },
@@ -1942,63 +1979,311 @@
     "gold": 0,
     "pred": 1,
     "pred_label": "positive",
-    "score": 26.4,
+    "score": 27.9,
+    "decision_note": "장문 판정: 100토큰당 +7.84 > 기준점 3.5",
     "matched_words": [
       {
         "word": "woo",
         "base": 2.1,
         "final": 2.1,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "love",
         "base": 3.2,
         "final": 3.2,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "friends",
         "base": 2.1,
         "final": 2.1,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "allow",
         "base": 0.9,
         "final": 0.9,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "laughed",
         "base": 2.0,
         "final": 2.0,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "love",
         "base": 3.2,
         "final": 3.2,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "matters",
         "base": 0.1,
         "final": 0.1,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
       },
       {
         "word": "worse",
         "base": -2.1,
         "final": -2.1,
         "negators": [],
-        "intensifiers": []
+        "intensifiers": [],
+        "notes": []
+      }
+    ]
+  },
+  {
+    "id": "pos/cv507_9220.txt",
+    "text": "capsule : side-splitting comedy that follows its own merciless logic almost through to the end . . . \nbut not without providing a good deal of genuine laughs . \nmost comedies these days have one flaw . \nthey're not funny . \nthey think they'...",
+    "gold": 1,
+    "pred": 0,
+    "pred_label": "negative",
+    "score": 6.31,
+    "decision_note": "장문 판정: 100토큰당 +0.91 <= 기준점 3.5",
+    "matched_words": [
+      {
+        "word": "comedy",
+        "base": 1.5,
+        "final": 1.5,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "good",
+        "base": 1.9,
+        "final": -1.9,
+        "negators": [
+          "without"
+        ],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "laughs",
+        "base": 2.2,
+        "final": 2.2,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "comedies",
+        "base": 1.7,
+        "final": 2.21,
+        "negators": [],
+        "intensifiers": [
+          "most"
+        ],
+        "notes": []
+      },
+      {
+        "word": "funny",
+        "base": 1.9,
+        "final": -1.9,
+        "negators": [
+          "not"
+        ],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "funny",
+        "base": 1.9,
+        "final": 1.9,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "good",
+        "base": 1.9,
+        "final": 1.9,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "funny",
+        "base": 1.9,
+        "final": 1.9,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      }
+    ]
+  },
+  {
+    "id": "pos/cv842_5866.txt",
+    "text": "if beavis and butthead had a favorite movie , from dusk till dawn would probably be it . \nscripted by quentin tarantino and directed by robert rodriguez ( desperado ) , the movie panders to the very worst in sex and violence -- and is incre...",
+    "gold": 1,
+    "pred": 0,
+    "pred_label": "negative",
+    "score": 0.45,
+    "decision_note": "장문 판정: 100토큰당 +0.07 <= 기준점 3.5",
+    "matched_words": [
+      {
+        "word": "favorite",
+        "base": 2.0,
+        "final": 2.0,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "worst",
+        "base": -3.1,
+        "final": -4.65,
+        "negators": [],
+        "intensifiers": [
+          "very"
+        ],
+        "notes": []
+      },
+      {
+        "word": "violence",
+        "base": -3.1,
+        "final": -3.1,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "fun",
+        "base": 2.3,
+        "final": 3.68,
+        "negators": [],
+        "intensifiers": [
+          "incredibly"
+        ],
+        "notes": []
+      },
+      {
+        "word": "crime",
+        "base": -2.5,
+        "final": -2.5,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "criminal",
+        "base": -2.4,
+        "final": -2.4,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "gun",
+        "base": -1.4,
+        "final": -1.4,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "hand",
+        "base": 2.2,
+        "final": 2.2,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      }
+    ]
+  },
+  {
+    "id": "neg/cv760_8977.txt",
+    "text": "when considering david fincher's latest film , \" the game \" , four words come to mind . \n \" don't believe the hype . \" \nthis michael douglas vehicle , from the director of \" seven \" , isn't nearly as clever or innovatively suspenseful as it...",
+    "gold": 0,
+    "pred": 1,
+    "pred_label": "positive",
+    "score": 39.23,
+    "decision_note": "장문 판정: 100토큰당 +3.88 > 기준점 3.5",
+    "matched_words": [
+      {
+        "word": "clever",
+        "base": 2.0,
+        "final": -2.0,
+        "negators": [
+          "isn't"
+        ],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "doubt",
+        "base": -1.5,
+        "final": 1.05,
+        "negators": [
+          "no"
+        ],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "riveting",
+        "base": 2.8,
+        "final": 2.8,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "jaded",
+        "base": -1.6,
+        "final": -1.6,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "opportunity",
+        "base": 1.8,
+        "final": 1.8,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "special",
+        "base": 1.7,
+        "final": 1.7,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "gift",
+        "base": 1.9,
+        "final": 1.9,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
+      },
+      {
+        "word": "fun",
+        "base": 2.3,
+        "final": 2.3,
+        "negators": [],
+        "intensifiers": [],
+        "notes": []
       }
     ]
   }

@@ -1,0 +1,57 @@
+{
+  "total_sentences": 30,
+  "aspect_detection": {
+    "tp": 44,
+    "fp": 2,
+    "fn": 3,
+    "precision": 0.9565,
+    "recall": 0.9362,
+    "f1": 0.9462
+  },
+  "polarity_accuracy_on_detected": 1.0,
+  "sentence_exact_match": 0.8667,
+  "failures": [
+    {
+      "id": "asp_07",
+      "text": "가격이 저렴하고 양도 많아서 좋아요",
+      "expected": {
+        "가격": "positive",
+        "양": "positive"
+      },
+      "predicted": {
+        "가격": "positive"
+      }
+    },
+    {
+      "id": "asp_20",
+      "text": "음악이 장면과 잘 어울려서 감동적이었다",
+      "expected": {
+        "음악": "positive"
+      },
+      "predicted": {
+        "음악": "positive",
+        "영상": "positive"
+      }
+    },
+    {
+      "id": "asp_27",
+      "text": "배우는 좋은데 각본이 형편없다",
+      "expected": {
+        "연기": "positive",
+        "스토리": "negative"
+      },
+      "predicted": {
+        "전체": "positive",
+        "스토리": "negative"
+      }
+    },
+    {
+      "id": "asp_30",
+      "text": "시간 가는 줄 모르고 봤다",
+      "expected": {
+        "전체": "positive"
+      },
+      "predicted": {}
+    }
+  ]
+}
