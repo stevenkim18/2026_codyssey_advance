@@ -62,10 +62,12 @@ EMAIL_PATTERN = re.compile(
 # TLD 뒤에 붙는 조사('회사.한국으로')는 매칭에 포함되지 않는다.
 EMAIL_IDN_PATTERN = re.compile(
     r"""
-    (?:(?<=^)|(?<=[\s:<(\[,;'"]))
-    (?P<local>[가-힣A-Za-z0-9][가-힣A-Za-z0-9._-]*)
+    (?:(?<=^)|(?<=[\s:<(\[,;'"]))                        # 앞쪽 경계: 문장 시작 또는 구분자 뒤만 허용
+    (?P<local>[가-힣A-Za-z0-9][가-힣A-Za-z0-9._-]*)       # 캡처(local): 한글/영숫자 시작 + 0회 이상 반복
     @
-    (?P<domain>(?:[가-힣A-Za-z0-9](?:[가-힣A-Za-z0-9-]*[가-힣A-Za-z0-9])?\.)+한국)
+    (?P<domain>                                          # 캡처(domain): 도메인 레이블 1회 이상(+) + '한국' TLD
+        (?:[가-힣A-Za-z0-9](?:[가-힣A-Za-z0-9-]*[가-힣A-Za-z0-9])?\.)+한국
+    )
     """,
     re.VERBOSE,
 )
@@ -73,10 +75,10 @@ EMAIL_IDN_PATTERN = re.compile(
 # 난독화 이메일: '[at]', '(at)', '[dot]', '(dot)'처럼 괄호로 감싼 치환어만 인정한다.
 EMAIL_OBFUSCATED_PATTERN = re.compile(
     r"""
-    (?<![A-Za-z0-9._%+-])
-    (?P<local>[A-Za-z0-9][A-Za-z0-9._%+-]*)
-    \s*[\[(]\s*at\s*[\])]\s*
-    (?P<domain>
+    (?<![A-Za-z0-9._%+-])                                # 앞쪽 경계: 이메일 문자 연속 금지
+    (?P<local>[A-Za-z0-9][A-Za-z0-9._%+-]*)              # 캡처(local): 로컬파트 (1자 + 0회 이상 반복)
+    \s*[\[(]\s*at\s*[\])]\s*                             # 괄호로 감싼 'at' 치환자 + 선택 공백(\s*)
+    (?P<domain>                                          # 캡처(domain): 레이블 + ('[dot]'|'.' + 레이블) 1회 이상(+)
         [A-Za-z0-9-]+
         (?:\s*(?:[\[(]\s*dot\s*[\])]|\.)\s*[A-Za-z0-9-]+)+
     )
@@ -142,7 +144,14 @@ _KO_DIGIT_MAP: dict[str, str] = {
 }
 _KO_DIGIT_CLASS = "[공영일이삼사오육륙칠팔구]"
 PHONE_HANGUL_PATTERN = re.compile(
-    rf"(?<![가-힣])(?P<a>{_KO_DIGIT_CLASS}{{2,3}})-(?P<b>{_KO_DIGIT_CLASS}{{3,4}})-(?P<c>{_KO_DIGIT_CLASS}{{4}})(?![가-힣]*\d)"
+    rf"""
+    (?<![가-힣])                          # 앞쪽 경계: 일반 한글 단어 내부 매칭 금지
+    (?P<a>{_KO_DIGIT_CLASS}{{2,3}})-      # 캡처(a): 지역/식별번호 2~3자리({{2,3}})
+    (?P<b>{_KO_DIGIT_CLASS}{{3,4}})-      # 캡처(b): 국번 3~4자리({{3,4}})
+    (?P<c>{_KO_DIGIT_CLASS}{{4}})         # 캡처(c): 가입자번호 정확히 4자리({{4}})
+    (?![가-힣]*\d)                        # 뒤쪽 경계: 한글+숫자 결합 식별자 제외
+    """,
+    re.VERBOSE,
 )
 
 
@@ -297,13 +306,13 @@ _KO_NUM_DIGITS: dict[str, int] = {
 _KO_NUM_CHARS = "[일이삼사오육륙칠팔구십백천만억조]"
 AMOUNT_HANGUL_PATTERN = re.compile(
     rf"""
-    (?<![가-힣])
-    (?P<expr>
-        (?!(?:조|억)\s*원)                         # '조원', '억원' 단독 제외
-        {_KO_NUM_CHARS}*[십백천만억조]{_KO_NUM_CHARS}*  # 단위 글자 최소 1개
-        (?:\s+{_KO_NUM_CHARS}*[십백천만억조]{_KO_NUM_CHARS}*)*
+    (?<![가-힣])                                          # 앞쪽 경계: '회사원'·'공무원' 등 단어 내부 매칭 금지
+    (?P<expr>                                             # 캡처(expr): 순한글 수사 금액 본문
+        (?!(?:조|억)\s*원)                                 # 부정 전방탐색: '조원', '억원' 단독 제외
+        {_KO_NUM_CHARS}*[십백천만억조]{_KO_NUM_CHARS}*      # 단위 글자 최소 1개 포함(*로 앞뒤 수사 허용)
+        (?:\s+{_KO_NUM_CHARS}*[십백천만억조]{_KO_NUM_CHARS}*)*  # 공백 구분 추가 단위 구간 0회 이상(*)
     )
-    \s*원{_WON_TAIL_GUARD}
+    \s*원{_WON_TAIL_GUARD}                                # '원' + 뒤쪽 일반명사 금지 부정 전방탐색
     """,
     re.VERBOSE,
 )

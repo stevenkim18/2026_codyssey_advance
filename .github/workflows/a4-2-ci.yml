@@ -1,0 +1,51 @@
+name: A4-2 Tests
+
+on:
+  push:
+    paths:
+      - "projects/a4-2-information-sentiment/**"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".github/workflows/a4-2-ci.yml"
+  pull_request:
+    paths:
+      - "projects/a4-2-information-sentiment/**"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".github/workflows/a4-2-ci.yml"
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17 (required for KoNLPy Okt)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Set up Python 3.13
+        run: uv python install 3.13
+
+      - name: Sync dependencies
+        run: uv sync --frozen
+
+      - name: Cache NLTK and lexicon data
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/nltk_data
+            projects/a4-2-information-sentiment/data/raw
+          key: a4-2-nlp-data-v1
+
+      - name: Run unit and regression tests
+        run: uv run pytest projects/a4-2-information-sentiment/tests -v
