@@ -355,7 +355,7 @@ uv run pytest projects/a4-2-information-sentiment/tests -v
 | **8. 이모티콘 중의성** | KO `7380310` | `"3기언제나오노ㅜㅜ"` | 긍정 → 부정 (`-1.0`) | `ㅜㅜ`가 기다림·애태움(긍정)인데 KNU는 -1. `ㅠㅠ`는 도메인 점수로 재정의했지만 `ㅜㅜ`는 근거가 약해(로그 오즈 +0.47) 그대로 둠 |
 | **9. 반어·비꼬기** | EN `cv976_10724` | `"will make you appreciate the questionable talents..."` | 부정 → 긍정 (100토큰당 `+6.47`) | 비꼬는 문맥의 긍정 어휘(`greatest`, `appreciate`)가 대량 누적. 문서 단위 기준점(3.5)으로도 못 막음 |
 | **10. 기준점 규칙의 부작용** | EN `cv922_10073` | (호평 리뷰, 원점수 `+46.6`) | 긍정 → 부정 (100토큰당 `+2.70`) | 원점수는 크게 양수지만 길이 대비 밀도가 3.5보다 낮음. 긍정 편향을 줄이는 기준점 때문에 담담하게 쓴 호평이 부정이 됨 |
-| **11. 품사 중의성** | EN `cv699_7773` | `"as well as real-life acting ... like ..."` | 부정 → 긍정 | 관용구 `as well as`의 `well(+1.1)`, 전치사 `like(+1.5)`가 긍정 감성어로 누적 |
+| **11. 품사 중의성** | EN `cv511_10360` | `"... directed caddyshack and groundhog day as well as co-writing ghostbusters ..."` | 부정 → 긍정 (100토큰당 `+3.62`) | 관용구 `as well as`의 `well(+1.1)`과 전치사·동사 `like(+1.5)`가 긍정 감성어로 누적(합계 `well` +8.25, `like` +6.75). 이 둘을 빼면 100토큰당 +2.45로 기준점 3.5 아래(부정)가 됨 |
 
 ---
 
