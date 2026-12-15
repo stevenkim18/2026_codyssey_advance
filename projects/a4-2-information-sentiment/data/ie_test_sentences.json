@@ -1,0 +1,559 @@
+{
+  "metadata": {
+    "description": "정규표현식 기반 정보 추출 평가용 테스트 문장 60개 (5개 패턴 x 12문장, 한·영 변형 및 의도적 한계 케이스 포함)",
+    "patterns": ["email", "phone", "date", "amount", "url"],
+    "normalization_rules": {
+      "email": "소문자 통일 (예: user@domain.com)",
+      "phone": "하이픈 구분 통일 형식 (한국 국제번호 +82는 0으로 변환, 예: 010-1234-5678, 미국 번호는 +1-XXX-XXX-XXXX)",
+      "date": "ISO 8601 형식 YYYY-MM-DD (예: 2024-03-15)",
+      "amount": "정규화된 수치와 통화 단위 (예: KRW:50000, USD:100)",
+      "url": "스킴·호스트 소문자화 및 끝 문장부호 제거 (예: https://www.example.com/path?q=1)"
+    }
+  },
+  "sentences": [
+    {
+      "id": "email_01",
+      "pattern": "email",
+      "language": "ko",
+      "variant": "기본 형식",
+      "difficulty": "normal",
+      "text": "고객 문의는 support@company.com으로 보내주세요.",
+      "expected": ["support@company.com"]
+    },
+    {
+      "id": "email_02",
+      "pattern": "email",
+      "language": "ko",
+      "variant": "서브도메인 및 복합 TLD",
+      "difficulty": "normal",
+      "text": "담당자 이메일은 hong.gildong@mail.korea.co.kr입니다.",
+      "expected": ["hong.gildong@mail.korea.co.kr"]
+    },
+    {
+      "id": "email_03",
+      "pattern": "email",
+      "language": "ko",
+      "variant": "플러스 태그 포함",
+      "difficulty": "normal",
+      "text": "뉴스레터 수신 주소: dev+newsletter@sub-domain.io",
+      "expected": ["dev+newsletter@sub-domain.io"]
+    },
+    {
+      "id": "email_04",
+      "pattern": "email",
+      "language": "en",
+      "variant": "대문자 혼합 및 괄호 감쌈",
+      "difficulty": "normal",
+      "text": "Please contact Admin (Sales.Team@Enterprise.ORG) for billing.",
+      "expected": ["sales.team@enterprise.org"]
+    },
+    {
+      "id": "email_05",
+      "pattern": "email",
+      "language": "ko",
+      "variant": "다중 이메일 추출",
+      "difficulty": "normal",
+      "text": "참조: alice_01@naver.com, bob-99@gmail.com 두 곳 모두 발송 완료.",
+      "expected": ["alice_01@naver.com", "bob-99@gmail.com"]
+    },
+    {
+      "id": "email_06",
+      "pattern": "email",
+      "language": "en",
+      "variant": "꺾쇠 괄호 감쌈",
+      "difficulty": "normal",
+      "text": "From: Jane Doe <jane.doe@university.edu>",
+      "expected": ["jane.doe@university.edu"]
+    },
+    {
+      "id": "email_07",
+      "pattern": "email",
+      "language": "ko",
+      "variant": "밑줄·하이픈 포함 로컬파트",
+      "difficulty": "normal",
+      "text": "이력서 접수처는 hr_recruit-2026@startup.kr 입니다.",
+      "expected": ["hr_recruit-2026@startup.kr"]
+    },
+    {
+      "id": "email_08",
+      "pattern": "email",
+      "language": "en",
+      "variant": "문장 끝 마침표 인접",
+      "difficulty": "normal",
+      "text": "Send the final report to review.board@academia.ac.uk.",
+      "expected": ["review.board@academia.ac.uk"]
+    },
+    {
+      "id": "email_09",
+      "pattern": "email",
+      "language": "ko",
+      "variant": "이메일 미포함(음성 테스트)",
+      "difficulty": "normal",
+      "text": "이메일 없이 전화로만 상담을 진행했습니다.",
+      "expected": []
+    },
+    {
+      "id": "email_10",
+      "pattern": "email",
+      "language": "en",
+      "variant": "잘못된 형식(도메인 TLD 누락, 음성 테스트)",
+      "difficulty": "normal",
+      "text": "Invalid handle @username or local@localhost should not match.",
+      "expected": []
+    },
+    {
+      "id": "email_11",
+      "pattern": "email",
+      "language": "ko",
+      "variant": "스팸 방지 난독화 표기(한계 케이스)",
+      "difficulty": "hard",
+      "text": "문의 메일은 help [at] service [dot] co [dot] kr 로 주세요.",
+      "expected": ["help@service.co.kr"]
+    },
+    {
+      "id": "email_12",
+      "pattern": "email",
+      "language": "en",
+      "variant": "공백이 삽입된 이메일(한계 케이스)",
+      "difficulty": "hard",
+      "text": "Reach me at contact @ mycompany . com anytime.",
+      "expected": ["contact@mycompany.com"]
+    },
+
+    {
+      "id": "phone_01",
+      "pattern": "phone",
+      "language": "ko",
+      "variant": "휴대전화 하이픈 형식",
+      "difficulty": "normal",
+      "text": "긴급 연락처는 010-1234-5678입니다.",
+      "expected": ["010-1234-5678"]
+    },
+    {
+      "id": "phone_02",
+      "pattern": "phone",
+      "language": "ko",
+      "variant": "서울/경기 지역번호 다중 추출",
+      "difficulty": "normal",
+      "text": "본사 전화번호는 02-123-4567 또는 031-9876-5432입니다.",
+      "expected": ["02-123-4567", "031-9876-5432"]
+    },
+    {
+      "id": "phone_03",
+      "pattern": "phone",
+      "language": "ko",
+      "variant": "점(.) 및 공백 구분자",
+      "difficulty": "normal",
+      "text": "담당자 번호: 010.2222.3333 / 야간: 010 4444 5555",
+      "expected": ["010-2222-3333", "010-4444-5555"]
+    },
+    {
+      "id": "phone_04",
+      "pattern": "phone",
+      "language": "ko",
+      "variant": "괄호 지역번호",
+      "difficulty": "normal",
+      "text": "고객센터 (02) 555-1234로 문의 바랍니다.",
+      "expected": ["02-555-1234"]
+    },
+    {
+      "id": "phone_05",
+      "pattern": "phone",
+      "language": "ko",
+      "variant": "국제번호 +82 형식",
+      "difficulty": "normal",
+      "text": "해외 발신 시 +82-10-8765-4321로 연락 주세요.",
+      "expected": ["010-8765-4321"]
+    },
+    {
+      "id": "phone_06",
+      "pattern": "phone",
+      "language": "ko",
+      "variant": "구분자 없는 11자리 휴대전화",
+      "difficulty": "normal",
+      "text": "문자 수신 번호 01099998888 확인 부탁드립니다.",
+      "expected": ["010-9999-8888"]
+    },
+    {
+      "id": "phone_07",
+      "pattern": "phone",
+      "language": "ko",
+      "variant": "대표번호 1588/1577 형식",
+      "difficulty": "normal",
+      "text": "카드 분실 신고는 1588-1234로 즉시 전화하세요.",
+      "expected": ["1588-1234"]
+    },
+    {
+      "id": "phone_08",
+      "pattern": "phone",
+      "language": "en",
+      "variant": "북미 국제번호 형식",
+      "difficulty": "normal",
+      "text": "US Support Hotline: +1 (415) 555-0199 available 24/7.",
+      "expected": ["+1-415-555-0199"]
+    },
+    {
+      "id": "phone_09",
+      "pattern": "phone",
+      "language": "ko",
+      "variant": "인터넷전화 070 형식",
+      "difficulty": "normal",
+      "text": "사무실 인터넷 전화는 070-4321-8765입니다.",
+      "expected": ["070-4321-8765"]
+    },
+    {
+      "id": "phone_10",
+      "pattern": "phone",
+      "language": "ko",
+      "variant": "일반 숫자(음성 테스트)",
+      "difficulty": "normal",
+      "text": "주문번호 202603159912는 정상 처리되었습니다.",
+      "expected": []
+    },
+    {
+      "id": "phone_11",
+      "pattern": "phone",
+      "language": "ko",
+      "variant": "한글 숫자 표기(한계 케이스)",
+      "difficulty": "hard",
+      "text": "연락처는 공일공-일이삼사-오육칠팔입니다.",
+      "expected": ["010-1234-5678"]
+    },
+    {
+      "id": "phone_12",
+      "pattern": "phone",
+      "language": "ko",
+      "variant": "구분자 없는 서울 02 번호(한계 케이스)",
+      "difficulty": "hard",
+      "text": "대표번호는 0212345678 입니다.",
+      "expected": ["02-1234-5678"]
+    },
+
+    {
+      "id": "date_01",
+      "pattern": "date",
+      "language": "ko",
+      "variant": "한국어 년월일 형식",
+      "difficulty": "normal",
+      "text": "행사 일시는 2024년 3월 15일 오후 2시입니다.",
+      "expected": ["2024-03-15"]
+    },
+    {
+      "id": "date_02",
+      "pattern": "date",
+      "language": "ko",
+      "variant": "ISO 하이픈 형식",
+      "difficulty": "normal",
+      "text": "과제 제출 마감일은 2026-12-20까지입니다.",
+      "expected": ["2026-12-20"]
+    },
+    {
+      "id": "date_03",
+      "pattern": "date",
+      "language": "ko",
+      "variant": "슬래시 및 점 구분 다중 날짜",
+      "difficulty": "normal",
+      "text": "기간: 2024/01/05 ~ 2024.11.9 동안 진행됩니다.",
+      "expected": ["2024-01-05", "2024-11-09"]
+    },
+    {
+      "id": "date_04",
+      "pattern": "date",
+      "language": "en",
+      "variant": "영문 월 이름 (Month DD, YYYY)",
+      "difficulty": "normal",
+      "text": "The movie premieres on March 15, 2024 in Seoul.",
+      "expected": ["2024-03-15"]
+    },
+    {
+      "id": "date_05",
+      "pattern": "date",
+      "language": "en",
+      "variant": "영문 약어 월 (DD Mon YYYY)",
+      "difficulty": "normal",
+      "text": "Invoice issued on 5 Nov 2025 for annual plan.",
+      "expected": ["2025-11-05"]
+    },
+    {
+      "id": "date_06",
+      "pattern": "date",
+      "language": "ko",
+      "variant": "2자리 연도 점 구분",
+      "difficulty": "normal",
+      "text": "계약 체결일: 25.07.04 (금)",
+      "expected": ["2025-07-04"]
+    },
+    {
+      "id": "date_07",
+      "pattern": "date",
+      "language": "en",
+      "variant": "미국식 MM/DD/YYYY",
+      "difficulty": "normal",
+      "text": "Booking confirmed for 08/25/2026 at 7:00 PM.",
+      "expected": ["2026-08-25"]
+    },
+    {
+      "id": "date_08",
+      "pattern": "date",
+      "language": "ko",
+      "variant": "공백 없는 한글 년월일",
+      "difficulty": "normal",
+      "text": "2023년10월3일 개천절 휴무 안내드립니다.",
+      "expected": ["2023-10-03"]
+    },
+    {
+      "id": "date_09",
+      "pattern": "date",
+      "language": "en",
+      "variant": "영문 서수 접미사 포함 (st/nd/rd/th)",
+      "difficulty": "normal",
+      "text": "Released on December 1st, 2022 worldwide.",
+      "expected": ["2022-12-01"]
+    },
+    {
+      "id": "date_10",
+      "pattern": "date",
+      "language": "ko",
+      "variant": "날짜 미포함/버전 번호(음성 테스트)",
+      "difficulty": "normal",
+      "text": "파이썬 3.13.2 버전으로 업그레이드 완료했습니다.",
+      "expected": []
+    },
+    {
+      "id": "date_11",
+      "pattern": "date",
+      "language": "ko",
+      "variant": "상대 날짜 표현(한계 케이스)",
+      "difficulty": "hard",
+      "text": "다음 주 월요일까지 환불 처리 부탁드립니다.",
+      "expected": ["RELATIVE_DATE"]
+    },
+    {
+      "id": "date_12",
+      "pattern": "date",
+      "language": "ko",
+      "variant": "연도 누락 월일 표현(한계 케이스)",
+      "difficulty": "hard",
+      "text": "5월 12일에 배송이 도착할 예정입니다.",
+      "expected": ["YYYY-05-12"]
+    },
+
+    {
+      "id": "amount_01",
+      "pattern": "amount",
+      "language": "ko",
+      "variant": "쉼표 포함 원화",
+      "difficulty": "normal",
+      "text": "참가비는 50,000원이며 현장 결제 가능합니다.",
+      "expected": ["KRW:50000"]
+    },
+    {
+      "id": "amount_02",
+      "pattern": "amount",
+      "language": "ko",
+      "variant": "한글 단위 복합 금액 (억/천만)",
+      "difficulty": "normal",
+      "text": "총 제작비는 1억 2천만원 규모로 책정되었습니다.",
+      "expected": ["KRW:120000000"]
+    },
+    {
+      "id": "amount_03",
+      "pattern": "amount",
+      "language": "ko",
+      "variant": "만원/천원 단위",
+      "difficulty": "normal",
+      "text": "티켓 가격은 1만 5천원, 팝콘 세트는 8천원입니다.",
+      "expected": ["KRW:15000", "KRW:8000"]
+    },
+    {
+      "id": "amount_04",
+      "pattern": "amount",
+      "language": "en",
+      "variant": "달러 기호 정수",
+      "difficulty": "normal",
+      "text": "The subscription costs $100 per year.",
+      "expected": ["USD:100"]
+    },
+    {
+      "id": "amount_05",
+      "pattern": "amount",
+      "language": "en",
+      "variant": "달러 기호 쉼표 및 소수점",
+      "difficulty": "normal",
+      "text": "Total invoice amount is $1,250.50 including tax.",
+      "expected": ["USD:1250.5"]
+    },
+    {
+      "id": "amount_06",
+      "pattern": "amount",
+      "language": "ko",
+      "variant": "KRW/원화 기호 표기",
+      "difficulty": "normal",
+      "text": "결제 금액: ₩35,000 (할인 후 KRW 29,900)",
+      "expected": ["KRW:35000", "KRW:29900"]
+    },
+    {
+      "id": "amount_07",
+      "pattern": "amount",
+      "language": "ko",
+      "variant": "소수점 포함 만원/억원",
+      "difficulty": "normal",
+      "text": "매출 목표는 3.5억원, 객단가는 2.5만원입니다.",
+      "expected": ["KRW:350000000", "KRW:25000"]
+    },
+    {
+      "id": "amount_08",
+      "pattern": "amount",
+      "language": "en",
+      "variant": "영문 통화 코드/단위 (USD/dollars)",
+      "difficulty": "normal",
+      "text": "Refund of 45 dollars was processed via USD 45 credit.",
+      "expected": ["USD:45", "USD:45"]
+    },
+    {
+      "id": "amount_09",
+      "pattern": "amount",
+      "language": "ko",
+      "variant": "숫자+만원/백만원",
+      "difficulty": "normal",
+      "text": "보증금 500만원에 월세 65만원 조건입니다.",
+      "expected": ["KRW:5000000", "KRW:650000"]
+    },
+    {
+      "id": "amount_10",
+      "pattern": "amount",
+      "language": "ko",
+      "variant": "금액 미포함 일반 숫자(음성 테스트)",
+      "difficulty": "normal",
+      "text": "관객 1,200명이 3시간 동안 관람했습니다.",
+      "expected": []
+    },
+    {
+      "id": "amount_11",
+      "pattern": "amount",
+      "language": "ko",
+      "variant": "순한글 숫자 금액(한계 케이스)",
+      "difficulty": "hard",
+      "text": "가격은 삼만 오천원 정도였습니다.",
+      "expected": ["KRW:35000"]
+    },
+    {
+      "id": "amount_12",
+      "pattern": "amount",
+      "language": "en",
+      "variant": "약어 단위 K 표기(한계 케이스)",
+      "difficulty": "hard",
+      "text": "The indie film had a budget of $50K.",
+      "expected": ["USD:50000"]
+    },
+
+    {
+      "id": "url_01",
+      "pattern": "url",
+      "language": "ko",
+      "variant": "HTTPS 쿼리스트링 포함",
+      "difficulty": "normal",
+      "text": "자세한 내용은 https://www.example.com/path?query=value&page=2 참고하세요.",
+      "expected": ["https://www.example.com/path?query=value&page=2"]
+    },
+    {
+      "id": "url_02",
+      "pattern": "url",
+      "language": "ko",
+      "variant": "꺾쇠 괄호로 감싼 URL",
+      "difficulty": "normal",
+      "text": "공식 링크: <https://github.com/park1200656/KnuSentiLex>",
+      "expected": ["https://github.com/park1200656/KnuSentiLex"]
+    },
+    {
+      "id": "url_03",
+      "pattern": "url",
+      "language": "en",
+      "variant": "HTTP 포트 및 프래그먼트 포함",
+      "difficulty": "normal",
+      "text": "Local docs at http://docs.service.org:8080/api/v1#auth.",
+      "expected": ["http://docs.service.org:8080/api/v1#auth"]
+    },
+    {
+      "id": "url_04",
+      "pattern": "url",
+      "language": "ko",
+      "variant": "www 시작 프로토콜 생략",
+      "difficulty": "normal",
+      "text": "홈페이지 www.naver.com/news 에서 확인 가능합니다.",
+      "expected": ["https://www.naver.com/news"]
+    },
+    {
+      "id": "url_05",
+      "pattern": "url",
+      "language": "en",
+      "variant": "괄호 안에 포함된 URL",
+      "difficulty": "normal",
+      "text": "Check the benchmark (https://nlp.stanford.edu/sentiment/index.html) for details.",
+      "expected": ["https://nlp.stanford.edu/sentiment/index.html"]
+    },
+    {
+      "id": "url_06",
+      "pattern": "url",
+      "language": "ko",
+      "variant": "다중 URL 추출",
+      "difficulty": "normal",
+      "text": "참고: https://a.co.kr/1 및 http://b.io/docs?lang=ko",
+      "expected": ["https://a.co.kr/1", "http://b.io/docs?lang=ko"]
+    },
+    {
+      "id": "url_07",
+      "pattern": "url",
+      "language": "en",
+      "variant": "대문자 스킴/호스트 정규화",
+      "difficulty": "normal",
+      "text": "Visit HTTPS://WWW.IMDB.COM/title/tt0111161/ for ratings.",
+      "expected": ["https://www.imdb.com/title/tt0111161/"]
+    },
+    {
+      "id": "url_08",
+      "pattern": "url",
+      "language": "ko",
+      "variant": "한국어 조사 인접 URL",
+      "difficulty": "normal",
+      "text": "https://movie.daum.net/ranking에서 순위를 확인하세요.",
+      "expected": ["https://movie.daum.net/ranking"]
+    },
+    {
+      "id": "url_09",
+      "pattern": "url",
+      "language": "en",
+      "variant": "하이픈·언더스코어 경로",
+      "difficulty": "normal",
+      "text": "Download from https://cdn-01.example.net/files/report_2026-final.pdf",
+      "expected": ["https://cdn-01.example.net/files/report_2026-final.pdf"]
+    },
+    {
+      "id": "url_10",
+      "pattern": "url",
+      "language": "ko",
+      "variant": "URL 미포함(이메일만 존재, 음성 테스트)",
+      "difficulty": "normal",
+      "text": "웹사이트 주소는 없고 admin@company.co.kr 만 있습니다.",
+      "expected": []
+    },
+    {
+      "id": "url_11",
+      "pattern": "url",
+      "language": "en",
+      "variant": "프로토콜과 www 모두 생략된 도메인(한계 케이스)",
+      "difficulty": "hard",
+      "text": "Read more at example.com/blog/nlp-rules today.",
+      "expected": ["https://example.com/blog/nlp-rules"]
+    },
+    {
+      "id": "url_12",
+      "pattern": "url",
+      "language": "ko",
+      "variant": "URL 내부 줄바꿈/공백 단절(한계 케이스)",
+      "difficulty": "hard",
+      "text": "링크가 길어서 https://example.org/very-long /path/item 로 끊겼습니다.",
+      "expected": ["https://example.org/very-long/path/item"]
+    }
+  ]
+}
