@@ -5,6 +5,8 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
+import pytest
+
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 if str(PROJECT_DIR) not in sys.path:
     sys.path.insert(0, str(PROJECT_DIR))
@@ -114,3 +116,107 @@ def test_all_normal_ie_dataset_cases_pass() -> None:
         extracted = extract_all(item["text"])[item["pattern"]]
         preds = [e.normalized for e in extracted]
         assert preds == item["expected"], f"Failed on {item['id']}: {preds} != {item['expected']}"
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("2천5백만원", 25_000_000),
+        ("1억 2천5백만원", 125_000_000),
+        ("1억 2천만원", 120_000_000),
+        ("2천억원", 200_000_000_000),
+        ("1조 2천억원", 1_200_000_000_000),
+        ("1만 5천원", 15_000),
+        ("3.5억원", 350_000_000),
+    ],
+)
+def test_korean_unit_amount_hierarchical_parsing(text: str, expected: int) -> None:
+    # 소단위(천/백)는 다음 대단위(만/억/조)에 곱해져야 한다: 2천5백만 = (2000 + 500) * 10^4
+    entities = extract_amounts(text)
+    assert [e.value for e in entities] == [expected]
+
+
+@pytest.mark.parametrize("text", ["제3원칙에 따라 처리", "2원화 정책", "3원자 분자"])
+def test_amount_rejects_won_prefixed_nouns(text: str) -> None:
+    assert extract_amounts(text) == []
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [("100원인데 비싸다", "KRW:100"), ("5만원정도 들었다", "KRW:50000"), ("가격,5000원", "KRW:5000")],
+)
+def test_amount_keeps_won_with_josa_or_suffix(text: str, expected: str) -> None:
+    assert [e.normalized for e in extract_amounts(text)] == [expected]
+
+
+# ---------------------------------------------------------------------------
+# 2차 정규식 개선 (1차 검증셋 실패 유형을 일반화해 반영한 규칙)
+# ---------------------------------------------------------------------------
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("고객센터 (031)123-4567로", ["031-123-4567"]),
+        ("예약 (010)3333-4444", ["010-3333-4444"]),
+        ("해외 +82-(0)2-345-6789", ["02-345-6789"]),
+        ("연락처는 공일공-일이삼사-오육칠팔입니다", ["010-1234-5678"]),
+        ("계좌 110-123-456789", []),
+    ],
+)
+def test_phone_second_round_variants(text: str, expected: list[str]) -> None:
+    assert [e.normalized for e in extract_phones(text)] == expected
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("마감일은 2025. 3. 31.입니다", ["2025-03-31"]),
+        ("주문번호 2024-01-15-001 건이 2024년 1월 16일에", ["2024-01-16"]),
+        ("Server 10.12.31.4 restarted", []),
+    ],
+)
+def test_date_second_round_variants(text: str, expected: list[str]) -> None:
+    assert [e.normalized for e in extract_dates(text)] == expected
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("The ticket costs 12.99 USD.", ["USD:12.99"]),
+        ("Box office reached US$12,000", ["USD:12000"]),
+        ("budget of $50K and $1.2M", ["USD:50000", "USD:1200000"]),
+        ("가격은 삼만 오천원 정도", ["KRW:35000"]),
+        ("금 일백만원정", ["KRW:1000000"]),
+        ("천원짜리 팝콘", ["KRW:1000"]),
+    ],
+)
+def test_amount_second_round_variants(text: str, expected: list[str]) -> None:
+    assert [e.normalized for e in extract_amounts(text)] == expected
+
+
+@pytest.mark.parametrize("text", ["회사원 3명", "조원들과 함께", "구원받았다", "공무원 시험"])
+def test_hangul_amount_rejects_common_nouns(text: str) -> None:
+    # 단위 글자(십/백/천/만/억/조)가 없거나 앞말에 붙은 '원'은 금액이 아니다
+    assert extract_amounts(text) == []
+
+
+def test_email_idn_and_obfuscated() -> None:
+    assert [e.normalized for e in extract_emails("메일 주소: 홍길동@회사.한국으로")] == ["홍길동@회사.한국"]
+    assert [e.normalized for e in extract_emails("help [at] service [dot] co [dot] kr")] == [
+        "help@service.co.kr"
+    ]
+    # 공백만 넣은 표기와 SNS 멘션은 제외
+    assert extract_emails("contact @ mycompany . com, @movie_fan") == []
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("https://ko.wikipedia.org/wiki/정규_표현식 참고", ["https://ko.wikipedia.org/wiki/정규_표현식"]),
+        ("https://namu.wiki/w/기생충에서 확인", ["https://namu.wiki/w/기생충"]),
+        ("https://movie.daum.net/ranking에서 순위", ["https://movie.daum.net/ranking"]),
+        ("소스는 github.com/python/cpython 에", ["https://github.com/python/cpython"]),
+        ("Open report.pdf and numpy v2.1.0", []),
+    ],
+)
+def test_url_korean_path_and_bare_domain(text: str, expected: list[str]) -> None:
+    assert [e.normalized for e in extract_urls(text)] == expected
