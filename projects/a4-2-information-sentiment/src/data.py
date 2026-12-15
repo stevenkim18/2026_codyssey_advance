@@ -25,6 +25,7 @@ KNU_URL = (
     "https://raw.githubusercontent.com/park1200656/KnuSentiLex/master/data/SentiWord_info.json"
 )
 NSMC_TEST_URL = "https://raw.githubusercontent.com/e9t/nsmc/master/ratings_test.txt"
+NSMC_TRAIN_URL = "https://raw.githubusercontent.com/e9t/nsmc/master/ratings_train.txt"
 
 
 def _download_if_missing(url: str, dest: Path) -> Path:
@@ -124,6 +125,58 @@ def load_nsmc_sample(n_total: int = 500, seed: int = 42) -> pd.DataFrame:
     return sample[["id", "document", "label"]]
 
 
+def load_nsmc_dev_sample(
+    n_total: int = 1000, seed: int = 2026, eval_n: int = 500, eval_seed: int = 42
+) -> pd.DataFrame:
+    """규칙 조정용 NSMC 개발 샘플을 로드한다 (평가 샘플과 겹치지 않음).
+
+    2차 규칙(부정어 연결 방식, 대조 가중치 등)은 이 샘플에서만 결과를 보고 정했다.
+    평가 샘플(load_nsmc_sample)의 id는 모두 제외하므로 평가 점수에 규칙 조정이 새지 않는다.
+    """
+    raw_path = _download_if_missing(NSMC_TEST_URL, RAW_DIR / "nsmc_ratings_test.txt")
+    eval_ids = set(load_nsmc_sample(n_total=eval_n, seed=eval_seed)["id"])
+    df = pd.read_csv(raw_path, sep="\t")
+    df = df.dropna(subset=["document", "label"]).copy()
+    df["document"] = df["document"].astype(str).str.strip()
+    df = df[(df["document"].str.len() >= 5) & (~df["id"].isin(eval_ids))]
+    df["label"] = df["label"].astype(int)
+
+    half = n_total // 2
+    pos = df[df["label"] == 1].sample(n=half, random_state=seed)
+    neg = df[df["label"] == 0].sample(n=n_total - half, random_state=seed)
+    sample = pd.concat([pos, neg], ignore_index=True).sample(frac=1.0, random_state=seed)
+    return sample.reset_index(drop=True)[["id", "document", "label"]]
+
+
+def load_nsmc_train_pool() -> pd.DataFrame:
+    """NSMC 학습셋(ratings_train.txt, 15만 건)을 로드한다. 규칙 vs TF-IDF 비교 실험의 학습 데이터 풀.
+
+    평가 샘플은 ratings_test.txt에서 뽑으므로 이 풀과 겹치지 않는다.
+    """
+    raw_path = _download_if_missing(NSMC_TRAIN_URL, RAW_DIR / "nsmc_ratings_train.txt")
+    df = pd.read_csv(raw_path, sep="\t")
+    df = df.dropna(subset=["document", "label"]).copy()
+    df["document"] = df["document"].astype(str).str.strip()
+    df = df[df["document"].str.len() >= 5]
+    df["label"] = df["label"].astype(int)
+    return df.reset_index(drop=True)[["id", "document", "label"]]
+
+
+def load_en_movie_reviews_pool(eval_n: int = 500, eval_seed: int = 42) -> pd.DataFrame:
+    """movie_reviews 2,000건 중 평가 샘플을 뺀 나머지(1,500건)를 로드한다. 영어 규칙 조정·학습 데이터 풀."""
+    ensure_nltk_resources()
+    from nltk.corpus import movie_reviews
+
+    eval_ids = set(load_en_movie_reviews_sample(n_total=eval_n, seed=eval_seed)["id"])
+    rows = [
+        {"id": fid, "document": movie_reviews.raw(fid).strip(), "label": 1 if cat == "pos" else 0}
+        for cat in ("pos", "neg")
+        for fid in movie_reviews.fileids(cat)
+        if fid not in eval_ids
+    ]
+    return pd.DataFrame(rows)
+
+
 def load_en_movie_reviews_sample(n_total: int = 500, seed: int = 42) -> pd.DataFrame:
     """NLTK movie_reviews 코퍼스에서 긍정/부정 1:1 균형 샘플을 로드한다.
 
@@ -158,6 +211,22 @@ def load_en_movie_reviews_sample(n_total: int = 500, seed: int = 42) -> pd.DataF
 def load_ie_test_sentences() -> list[dict[str, Any]]:
     """정보 추출 평가용 테스트 문장(60문장, 패턴별 12문장)을 로드한다."""
     path = DATA_DIR / "ie_test_sentences.json"
+    with path.open(encoding="utf-8") as f:
+        payload = json.load(f)
+    return list(payload["sentences"])
+
+
+def load_ie_holdout_sentences() -> list[dict[str, Any]]:
+    """정규식 개발 후 작성한 정보 추출 추가 검증셋(15문장, 패턴별 3문장)을 로드한다."""
+    path = DATA_DIR / "ie_holdout_sentences.json"
+    with path.open(encoding="utf-8") as f:
+        payload = json.load(f)
+    return list(payload["sentences"])
+
+
+def load_ie_holdout2_sentences() -> list[dict[str, Any]]:
+    """정규식 2차 개선 전에 작성·고정한 정보 추출 2차 검증셋(25문장, 패턴별 5문장)을 로드한다."""
+    path = DATA_DIR / "ie_holdout2_sentences.json"
     with path.open(encoding="utf-8") as f:
         payload = json.load(f)
     return list(payload["sentences"])

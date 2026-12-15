@@ -2,8 +2,9 @@
 # 데이터 처리 및 수치 계산
 numpy>=1.26
 pandas>=2.0
-# 평가 지표 (Accuracy, Precision, Recall, F1)
+# 평가 지표 (Accuracy, Precision, Recall, F1), TF-IDF + 로지스틱 회귀 (보너스 2)
 scikit-learn>=1.4
+scipy>=1.11
 # 평가 결과 시각화
 matplotlib>=3.8
 # 한국어 형태소 분석 (Okt, Java/JDK 8 이상 필요)

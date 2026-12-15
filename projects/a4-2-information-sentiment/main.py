@@ -7,6 +7,11 @@
     uv run python projects/a4-2-information-sentiment/main.py \
         --text "Contact admin@cinema.org on March 15, 2024 ($15). An absolutely captivating masterpiece!"
 
+    uv run python projects/a4-2-information-sentiment/main.py \
+        --text "주민번호 900101-1234567, 주소 서울특별시 강남구 테헤란로 123" --mask
+
+    uv run python projects/a4-2-information-sentiment/main.py --text "음식은 맛있는데 가격이 비싸요" --aspect
+
     uv run python projects/a4-2-information-sentiment/main.py --eval
 """
 
@@ -47,6 +52,16 @@ def build_parser() -> argparse.ArgumentParser:
         help="부정어·강조어·이중부정 규칙을 끄고 단순 사전 합산으로만 분석",
     )
     parser.add_argument(
+        "--mask",
+        action="store_true",
+        help="개인정보(주민번호·카드번호·주소·전화·이메일)를 탐지해 마스킹한 텍스트도 출력 (보너스 1)",
+    )
+    parser.add_argument(
+        "--aspect",
+        action="store_true",
+        help="한국어 속성(Aspect)별 감성도 출력 (보너스 3)",
+    )
+    parser.add_argument(
         "--json",
         action="store_true",
         help="결과를 JSON 형식으로 출력",
@@ -54,7 +69,12 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--eval",
         action="store_true",
-        help="정보 추출 및 한·영 감성 분석 전체 정량 평가 실행",
+        help="정보 추출, 한·영 감성 분석, 보너스 과제 전체 정량 평가 실행",
+    )
+    parser.add_argument(
+        "--skip-bonus",
+        action="store_true",
+        help="--eval에서 보너스 과제 평가(규칙 vs TF-IDF 등)를 건너뜀",
     )
     return parser
 
@@ -66,7 +86,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.eval:
         from src.evaluate import run_full_evaluation
 
-        run_full_evaluation()
+        run_full_evaluation(include_bonus=not args.skip_bonus)
         return 0
 
     if not args.text:
@@ -82,7 +102,9 @@ def main(argv: list[str] | None = None) -> int:
         text = args.text
 
     pipeline = InformationSentimentPipeline()
-    result = pipeline.run(text, lang=args.lang, use_rules=not args.no_rules)
+    result = pipeline.run(
+        text, lang=args.lang, use_rules=not args.no_rules, mask=args.mask, aspect=args.aspect
+    )
 
     if args.json:
         print(json.dumps(result.to_dict(), ensure_ascii=False, indent=2))
