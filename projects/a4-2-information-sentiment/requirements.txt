@@ -1,0 +1,14 @@
+# A4-2 규칙 기반 정보 추출 및 한·영 감성 분석 (Python 3.10 이상, Python 3.13에서 검증)
+# 데이터 처리 및 수치 계산
+numpy>=1.26
+pandas>=2.0
+# 평가 지표 (Accuracy, Precision, Recall, F1)
+scikit-learn>=1.4
+# 평가 결과 시각화
+matplotlib>=3.8
+# 한국어 형태소 분석 (Okt, Java/JDK 8 이상 필요)
+konlpy>=0.6.0
+# 영어 토큰화, VADER 감성사전 및 movie_reviews 코퍼스
+nltk>=3.8
+# 단위 테스트
+pytest>=8.0
