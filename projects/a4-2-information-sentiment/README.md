@@ -140,7 +140,7 @@ uv run pytest projects/a4-2-information-sentiment/tests -v
 | **정보 추출 2차 검증셋** | `ie_holdout2_sentences.json` | 25문장 (패턴별 5) | **2차 개선 전에** 작성·고정. 개선 전/후 비교에 사용 |
 | **한국어 감성 데이터** | NSMC | 평가 500 / 개발 1,000 / 학습 풀 145,466 | [e9t/nsmc](https://github.com/e9t/nsmc) (CC0 1.0) |
 | **영어 감성 데이터** | NLTK `movie_reviews` | 평가 500 / 개발·학습 1,500 | Pang & Lee (2004) |
-| **한국어 감성 사전** | KNU + 도메인 81어 | 23,642단어 | [KnuSentiLex](https://github.com/park1200656/KnuSentiLex) (CC BY-SA 4.0) |
+| **한국어 감성 사전** | KNU + 도메인 81어 | 23,642단어 | [KnuSentiLex](https://github.com/park1200656/KnuSentiLex) (라이선스 명시 없음, 출처 표기 후 학습·연구 목적 사용, 원본 재배포 안 함) |
 | **영어 감성 사전** | VADER + 도메인 40어 | 7,529단어 | Hutto & Gilbert (2014), NLTK `vader_lexicon` |
 | **개인정보 평가** | `pii_test_sentences.json` | 24문장 | 직접 작성 (탐지 정규식 작성 후 만든 개발용) |
 | **Aspect 평가** | `aspect_test_sentences.json` | 30문장 (영화 18 + 음식점·쇼핑 12) | 직접 작성 (모듈 실행 전에 작성) |

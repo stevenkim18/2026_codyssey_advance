@@ -505,11 +505,17 @@ def _parse_korean_unit_amount(expr: str) -> int:
 
 
 def _format_number(num: float) -> tuple[int | float, str]:
-    """소수부가 0이면 정수로, 아니면 소수로 반환한다."""
-    if float(num).is_integer():
-        int_val = round(num)
+    """금액을 센트 단위(소수 둘째 자리)로 반올림해 정수 또는 소수로 반환한다.
+
+    float 곱셈 오차($8.2M -> 8199999.999...)를 반올림으로 정리하고, 문자열은 고정소수점으로 만든다.
+    '{:g}'는 유효숫자 6자리만 남기고 큰 값을 지수로 바꾸므로 쓰지 않는다 ($12,345.67 -> 12345.7, $8.2M -> 8.2e+06).
+    """
+    num = round(float(num), 2)
+    if num.is_integer():
+        int_val = int(num)
         return int_val, str(int_val)
-    return num, f"{num:g}"
+    text = f"{num:.2f}".rstrip("0").rstrip(".")
+    return float(text), text
 
 
 def extract_amounts(text: str) -> list[ExtractedEntity]:

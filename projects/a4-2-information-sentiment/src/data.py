@@ -1,7 +1,7 @@
 """데이터셋 및 감성 사전 다운로드/로더 모듈.
 
 외부 데이터 출처:
-- KNU 한국어 감성사전: https://github.com/park1200656/KnuSentiLex (CC BY-SA 4.0)
+- KNU 한국어 감성사전: https://github.com/park1200656/KnuSentiLex (라이선스 명시 없음, 출처 표기 후 학습·연구 목적 사용)
 - NSMC (Naver Sentiment Movie Corpus): https://github.com/e9t/nsmc (CC0 1.0)
 - NLTK VADER Lexicon & movie_reviews corpus: https://www.nltk.org/
 """

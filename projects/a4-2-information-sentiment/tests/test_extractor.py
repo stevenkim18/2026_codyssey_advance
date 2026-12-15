@@ -193,6 +193,23 @@ def test_amount_second_round_variants(text: str, expected: list[str]) -> None:
     assert [e.normalized for e in extract_amounts(text)] == expected
 
 
+@pytest.mark.parametrize(
+    "text, expected, value",
+    [
+        # 회귀: '{:g}' 형식이 유효숫자 6자리로 자르고 지수 표기로 바꾸던 버그, float 곱셈 오차
+        ("deal worth $8.2M", "USD:8200000", 8200000),
+        ("invoice $12,345.67", "USD:12345.67", 12345.67),
+        ("total $1,234,567.89 paid", "USD:1234567.89", 1234567.89),
+        ("결제 ₩1,234.5", "KRW:1234.5", 1234.5),
+        ("1,250.50 dollars", "USD:1250.5", 1250.5),
+    ],
+)
+def test_amount_large_and_decimal_values_are_not_truncated(text: str, expected: str, value: float) -> None:
+    [entity] = extract_amounts(text)
+    assert entity.normalized == expected
+    assert entity.value == value
+
+
 @pytest.mark.parametrize("text", ["회사원 3명", "조원들과 함께", "구원받았다", "공무원 시험"])
 def test_hangul_amount_rejects_common_nouns(text: str) -> None:
     # 단위 글자(십/백/천/만/억/조)가 없거나 앞말에 붙은 '원'은 금액이 아니다
